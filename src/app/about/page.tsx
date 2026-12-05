@@ -58,11 +58,11 @@ export default function AboutPage() {
   return (
     <main>
       {/* 1. HERO STORY (Figma Node 0:926) */}
-      <section className="py-20 lg:py-28 bg-[#F9F9F7]" data-node-id="0:926">
-        <div className="max-w-[1296px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <ScrollReveal direction="left" className="lg:col-span-6 relative pb-12 sm:pb-16">
-              <div className="relative h-[420px] sm:h-[566px] w-full sm:w-[90%] rounded-[12px] overflow-hidden">
+      <section className="py-14 sm:py-20 lg:py-28 bg-[#F9F9F7]" data-node-id="0:926">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
+            <ScrollReveal direction="left" className="lg:col-span-6 relative pb-10 sm:pb-16">
+              <div className="relative h-[300px] min-[400px]:h-[380px] sm:h-[566px] w-full sm:w-[90%] rounded-[12px] overflow-hidden">
                 <Image
                   src="/figma/about-wrap.png"
                   alt="Isnapulla Heritage signature cuisine"
@@ -73,39 +73,39 @@ export default function AboutPage() {
                 />
               </div>
 
-              <div className="sm:absolute sm:right-0 sm:bottom-0 mt-[-60px] sm:mt-0 mx-4 sm:mx-0 bg-[#474747] text-white rounded-[12px] p-8 sm:p-11 max-w-[411px] shadow-xl relative z-10">
-                <h3 className="font-bold text-[24px] leading-[30px] tracking-[-0.72px] mb-7">
+              <div className="sm:absolute sm:right-0 sm:bottom-0 mt-[-56px] sm:mt-0 mx-3 sm:mx-0 bg-[#474747] text-white rounded-[12px] p-6 min-[400px]:p-8 sm:p-11 max-w-[411px] shadow-xl relative z-10">
+                <h3 className="font-bold text-[22px] sm:text-[24px] leading-[30px] tracking-[-0.72px] mb-5 sm:mb-7">
                   Come and visit us
                 </h3>
-                <div className="space-y-5 text-[#F9F9F7] text-base leading-6">
-                  <div className="flex items-start gap-4">
-                    <Phone className="w-5 h-5 shrink-0 mt-1 text-[#DBDFD0]" />
-                    <span>+94 77 726 2090 / +94 34 227 0167</span>
+                <div className="space-y-4 sm:space-y-5 text-[#F9F9F7] text-sm sm:text-base leading-6">
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <Phone className="w-5 h-5 shrink-0 mt-0.5 text-[#DBDFD0]" />
+                    <span className="min-w-0 break-words">+94 77 726 2090 / +94 34 227 0167</span>
                   </div>
-                  <div className="flex items-start gap-4">
-                    <Mail className="w-5 h-5 shrink-0 mt-1 text-[#DBDFD0]" />
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <Mail className="w-5 h-5 shrink-0 mt-0.5 text-[#DBDFD0]" />
                     <a
                       href="https://www.facebook.com/profile.php?id=100063953413099"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:underline"
+                      className="min-w-0 break-all sm:break-words hover:underline"
                     >
                       facebook.com/IsnapullaHeritage
                     </a>
                   </div>
-                  <div className="flex items-start gap-4">
-                    <MapPin className="w-5 h-5 shrink-0 mt-1 text-[#DBDFD0]" />
-                    <span>75B Main Street, Dharga Town 12090, Sri Lanka</span>
+                  <div className="flex items-start gap-3.5 sm:gap-4">
+                    <MapPin className="w-5 h-5 shrink-0 mt-0.5 text-[#DBDFD0]" />
+                    <span className="min-w-0 break-words">75B Main Street, Dharga Town 12090, Sri Lanka</span>
                   </div>
                 </div>
               </div>
             </ScrollReveal>
 
-            <ScrollReveal direction="right" className="lg:col-span-6 space-y-6">
-              <h1 className="font-playfair font-medium text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+            <ScrollReveal direction="right" className="lg:col-span-6 space-y-5 sm:space-y-6">
+              <h1 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
                 We provide bold pot-cooked food for your family &amp; crew.
               </h1>
-              <p className="font-medium text-lg leading-7 text-[#2C2F24]">
+              <p className="font-medium text-base sm:text-lg leading-7 text-[#2C2F24]">
                 Our story began with a clear vision: bring together authentic
                 pot-simmered recipes, high-heat wok mastery, and a vibrant
                 contemporary atmosphere where everyone feels welcome.
@@ -119,7 +119,7 @@ export default function AboutPage() {
               <div className="pt-2">
                 <Link
                   href="/menu"
-                  className="inline-flex btn-figma-primary px-8 py-4 text-base"
+                  className="inline-flex justify-center w-full sm:w-auto btn-figma-primary px-8 py-4 text-base"
                 >
                   Explore Our Menu
                 </Link>
@@ -130,12 +130,12 @@ export default function AboutPage() {
       </section>
 
       {/* 1B. FOUNDER'S MESSAGE */}
-      <section className="py-24 lg:py-[112px] bg-white border-t border-[#DBDFD0]/60">
-        <div className="max-w-[1296px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <section className="py-16 sm:py-24 lg:py-[112px] bg-white border-t border-[#DBDFD0]/60">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
             {/* Founder Portrait */}
             <ScrollReveal direction="left" className="lg:col-span-5">
-              <div className="relative max-w-[440px] mx-auto">
+              <div className="relative max-w-[400px] sm:max-w-[440px] mx-auto">
                 <div className="relative aspect-[3/4] rounded-[16px] overflow-hidden border border-[#DBDFD0] figma-card-shadow bg-[#F4F3EF]">
                   <Image
                     src="/images/founder-iras-ismail.jpg"
@@ -145,11 +145,11 @@ export default function AboutPage() {
                     className="object-cover object-top"
                   />
                 </div>
-                <div className="mt-5 text-center">
-                  <div className="font-playfair font-semibold text-2xl text-[#2C2F24]">
+                <div className="mt-4 sm:mt-5 text-center">
+                  <div className="font-playfair font-semibold text-xl sm:text-2xl text-[#2C2F24]">
                     Iras Ismail
                   </div>
-                  <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#AD343E] mt-1">
+                  <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#AD343E] mt-1">
                     Founder &amp; Owner • Isnapulla Heritage
                   </div>
                 </div>
@@ -157,17 +157,17 @@ export default function AboutPage() {
             </ScrollReveal>
 
             {/* Founder Message Copy */}
-            <ScrollReveal direction="right" className="lg:col-span-7 space-y-6">
+            <ScrollReveal direction="right" className="lg:col-span-7 space-y-5 sm:space-y-6">
               <div className="inline-flex items-center gap-2 text-[#AD343E] text-xs font-bold uppercase tracking-[0.22em]">
-                <Quote className="w-4 h-4" />
+                <Quote className="w-4 h-4 shrink-0" />
                 Founder&apos;s Message
               </div>
 
-              <h2 className="font-playfair font-medium text-4xl sm:text-[52px] leading-tight sm:leading-[58px] text-[#2C2F24]">
+              <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[52px] leading-tight sm:leading-[58px] text-[#2C2F24]">
                 Every pot we cook is a promise of warmth, flavour &amp; pride.
               </h2>
 
-              <blockquote className="space-y-5 text-[#414536] text-base sm:text-lg leading-7 sm:leading-8 border-l-2 border-[#AD343E] pl-6">
+              <blockquote className="space-y-4 sm:space-y-5 text-[#414536] text-base sm:text-lg leading-7 sm:leading-8 border-l-2 border-[#AD343E] pl-4 sm:pl-6">
                 <p>
                   &ldquo;When I started Isnapulla Heritage, my goal was simple:
                   create a lively, modern place where friends, families, and
@@ -201,8 +201,8 @@ export default function AboutPage() {
       </section>
 
       {/* 2. AUTHENTIC TASTE BANNER + 3 FEATURES (Figma Node 0:873) */}
-      <section className="bg-white pb-20" data-node-id="0:873">
-        <div className="relative h-[480px] sm:h-[620px] flex items-center justify-center overflow-hidden">
+      <section className="bg-white pb-16 sm:pb-20" data-node-id="0:873">
+        <div className="relative h-[360px] sm:h-[620px] flex items-center justify-center overflow-hidden">
           <Image
             src="/images/hero-feast.jpg"
             alt="Taste of the Pot"
@@ -212,23 +212,23 @@ export default function AboutPage() {
           />
           <div className="absolute inset-0 bg-[#2C2F24]/65" />
 
-          <ScrollReveal className="relative z-10 text-center max-w-[620px] px-6">
+          <ScrollReveal className="relative z-10 text-center max-w-[620px] px-4 sm:px-6">
             <button
               type="button"
               onClick={() => setStoryModalOpen(true)}
               aria-label="Open Taste of the Pot spotlight"
-              className="w-[92px] h-[92px] sm:w-[106px] sm:h-[106px] rounded-full bg-white text-[#AD343E] flex items-center justify-center mx-auto mb-8 shadow-2xl hover:scale-105 transition-transform cursor-pointer"
+              className="w-20 h-20 sm:w-[106px] sm:h-[106px] rounded-full bg-white text-[#AD343E] flex items-center justify-center mx-auto mb-6 sm:mb-8 shadow-2xl hover:scale-105 transition-transform cursor-pointer"
             >
-              <Play className="w-8 h-8 fill-current ml-1" />
+              <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
             </button>
-            <h2 className="font-playfair font-medium text-3xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-white">
+            <h2 className="font-playfair font-medium text-2xl min-[380px]:text-3xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-white">
               Feel the authentic &amp; original taste from us
             </h2>
           </ScrollReveal>
         </div>
 
         {/* 3 Features Row */}
-        <div className="max-w-[1272px] mx-auto px-6 pt-16 grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="max-w-[1272px] mx-auto px-4 sm:px-6 pt-12 sm:pt-16 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
           {[
             {
               icon: UtensilsCrossed,
@@ -248,7 +248,7 @@ export default function AboutPage() {
           ].map((f) => {
             const Icon = f.icon;
             return (
-              <div key={f.title} className="flex items-start gap-5">
+              <div key={f.title} className="flex items-start gap-4 sm:gap-5">
                 <div className="w-12 h-12 rounded-full bg-[#AD343E]/10 text-[#AD343E] flex items-center justify-center shrink-0">
                   <Icon className="w-6 h-6" />
                 </div>
@@ -265,12 +265,12 @@ export default function AboutPage() {
       </section>
 
       {/* 3. GUEST FACTS 2x2 + IMAGE (Figma Node 0:841) */}
-      <section className="py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:841">
-        <div className="max-w-[1296px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <ScrollReveal direction="left" className="lg:col-span-7 space-y-10">
+      <section className="py-16 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:841">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
+            <ScrollReveal direction="left" className="lg:col-span-7 space-y-8 sm:space-y-10">
               <div className="max-w-[556px] space-y-4">
-                <h2 className="font-playfair font-medium text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+                <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
                   A little information for our valuable guests
                 </h2>
                 <p className="text-[#414536] text-base leading-6">
@@ -280,16 +280,16 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-[610px]">
+              <div className="grid grid-cols-2 gap-3.5 sm:gap-6 max-w-[610px]">
                 {FACTS.map((fact) => (
                   <div
                     key={fact.label}
-                    className="h-[174px] rounded-[8px] bg-white border border-[#DBDFD0] flex flex-col items-center justify-center text-center px-6"
+                    className="h-[136px] sm:h-[174px] rounded-[8px] bg-white border border-[#DBDFD0] flex flex-col items-center justify-center text-center px-3 sm:px-6"
                   >
-                    <div className="font-playfair font-medium text-[48px] sm:text-[55px] leading-none text-[#2C2F24] mb-3">
+                    <div className="font-playfair font-medium text-3xl min-[380px]:text-4xl sm:text-[55px] leading-none text-[#2C2F24] mb-2 sm:mb-3">
                       {fact.value}
                     </div>
-                    <div className="font-medium text-lg text-[#414536]">
+                    <div className="font-medium text-sm sm:text-lg text-[#414536]">
                       {fact.label}
                     </div>
                   </div>
@@ -298,7 +298,7 @@ export default function AboutPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="right" className="lg:col-span-5">
-              <div className="relative h-[480px] sm:h-[680px] rounded-[12px] overflow-hidden">
+              <div className="relative h-[320px] sm:h-[680px] rounded-[12px] overflow-hidden">
                 <Image
                   src="/images/menu-sawan.jpg"
                   alt="Dum Biriyani Heritage Sawan"
@@ -313,10 +313,10 @@ export default function AboutPage() {
       </section>
 
       {/* 4. TESTIMONIALS (Figma Node 0:798) */}
-      <section className="py-24 lg:py-[120px] bg-white" data-node-id="0:798">
-        <div className="max-w-[1296px] mx-auto px-6">
-          <ScrollReveal className="text-center mb-16">
-            <h2 className="font-playfair font-medium text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+      <section className="py-16 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:798">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
+          <ScrollReveal className="text-center mb-10 sm:mb-16">
+            <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
               What Our Customers Say
             </h2>
           </ScrollReveal>
@@ -326,30 +326,30 @@ export default function AboutPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {REVIEWS.map((r) => (
               <motion.div
                 key={r.name}
                 variants={fadeUpItemVariants}
-                className="rounded-[12px] bg-[#F9F9F7] p-9 flex flex-col justify-between"
+                className="rounded-[12px] bg-[#F9F9F7] p-6 sm:p-9 flex flex-col justify-between md:last:col-span-2 lg:last:col-span-1"
               >
                 <div>
-                  <h3 className="font-bold text-[24px] leading-[30px] tracking-[-0.72px] text-[#AD343E] mb-6">
+                  <h3 className="font-bold text-[22px] sm:text-[24px] leading-[30px] tracking-[-0.72px] text-[#AD343E] mb-5 sm:mb-6">
                     {r.title}
                   </h3>
-                  <p className="text-[#414536] text-[18px] leading-[28px] pb-8 border-b border-[#DBDFD0]">
+                  <p className="text-[#414536] text-base sm:text-[18px] leading-7 sm:leading-[28px] pb-6 sm:pb-8 border-b border-[#DBDFD0]">
                     {r.body}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-5 pt-8">
+                <div className="flex items-center gap-4 sm:gap-5 pt-6 sm:pt-8">
                   <Image
                     src={r.avatar}
                     alt={r.name}
                     width={70}
                     height={70}
-                    className="rounded-full object-cover"
+                    className="rounded-full object-cover w-14 h-14 sm:w-[70px] sm:h-[70px] shrink-0"
                   />
                   <div>
                     <div className="font-bold text-base text-[#2C2F24]">
@@ -379,9 +379,9 @@ export default function AboutPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-2xl w-full bg-white rounded-[16px] overflow-hidden shadow-2xl"
+              className="max-w-2xl w-full max-h-[90dvh] overflow-y-auto bg-white rounded-[16px] shadow-2xl"
             >
-              <div className="relative h-72">
+              <div className="relative h-52 sm:h-72">
                 <Image
                   src="/images/hero-feast.jpg"
                   alt="Isnapulla Heritage Feast"
@@ -398,11 +398,11 @@ export default function AboutPage() {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <div className="p-8 space-y-4">
+              <div className="p-5 sm:p-8 space-y-4">
                 <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#AD343E]">
                   Taste of the Pot
                 </div>
-                <h3 className="font-playfair text-3xl text-[#2C2F24]">
+                <h3 className="font-playfair text-2xl sm:text-3xl text-[#2C2F24]">
                   Crafted Fresh for Every Table &amp; Celebration
                 </h3>
                 <p className="text-[#414536] text-base leading-6">
@@ -410,18 +410,18 @@ export default function AboutPage() {
                   Heritage is prepared fresh to order using aromatic Sri Lankan
                   spices and quality ingredients.
                 </p>
-                <div className="pt-2 flex gap-3">
+                <div className="pt-2 flex flex-wrap gap-3">
                   <Link
                     href="/book"
                     onClick={() => setStoryModalOpen(false)}
-                    className="btn-figma-primary px-6 py-3 text-sm"
+                    className="btn-figma-primary px-6 py-3 text-sm text-center flex-1 sm:flex-initial"
                   >
                     Book A Table
                   </Link>
                   <Link
                     href="/menu"
                     onClick={() => setStoryModalOpen(false)}
-                    className="btn-figma-outline px-6 py-3 text-sm"
+                    className="btn-figma-outline px-6 py-3 text-sm text-center flex-1 sm:flex-initial"
                   >
                     Browse Menu
                   </Link>

@@ -271,7 +271,7 @@ export default function CinematicHero() {
       <section
         ref={sectionRef}
         aria-label="Isnapulla Heritage Family Restaurant Entrance"
-        className="relative h-screen w-full overflow-hidden bg-[#0b0908] select-none"
+        className="relative h-screen supports-[height:100svh]:h-[100svh] min-h-[520px] w-full overflow-hidden bg-[#0b0908] select-none"
       >
         {/* Pre-hydration / Poster Backdrop */}
         <div
@@ -330,10 +330,10 @@ export default function CinematicHero() {
         {/* Initial Welcome Heading + Logo (visible at scroll = 0, fades out on 1st scroll) */}
         <div
           ref={scrollCueRef}
-          className="absolute inset-x-0 bottom-10 sm:bottom-14 z-[10] px-6 text-center pointer-events-none"
+          className="absolute inset-x-0 bottom-8 sm:bottom-14 z-[10] px-4 sm:px-6 text-center pointer-events-none"
         >
           <div className="max-w-3xl mx-auto flex flex-col items-center">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[#c9a66b] shadow-[0_8px_30px_rgba(0,0,0,0.85)] mb-4">
+            <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[#c9a66b] shadow-[0_8px_30px_rgba(0,0,0,0.85)] mb-3 sm:mb-4">
               <Image
                 src="/logo.jpg"
                 alt="Isnapulla Heritage Logo"
@@ -343,8 +343,8 @@ export default function CinematicHero() {
                 className="object-cover"
               />
             </div>
-            <span className="block w-14 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3.5" />
-            <h2 className="font-playfair font-normal text-2xl sm:text-4xl lg:text-[42px] leading-[1.2] text-[#f6efe3] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
+            <span className="block w-12 sm:w-14 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3 sm:mb-3.5" />
+            <h2 className="font-playfair font-normal text-xl min-[380px]:text-2xl sm:text-4xl lg:text-[42px] leading-[1.2] text-[#f6efe3] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
               Welcome to{" "}
               <span className="italic text-[#dfc085]">
                 Dharga Town&apos;s Tastiest
@@ -355,47 +355,47 @@ export default function CinematicHero() {
         </div>
 
         {/* CHOREOGRAPHED HERO TEXT — Hidden at start, reveals in style on scroll */}
-        <div className="absolute inset-x-0 bottom-8 sm:bottom-12 z-[10] px-6 text-center pointer-events-none">
+        <div className="absolute inset-x-0 bottom-6 sm:bottom-12 z-[10] px-4 sm:px-6 text-center pointer-events-none">
           <div className="max-w-3xl mx-auto flex flex-col items-center">
             <span
               ref={ruleRef}
-              className="block w-16 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3.5 opacity-0 invisible origin-center"
+              className="block w-14 sm:w-16 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-2.5 sm:mb-3.5 opacity-0 invisible origin-center"
             />
 
             <p
               ref={eyebrowRef}
-              className="text-[11px] sm:text-xs tracking-[0.42em] uppercase text-[#d8b474] font-medium mb-3 opacity-0 invisible drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+              className="text-[10px] sm:text-xs tracking-[0.24em] sm:tracking-[0.42em] uppercase text-[#d8b474] font-medium mb-2 sm:mb-3 opacity-0 invisible drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             >
               GOOD FOOD. GREAT TIMES.
             </p>
 
             <h1
               ref={titleRef}
-              className="font-playfair font-normal text-3xl sm:text-5xl lg:text-[56px] leading-[1.1] text-[#f6efe3] tracking-[-0.01em] mb-3.5 opacity-0 invisible drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
+              className="font-playfair font-normal text-2xl min-[380px]:text-3xl sm:text-5xl lg:text-[56px] leading-[1.12] text-[#f6efe3] tracking-[-0.01em] mb-2.5 sm:mb-3.5 opacity-0 invisible drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
             >
               Isnapulla Heritage Family Restaurant
             </h1>
 
             <p
               ref={subtitleRef}
-              className="font-dm-sans text-sm sm:text-base lg:text-[17px] text-[#e0d4c0]/92 max-w-xl mx-auto leading-relaxed mb-6 opacity-0 invisible drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
+              className="font-dm-sans text-xs min-[380px]:text-sm sm:text-base lg:text-[17px] text-[#e0d4c0]/92 max-w-xl mx-auto leading-relaxed mb-4 sm:mb-6 opacity-0 invisible drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
             >
               A place where tradition meets taste... for you and your family.
             </p>
 
             <div
               ref={actionsRef}
-              className="flex flex-wrap items-center justify-center gap-3.5 opacity-0 invisible pointer-events-auto"
+              className="flex flex-col min-[380px]:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 w-full min-[380px]:w-auto max-w-xs min-[380px]:max-w-none opacity-0 invisible pointer-events-auto"
             >
               <Link
                 href="/menu"
-                className="px-7 py-3 rounded-full bg-[#c9a66b] hover:bg-[#dfc089] text-[#0c0a09] text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 shadow-lg"
+                className="w-full min-[380px]:w-auto text-center px-6 sm:px-7 py-3 rounded-full bg-[#c9a66b] hover:bg-[#dfc089] text-[#0c0a09] text-xs font-bold tracking-[0.18em] sm:tracking-[0.2em] uppercase transition-all duration-300 shadow-lg"
               >
                 Explore Menu
               </Link>
               <Link
                 href="/book"
-                className="px-7 py-3 rounded-full bg-[#120e0b]/70 hover:bg-[#f4ece0]/15 backdrop-blur-md border border-[#c9a66b]/55 text-[#f5ede0] text-xs font-semibold tracking-[0.2em] uppercase transition-all duration-300"
+                className="w-full min-[380px]:w-auto text-center px-6 sm:px-7 py-3 rounded-full bg-[#120e0b]/70 hover:bg-[#f4ece0]/15 backdrop-blur-md border border-[#c9a66b]/55 text-[#f5ede0] text-xs font-semibold tracking-[0.18em] sm:tracking-[0.2em] uppercase transition-all duration-300"
               >
                 Book A Table
               </Link>

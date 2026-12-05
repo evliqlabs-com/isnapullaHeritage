@@ -95,15 +95,15 @@ function MenuContent() {
   return (
     <>
       {/* TOP MENU SECTION (Figma Node 0:709) */}
-      <section className="pt-16 sm:pt-20 pb-24 bg-white" data-node-id="0:709">
-        <div className="max-w-[1296px] mx-auto px-6">
+      <section className="pt-12 sm:pt-20 pb-16 sm:pb-24 bg-white" data-node-id="0:709">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           {/* Heading */}
-          <div className="text-center max-w-[620px] mx-auto mb-12">
+          <div className="text-center max-w-[620px] mx-auto mb-9 sm:mb-12">
             <motion.h1
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              className="font-playfair font-normal text-5xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-5"
+              className="font-playfair font-normal text-4xl min-[380px]:text-5xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-4 sm:mb-5"
             >
               Our Menu
             </motion.h1>
@@ -118,7 +118,7 @@ function MenuContent() {
             </motion.p>
 
             {/* Search + Original Menu Card Viewer */}
-            <div className="mt-7 flex flex-col sm:flex-row items-center gap-3">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <div className="relative flex-1 w-full">
                 <Search className="w-4 h-4 text-[#737865] absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
@@ -126,14 +126,14 @@ function MenuContent() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Kottu, Biriyani, Mojito, Watalappam..."
-                  className="w-full h-[48px] rounded-full border border-[#DBDFD0] focus:border-[#AD343E] pl-11 pr-10 text-sm text-[#2C2F24] placeholder-[#737865] focus:outline-none transition-colors"
+                  className="w-full h-[48px] rounded-full border border-[#DBDFD0] focus:border-[#AD343E] pl-11 pr-10 text-base sm:text-sm text-[#2C2F24] placeholder-[#737865] focus:outline-none transition-colors"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#737865] hover:text-[#2C2F24] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#737865] hover:text-[#2C2F24] cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -146,7 +146,7 @@ function MenuContent() {
                   setCardPage(0);
                   setCardModalOpen(true);
                 }}
-                className="h-[48px] px-5 rounded-full border border-[#DBDFD0] hover:border-[#2C2F24] text-xs font-bold uppercase tracking-wider text-[#2C2F24] inline-flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
+                className="h-[48px] px-5 rounded-full border border-[#DBDFD0] hover:border-[#2C2F24] text-xs font-bold uppercase tracking-wider text-[#2C2F24] inline-flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer"
               >
                 <FileImage className="w-4 h-4 text-[#AD343E]" />
                 View Menu Card
@@ -154,8 +154,8 @@ function MenuContent() {
             </div>
           </div>
 
-          {/* Figma Pill Tabs (Node 0:790) */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
+          {/* Figma Pill Tabs (swipeable on mobile, wrapped on tablet/desktop) */}
+          <div className="flex sm:flex-wrap items-center sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-10 sm:mb-14 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {FIGMA_MENU_TABS.map((tab) => {
               const active = selectedTab === tab.id;
               return (
@@ -163,7 +163,7 @@ function MenuContent() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedTab(tab.id)}
-                  className={`min-w-[110px] h-[48px] px-6 rounded-[50px] text-sm sm:text-base font-bold transition-all cursor-pointer ${
+                  className={`shrink-0 snap-start min-w-[96px] sm:min-w-[110px] h-[44px] sm:h-[48px] px-5 sm:px-6 rounded-[50px] text-sm sm:text-base font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-[#AD343E] text-white shadow-md"
                       : "bg-white border border-[#DBDFD0] text-[#2C2F24] hover:border-[#AD343E]"
@@ -300,11 +300,11 @@ function MenuContent() {
       </section>
 
       {/* BOTTOM WAYS TO ORDER SECTION (Figma Node 0:657) */}
-      <section className="py-24 bg-[#F9F9F7]" data-node-id="0:657">
-        <div className="max-w-[1296px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-16 sm:py-24 bg-[#F9F9F7]" data-node-id="0:657">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <ScrollReveal direction="left" className="lg:col-span-4 space-y-5">
-              <h2 className="font-playfair font-medium text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+              <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
                 Order direct or book for events
               </h2>
               <p className="text-[#414536] text-base leading-6">
@@ -316,15 +316,15 @@ function MenuContent() {
 
             <ScrollReveal
               direction="right"
-              className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5"
+              className="lg:col-span-8 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5"
             >
               {ORDER_CHANNELS.map((ch) => (
                 <div
                   key={ch.title}
-                  className="h-[90px] rounded-[12px] bg-white border border-[#F9F9F7] figma-card-shadow px-6 flex flex-col justify-center items-center text-center"
+                  className="h-[84px] sm:h-[90px] rounded-[12px] bg-white border border-[#F9F9F7] figma-card-shadow px-4 sm:px-6 flex flex-col justify-center items-center text-center"
                 >
                   <span
-                    className="font-bold text-lg tracking-tight"
+                    className="font-bold text-base sm:text-lg tracking-tight"
                     style={{ color: ch.accent }}
                   >
                     {ch.title}
@@ -345,55 +345,62 @@ function MenuContent() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCardModalOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[85] flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[85] flex items-center justify-center p-2.5 sm:p-4"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-6xl w-full bg-white rounded-[16px] p-4 shadow-2xl"
+              className="max-w-6xl w-full max-h-[92dvh] overflow-y-auto bg-white rounded-[16px] p-3 sm:p-4 shadow-2xl"
             >
-              <div className="flex items-center justify-between pb-3 px-2">
-                <span className="font-bold text-sm text-[#2C2F24] uppercase tracking-wider">
-                  Isnapulla Heritage — Official Printed Menu Card
-                </span>
+              <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 px-1 sm:px-2">
+                <div className="min-w-0">
+                  <span className="font-bold text-xs sm:text-sm text-[#2C2F24] uppercase tracking-wider block truncate">
+                    Isnapulla Heritage — Official Printed Menu Card
+                  </span>
+                  <span className="sm:hidden text-[11px] text-[#737865] block mt-0.5">
+                    Swipe sideways on the card to zoom &amp; read prices →
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => setCardModalOpen(false)}
                   aria-label="Close modal"
-                  className="p-2 rounded-full hover:bg-[#F9F9F7] text-[#2C2F24] cursor-pointer"
+                  className="w-9 h-9 rounded-full hover:bg-[#F9F9F7] text-[#2C2F24] inline-flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <div className="relative w-full aspect-[1024/486] rounded-[12px] overflow-hidden bg-black">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={cardPage}
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -24 }}
-                    transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={MENU_CARD_PAGES[cardPage].src}
-                      alt={`Isnapulla Heritage Menu Card — ${MENU_CARD_PAGES[cardPage].label}`}
-                      fill
-                      sizes="95vw"
-                      className="object-contain"
-                      priority
-                    />
-                  </motion.div>
-                </AnimatePresence>
+              <div className="relative rounded-[12px] overflow-x-auto sm:overflow-hidden bg-black">
+                <div className="relative min-w-[680px] sm:min-w-0 w-full aspect-[1024/486]">
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.div
+                      key={cardPage}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -24 }}
+                      transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={MENU_CARD_PAGES[cardPage].src}
+                        alt={`Isnapulla Heritage Menu Card — ${MENU_CARD_PAGES[cardPage].label}`}
+                        fill
+                        sizes="(max-width: 640px) 720px, 95vw"
+                        className="object-contain"
+                        priority
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
                 <button
                   type="button"
                   onClick={() =>
                     setCardPage((p) => (p + MENU_CARD_PAGES.length - 1) % MENU_CARD_PAGES.length)
                   }
                   aria-label="Previous page"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#AD343E] text-white flex items-center justify-center cursor-pointer transition-colors"
+                  className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#AD343E] text-white items-center justify-center cursor-pointer transition-colors"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -401,19 +408,19 @@ function MenuContent() {
                   type="button"
                   onClick={() => setCardPage((p) => (p + 1) % MENU_CARD_PAGES.length)}
                   aria-label="Next page"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#AD343E] text-white flex items-center justify-center cursor-pointer transition-colors"
+                  className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#AD343E] text-white items-center justify-center cursor-pointer transition-colors"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 px-2">
-                <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3.5 sm:pt-4 px-1 sm:px-2">
+                <div className="flex flex-wrap gap-2">
                   {MENU_CARD_PAGES.map((page, idx) => (
                     <button
                       key={page.src}
                       type="button"
                       onClick={() => setCardPage(idx)}
-                      className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-colors cursor-pointer ${
+                      className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold tracking-wide transition-colors cursor-pointer ${
                         cardPage === idx
                           ? "bg-[#2C2F24] text-white"
                           : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0] hover:border-[#2C2F24]"
@@ -427,7 +434,7 @@ function MenuContent() {
                   href={MENU_CARD_PAGES[cardPage].src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-bold uppercase tracking-wider text-[#AD343E] hover:underline"
+                  className="text-xs font-bold uppercase tracking-wider text-[#AD343E] hover:underline self-start sm:self-auto"
                 >
                   Open full size ↗
                 </a>

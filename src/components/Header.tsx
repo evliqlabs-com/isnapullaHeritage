@@ -61,25 +61,23 @@ export default function Header() {
       }`}
     >
       {/* Figma Top Utility Bar (#474747, 45px height) */}
-      <div className="bg-[#474747] text-[#F9F9F7] text-xs sm:text-sm">
-        <div className="max-w-[1296px] mx-auto px-4 sm:px-6 h-[45px] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-5 sm:gap-7 overflow-hidden">
+      <div className="bg-[#474747] text-[#F9F9F7] text-[11px] sm:text-sm">
+        <div className="max-w-[1296px] mx-auto px-3.5 sm:px-6 h-9 sm:h-[45px] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-4 sm:gap-7 min-w-0 overflow-hidden">
             <a
-              href="https://www.facebook.com/profile.php?id=100063953413099"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-[#DBDFD0] transition-colors shrink-0"
+              href="tel:+94777262090"
+              className="flex items-center gap-1.5 sm:gap-2 hover:text-[#DBDFD0] transition-colors truncate"
             >
-              <Phone className="w-4 h-4 text-[#F9F9F7]" />
-              <span>Order &amp; Catering Desk</span>
+              <Phone className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F9F9F7] shrink-0" />
+              <span className="truncate">+94 77 726 2090 • Catering Desk</span>
             </a>
             <a
               href="https://www.facebook.com/profile.php?id=100063953413099"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:flex items-center gap-2 hover:text-[#DBDFD0] transition-colors truncate"
+              className="hidden md:flex items-center gap-2 hover:text-[#DBDFD0] transition-colors truncate"
             >
-              <Mail className="w-4 h-4 text-[#F9F9F7]" />
+              <Mail className="w-4 h-4 text-[#F9F9F7] shrink-0" />
               <span>Isnapulla Heritage • Taste of the Pot</span>
             </a>
           </div>
@@ -142,18 +140,18 @@ export default function Header() {
       <div
         className={`transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.06)] py-3"
-            : "bg-[#F9F9F7] py-4"
+            ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.06)] py-2.5 sm:py-3"
+            : "bg-[#F9F9F7] py-3 sm:py-4"
         }`}
       >
-        <div className="max-w-[1296px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="max-w-[1296px] mx-auto px-3.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
           {/* Logo */}
           <Link
             href="/"
             onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-2 sm:gap-3 group min-w-0"
           >
-            <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shadow-xs transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shadow-xs transition-transform duration-300 group-hover:scale-105 shrink-0">
               <Image
                 src="/logo.jpg"
                 alt="Isnapulla Heritage Logo"
@@ -163,11 +161,11 @@ export default function Header() {
                 priority
               />
             </div>
-            <div className="leading-tight">
-              <span className="font-playfair font-semibold italic text-xl sm:text-[26px] tracking-[-0.4px] text-[#474747] block">
+            <div className="leading-tight min-w-0">
+              <span className="font-playfair font-semibold italic text-[17px] min-[380px]:text-xl sm:text-[26px] tracking-[-0.4px] text-[#474747] block truncate">
                 Isnapulla Heritage
               </span>
-              <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#AD343E] block">
+              <span className="text-[9px] min-[380px]:text-[11px] font-medium tracking-[0.13em] sm:tracking-[0.18em] uppercase text-[#AD343E] block truncate">
                 Taste of the Pot
               </span>
             </div>
@@ -197,12 +195,12 @@ export default function Header() {
           </nav>
 
           {/* Right CTA & Order Tray */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open order tray"
-              className="relative inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] text-[#2C2F24] text-sm font-bold transition-colors cursor-pointer"
+              className="relative inline-flex items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] text-[#2C2F24] text-sm font-bold transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 text-[#AD343E]" />
               <span className="hidden sm:inline">Tray</span>
@@ -224,7 +222,7 @@ export default function Header() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="lg:hidden p-2.5 rounded-full bg-white border border-[#DBDFD0] text-[#2C2F24] cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-full bg-white border border-[#DBDFD0] text-[#2C2F24] inline-flex items-center justify-center cursor-pointer"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -240,9 +238,9 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden bg-white border-b border-[#DBDFD0] shadow-xl px-6 py-5"
+            className="lg:hidden bg-white border-b border-[#DBDFD0] shadow-xl px-4 sm:px-6 py-4 sm:py-5 max-h-[calc(100dvh-100px)] overflow-y-auto"
           >
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const active = pathname === item.href;
                 return (
@@ -250,7 +248,7 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`px-4 py-3 rounded-xl text-base font-medium ${
+                    className={`px-4 py-3 rounded-xl text-base font-medium min-h-[44px] flex items-center ${
                       active
                         ? "bg-[#DBDFD0] text-[#2C2F24] font-bold"
                         : "text-[#2C2F24] hover:bg-[#F9F9F7]"

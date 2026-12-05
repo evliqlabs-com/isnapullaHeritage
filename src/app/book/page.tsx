@@ -123,7 +123,7 @@ export default function BookPage() {
                       onChange={(e) =>
                         setForm({ ...form, date: e.target.value })
                       }
-                      className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] focus:outline-none"
+                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -135,7 +135,7 @@ export default function BookPage() {
                       onChange={(e) =>
                         setForm({ ...form, time: e.target.value })
                       }
-                      className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
+                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
                     >
                       {[
                         "12:00 PM",
@@ -168,7 +168,7 @@ export default function BookPage() {
                         setForm({ ...form, name: e.target.value })
                       }
                       placeholder="Enter your name"
-                      className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -183,7 +183,7 @@ export default function BookPage() {
                         setForm({ ...form, phone: e.target.value })
                       }
                       placeholder="+94 7X XXX XXXX"
-                      className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -198,7 +198,7 @@ export default function BookPage() {
                     onChange={(e) =>
                       setForm({ ...form, persons: e.target.value })
                     }
-                    className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
+                    className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
                   >
                     {[
                       "1 Person",

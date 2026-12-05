@@ -122,15 +122,15 @@ export default function PagesHighlights() {
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
 
   return (
-    <main className="bg-[#F9F9F7] py-16 sm:py-24" data-node-id="0:476">
-      <div className="max-w-[1296px] mx-auto px-6">
+    <main className="bg-[#F9F9F7] py-12 sm:py-24" data-node-id="0:476">
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
         {/* Title */}
-        <div className="text-center max-w-[680px] mx-auto mb-16">
+        <div className="text-center max-w-[680px] mx-auto mb-10 sm:mb-16">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-playfair font-normal text-5xl sm:text-[80px] leading-none text-[#2C2F24] mb-5"
+            className="font-playfair font-normal text-3xl min-[380px]:text-4xl sm:text-[80px] leading-[1.06] sm:leading-none text-[#2C2F24] mb-4 sm:mb-5"
           >
             Our Highlights &amp; Stories
           </motion.h1>
@@ -202,9 +202,9 @@ export default function PagesHighlights() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-3xl w-full bg-white rounded-[16px] overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
+              className="max-w-3xl w-full bg-white rounded-[16px] overflow-hidden shadow-2xl max-h-[90dvh] overflow-y-auto"
             >
-              <div className="relative h-72 sm:h-96">
+              <div className="relative h-52 sm:h-96">
                 <Image
                   src={activeArticle.image}
                   alt={activeArticle.title}
@@ -222,11 +222,11 @@ export default function PagesHighlights() {
                 </button>
               </div>
 
-              <div className="p-8 sm:p-10 space-y-5">
+              <div className="p-5 sm:p-10 space-y-4 sm:space-y-5">
                 <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#AD343E]">
                   {activeArticle.category}
                 </div>
-                <h2 className="font-playfair text-3xl sm:text-4xl text-[#2C2F24]">
+                <h2 className="font-playfair text-2xl sm:text-4xl text-[#2C2F24]">
                   {activeArticle.title}
                 </h2>
                 {activeArticle.details.map((para, i) => (
@@ -234,18 +234,18 @@ export default function PagesHighlights() {
                     {para}
                   </p>
                 ))}
-                <div className="pt-4 flex flex-wrap gap-3">
+                <div className="pt-3 sm:pt-4 flex flex-wrap gap-3">
                   <Link
                     href="/menu"
                     onClick={() => setActiveArticle(null)}
-                    className="btn-figma-primary px-7 py-3.5 text-sm"
+                    className="btn-figma-primary px-6 sm:px-7 py-3.5 text-sm text-center flex-1 sm:flex-initial"
                   >
                     Order From Menu
                   </Link>
                   <Link
                     href="/book"
                     onClick={() => setActiveArticle(null)}
-                    className="btn-figma-outline px-7 py-3.5 text-sm"
+                    className="btn-figma-outline px-6 sm:px-7 py-3.5 text-sm text-center flex-1 sm:flex-initial"
                   >
                     Book A Table
                   </Link>

@@ -14,13 +14,13 @@ export default function Footer() {
   );
 
   return (
-    <footer className="bg-[#474747] text-white pt-20 pb-12">
-      <div className="max-w-[1296px] mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-[#414536]">
+    <footer className="bg-[#474747] text-white pt-14 sm:pt-20 pb-10 sm:pb-12">
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-16 border-b border-[#414536]">
           {/* Col 1: Brand + Social */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="sm:col-span-2 lg:col-span-6 space-y-6">
             <Link href="/" className="flex items-center gap-3 w-fit">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shrink-0">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shrink-0">
                 <Image
                   src="/logo.jpg"
                   alt="Isnapulla Heritage"
@@ -30,16 +30,16 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <span className="font-playfair font-semibold italic text-[28px] leading-tight text-white block">
+                <span className="font-playfair font-semibold italic text-2xl sm:text-[28px] leading-tight text-white block">
                   Isnapulla Heritage
                 </span>
-                <span className="text-xs tracking-[0.2em] uppercase text-[#DBDFD0] block">
+                <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#DBDFD0] block">
                   Restaurant &amp; Catering
                 </span>
               </div>
             </Link>
 
-            <p className="text-[#ADB29E] text-base leading-6 max-w-[293px]">
+            <p className="text-[#ADB29E] text-base leading-6 max-w-md lg:max-w-[293px]">
               Bold contemporary flavours crafted fresh in the pot — from signature
               4 &amp; 6 person Sawans to sizzling Kottu, mojitos, and full-service
               event catering.
@@ -100,8 +100,8 @@ export default function Footer() {
 
           {/* Col 2: Pages */}
           <div className="lg:col-span-3">
-            <h4 className="font-bold text-base text-white mb-8">Pages</h4>
-            <ul className="space-y-4 text-[#DBDFD0] text-base">
+            <h4 className="font-bold text-base text-white mb-5 sm:mb-8">Pages</h4>
+            <ul className="space-y-3.5 sm:space-y-4 text-[#DBDFD0] text-base">
               {[
                 { label: "Home", href: "/" },
                 { label: "About", href: "/about" },
@@ -121,8 +121,8 @@ export default function Footer() {
 
           {/* Col 3: Menu Categories */}
           <div className="lg:col-span-3">
-            <h4 className="font-bold text-base text-white mb-8">Menu Highlights</h4>
-            <ul className="space-y-4 text-[#DBDFD0] text-base">
+            <h4 className="font-bold text-base text-white mb-5 sm:mb-8">Menu Highlights</h4>
+            <ul className="space-y-3.5 sm:space-y-4 text-[#DBDFD0] text-base">
               {[
                 { label: "Heritage Sawan", href: "/menu?tab=sawan" },
                 { label: "Rice & Kottu", href: "/menu?tab=rice-kottu" },

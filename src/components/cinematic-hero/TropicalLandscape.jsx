@@ -71,8 +71,8 @@ function PalmTree({ position, height = 7.5, lean = [0.08, 0.04], frondCount = 11
 export default function TropicalLandscape({ materials, quality }) {
   const geo = useMemo(() => {
     return {
-      forecourt: worldPlane(28, 30, 2.2),
-      walkway: worldPlane(5.2, 22, 1.6),
+      forecourt: worldPlane(28, 36, 2.2),
+      walkway: worldPlane(5.2, 28, 1.6),
       lawn: worldPlane(130, 130, 6),
       planterWall: worldBox(8.4, 0.58, 4.6, 2.2),
       shrub: lumpySphere(quality === "high" ? 3 : 2),
@@ -119,7 +119,7 @@ export default function TropicalLandscape({ materials, quality }) {
         geometry={geo.forecourt}
         material={materials.paving}
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.0, 11.5]}
+        position={[0, 0.0, 14.5]}
         receiveShadow={quality === "high"}
       />
 
@@ -128,7 +128,7 @@ export default function TropicalLandscape({ materials, quality }) {
         geometry={geo.walkway}
         material={materials.paving}
         rotation={[-Math.PI / 2, 0, 0]}
-        position={[0, 0.008, 12.5]}
+        position={[0, 0.008, 15.5]}
       />
 
       {/* Flanking raised stone planter walls in foreground */}

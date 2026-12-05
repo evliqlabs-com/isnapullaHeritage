@@ -96,7 +96,7 @@ export default function HomePage() {
 
       {/* 2. BROWSE OUR MENU (Figma Node 0:1206) */}
       <section className="py-16 sm:py-24 lg:py-[100px] bg-white" data-node-id="0:1206">
-        <div className="max-w-[1296px] mx-auto px-6">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <ScrollReveal className="text-center mb-10 sm:mb-16">
             <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
               Browse Our Menu
@@ -154,7 +154,7 @@ export default function HomePage() {
 
       {/* 3. ABOUT + OVERLAPPING VISIT CARD (Figma Node 0:1180) */}
       <section className="py-16 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:1180">
-        <div className="max-w-[1296px] mx-auto px-6">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
             <ScrollReveal direction="left" className="lg:col-span-6 relative pb-12 sm:pb-16">
               <div className="relative h-[300px] min-[400px]:h-[360px] sm:h-[566px] w-full sm:w-[90%] rounded-[12px] overflow-hidden">
@@ -228,7 +228,7 @@ export default function HomePage() {
 
       {/* 5. POT-FRESH COLLAGE (Figma Node 0:1119) */}
       <section className="py-16 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:1119">
-        <div className="max-w-[1296px] mx-auto px-6">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
             <ScrollReveal
               direction="left"
@@ -302,7 +302,7 @@ export default function HomePage() {
 
       {/* 6. WHAT OUR CUSTOMERS SAY (Figma Node 0:1076) */}
       <section className="py-16 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:1076">
-        <div className="max-w-[1296px] mx-auto px-6">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <ScrollReveal className="text-center mb-10 sm:mb-16">
             <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
               What Our Customers Say
@@ -354,7 +354,7 @@ export default function HomePage() {
 
       {/* 7. OUR STORIES & HIGHLIGHTS (Figma Node 0:1022) */}
       <section className="py-16 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:1022">
-        <div className="max-w-[1296px] mx-auto px-6">
+        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <ScrollReveal className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10 sm:mb-16">
             <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
               Our Stories &amp; Highlights

@@ -41,16 +41,16 @@ export default function OrderDrawer() {
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
             className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-[#DBDFD0] z-[80] flex flex-col shadow-2xl"
           >
-            <div className="flex items-center justify-between px-6 py-5 border-b border-[#DBDFD0] bg-[#F9F9F7]">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#AD343E]/10 flex items-center justify-center text-[#AD343E]">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-[#DBDFD0] bg-[#F9F9F7]">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-[#AD343E]/10 flex items-center justify-center text-[#AD343E] shrink-0">
                   <ShoppingBag className="w-5 h-5" />
                 </div>
-                <div>
-                  <h3 className="font-playfair font-medium text-xl text-[#2C2F24]">
+                <div className="min-w-0">
+                  <h3 className="font-playfair font-medium text-lg sm:text-xl text-[#2C2F24]">
                     Your Order Tray
                   </h3>
-                  <p className="text-xs text-[#737865]">
+                  <p className="text-xs text-[#737865] truncate">
                     Pre-select dishes for dine-in, takeaway, or catering
                   </p>
                 </div>
@@ -59,13 +59,13 @@ export default function OrderDrawer() {
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close tray"
-                className="p-2 rounded-full hover:bg-[#DBDFD0]/50 text-[#414536] cursor-pointer"
+                className="w-9 h-9 rounded-full hover:bg-[#DBDFD0]/50 text-[#414536] inline-flex items-center justify-center shrink-0 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-6 py-5 space-y-3">
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3">
               {items.length === 0 ? (
                 <div className="text-center py-20">
                   <ShoppingBag className="w-12 h-12 text-[#DBDFD0] mx-auto mb-4" />
@@ -97,11 +97,11 @@ export default function OrderDrawer() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => updateQty(item.key, -1)}
-                        className="w-7 h-7 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export default function OrderDrawer() {
                       <button
                         type="button"
                         onClick={() => updateQty(item.key, 1)}
-                        className="w-7 h-7 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -120,7 +120,7 @@ export default function OrderDrawer() {
                       <button
                         type="button"
                         onClick={() => removeItem(item.key)}
-                        className="p-1.5 text-[#737865] hover:text-[#AD343E] transition-colors cursor-pointer"
+                        className="p-2 text-[#737865] hover:text-[#AD343E] transition-colors cursor-pointer"
                         aria-label="Remove item"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -132,31 +132,31 @@ export default function OrderDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className="p-6 border-t border-[#DBDFD0] bg-[#F9F9F7] space-y-4">
-                <div className="flex items-center justify-between">
+              <div className="p-4 sm:p-6 border-t border-[#DBDFD0] bg-[#F9F9F7] space-y-4">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium text-[#414536]">
                     Estimated Total
                   </span>
-                  <span className="text-2xl font-bold text-[#AD343E]">
+                  <span className="text-xl sm:text-2xl font-bold text-[#AD343E]">
                     Rs. {subtotal.toLocaleString()}
                   </span>
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={clearCart}
-                    className="px-5 py-3.5 rounded-full border border-[#DBDFD0] hover:border-[#2C2F24] text-xs font-bold text-[#2C2F24] transition-colors cursor-pointer"
+                    className="px-4 sm:px-5 py-3.5 rounded-full border border-[#DBDFD0] hover:border-[#2C2F24] text-xs font-bold text-[#2C2F24] transition-colors cursor-pointer"
                   >
                     Clear
                   </button>
                   <button
                     type="button"
                     onClick={handleProceed}
-                    className="flex-1 btn-figma-primary py-3.5 px-6 text-sm flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 btn-figma-primary py-3.5 px-4 sm:px-6 text-sm flex items-center justify-center gap-2 cursor-pointer"
                   >
                     Attach to Booking
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
               </div>

@@ -53,22 +53,17 @@ function ExperienceStage({ scrollState, quality, onFirstFrame }) {
     const camProgress = s.camProgress;
     const doorProgress = s.doorProgress;
 
-    // Responsive framing: on narrow / portrait viewports, widen the FOV a little and
-    // pull the camera back just enough that the full facade (roof overhang + sign)
-    // fits horizontally. Landscape/desktop (aspect >= ~1.15) stays exactly unchanged.
+    // Responsive framing: on narrow / portrait viewports, widen the FOV and
+    // pull the camera back smoothly so the heritage roof, backlit signboard, and
+    // entrance columns fit comfortably without fog washout or paving seams.
+    // Landscape/desktop (aspect >= 1) remains 100% unchanged.
     const aspect = sz.width / Math.max(1, sz.height);
-    // 0 at aspect >= 1, ramps to 1 at aspect <= 0.45 (tall phones)
     const portraitT = THREE.MathUtils.clamp((1 - aspect) / 0.55, 0, 1);
 
-    const startFov = THREE.MathUtils.lerp(44, 58, portraitT);
-    const endFov = THREE.MathUtils.lerp(39, 52, portraitT);
+    const startFov = THREE.MathUtils.lerp(44, 62, portraitT);
+    const endFov = THREE.MathUtils.lerp(39, 50, portraitT);
 
-    // Required distance so the facade half-width (~9.6 world units) fits the frame
-    const facadeHalfWidth = 9.6;
-    const startHalfTan = Math.tan(THREE.MathUtils.degToRad(startFov / 2));
-    const fitZ = facadeHalfWidth / Math.max(0.0001, startHalfTan * aspect);
-
-    const startZ = Math.max(20.6, fitZ);
+    const startZ = THREE.MathUtils.lerp(20.6, 26.2, portraitT);
     const endZ = 2.55 + portraitT * 0.35;
     const startY = 2.48;
     const endY = 1.72;
@@ -84,7 +79,7 @@ function ExperienceStage({ scrollState, quality, onFirstFrame }) {
 
     // On portrait phones, aim slightly lower at the start so the building sits in the
     // upper-middle of the frame, clear of the bottom overlay text.
-    const lookStartY = 2.72 - portraitT * 1.4;
+    const lookStartY = 2.72 - portraitT * 0.85;
     const lookY = THREE.MathUtils.lerp(lookStartY, 1.76, camProgress);
     const lookZ = THREE.MathUtils.lerp(0.2, -6.4, camProgress);
     lookTarget.set(0, lookY, lookZ);
@@ -191,6 +186,8 @@ export default function RestaurantCanvas({ scrollState, quality = "high", onRead
       pmrem.dispose();
     };
   };
+
+  const dpr = quality === "high" ? [1, 2] : [1, 1.5];
 
   return (
     <Canvas

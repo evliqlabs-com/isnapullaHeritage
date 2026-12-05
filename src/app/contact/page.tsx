@@ -102,7 +102,7 @@ export default function ContactPage() {
                         setForm({ ...form, name: e.target.value })
                       }
                       placeholder="Enter your name"
-                      className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -117,7 +117,7 @@ export default function ContactPage() {
                         setForm({ ...form, email: e.target.value })
                       }
                       placeholder="Enter email address"
-                      className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -134,7 +134,7 @@ export default function ContactPage() {
                       setForm({ ...form, subject: e.target.value })
                     }
                     placeholder="Write a subject (e.g., Catering for 50 guests)"
-                    className="w-full min-w-0 h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                    className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
                   />
                 </div>
 
