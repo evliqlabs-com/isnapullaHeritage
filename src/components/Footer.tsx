@@ -14,11 +14,11 @@ export default function Footer() {
   );
 
   return (
-    <footer className="bg-[#474747] text-white pt-14 sm:pt-20 pb-10 sm:pb-12">
+    <footer className="bg-[#474747] text-white pt-12 sm:pt-20 pb-28 md:pb-12">
       <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 sm:pb-16 border-b border-[#414536]">
+        <div className="grid grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 pb-10 sm:pb-16 border-b border-[#414536]">
           {/* Col 1: Brand + Social */}
-          <div className="sm:col-span-2 lg:col-span-6 space-y-6">
+          <div className="col-span-2 lg:col-span-6 space-y-5 sm:space-y-6">
             <Link href="/" className="flex items-center gap-3 w-fit">
               <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shrink-0">
                 <Image

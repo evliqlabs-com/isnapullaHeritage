@@ -24,7 +24,7 @@ export default function ScrollToTop() {
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.85, y: 16 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Scroll to top"
-          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#AD343E] hover:bg-[#942932] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+          className="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#AD343E] hover:bg-[#942932] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

@@ -60,8 +60,8 @@ export default function Header() {
           : "opacity-100 translate-y-0 blur-0 pointer-events-auto"
       }`}
     >
-      {/* Figma Top Utility Bar (#474747, 45px height) */}
-      <div className="bg-[#474747] text-[#F9F9F7] text-[11px] sm:text-sm">
+      {/* Figma Top Utility Bar (#474747, 45px height — Desktop & Tablet only for sleek Mobile App Header) */}
+      <div className="hidden md:block bg-[#474747] text-[#F9F9F7] text-xs sm:text-sm">
         <div className="max-w-[1296px] mx-auto px-3.5 sm:px-6 h-9 sm:h-[45px] flex items-center justify-between gap-3">
           <div className="flex items-center gap-4 sm:gap-7 min-w-0 overflow-hidden">
             <a
@@ -196,11 +196,20 @@ export default function Header() {
 
           {/* Right CTA & Order Tray */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Mobile Instant Call Pill */}
+            <a
+              href="tel:+94777262090"
+              aria-label="Call Isnapulla Heritage"
+              className="md:hidden w-10 h-10 rounded-full bg-[#F9F9F7] border border-[#DBDFD0] text-[#AD343E] inline-flex items-center justify-center active:scale-95 transition-transform"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
+
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open order tray"
-              className="relative inline-flex items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] text-[#2C2F24] text-sm font-bold transition-colors cursor-pointer"
+              className="hidden md:inline-flex relative items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] text-[#2C2F24] text-sm font-bold transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4 text-[#AD343E]" />
               <span className="hidden sm:inline">Tray</span>
@@ -213,7 +222,7 @@ export default function Header() {
 
             <Link
               href="/book"
-              className="hidden sm:inline-flex btn-figma-outline px-6 py-2.5 text-[15px] leading-6"
+              className="hidden md:inline-flex btn-figma-outline px-6 py-2.5 text-[15px] leading-6"
             >
               Book A Table
             </Link>
@@ -222,7 +231,7 @@ export default function Header() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="lg:hidden w-10 h-10 rounded-full bg-white border border-[#DBDFD0] text-[#2C2F24] inline-flex items-center justify-center cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-full bg-white border border-[#DBDFD0] text-[#2C2F24] inline-flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -238,7 +247,7 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden bg-white border-b border-[#DBDFD0] shadow-xl px-4 sm:px-6 py-4 sm:py-5 max-h-[calc(100dvh-100px)] overflow-y-auto"
+            className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-[#DBDFD0] shadow-2xl px-4 sm:px-6 py-4 sm:py-5 max-h-[calc(100dvh-90px)] overflow-y-auto"
           >
             <div className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
@@ -248,23 +257,34 @@ export default function Header() {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`px-4 py-3 rounded-xl text-base font-medium min-h-[44px] flex items-center ${
+                    className={`px-4 py-3 rounded-xl text-base font-medium min-h-[44px] flex items-center justify-between ${
                       active
                         ? "bg-[#DBDFD0] text-[#2C2F24] font-bold"
                         : "text-[#2C2F24] hover:bg-[#F9F9F7]"
                     }`}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
+                    {active && <span className="w-2 h-2 rounded-full bg-[#AD343E]" />}
                   </Link>
                 );
               })}
-              <Link
-                href="/book"
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 btn-figma-primary py-3.5 text-center text-base"
-              >
-                Book A Table
-              </Link>
+
+              <div className="mt-2 pt-3 border-t border-[#DBDFD0]/70 grid grid-cols-2 gap-2.5">
+                <a
+                  href="tel:+94777262090"
+                  className="px-4 py-3 rounded-xl bg-[#F9F9F7] border border-[#DBDFD0] text-xs font-bold text-[#2C2F24] flex items-center justify-center gap-1.5"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#AD343E]" />
+                  Call Desk
+                </a>
+                <Link
+                  href="/book"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn-figma-primary py-3 text-center text-xs flex items-center justify-center"
+                >
+                  Book A Table
+                </Link>
+              </div>
             </div>
           </motion.div>
         )}

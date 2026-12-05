@@ -46,6 +46,9 @@ export default function CinematicHero() {
     scrollState.current.camProgress = 0;
     scrollState.current.doorProgress = 0;
 
+    // Prevent mobile browser URL-bar height changes from jittering GSAP pin/scrub
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -304,7 +307,7 @@ export default function CinematicHero() {
 
         {/* Real-Time Interactive 3D Environment */}
         {isWebGLMode && (
-          <div className="absolute inset-0 z-[3]">
+          <div className="absolute inset-0 z-[3] pointer-events-none">
             <RestaurantCanvas
               scrollState={scrollState}
               quality={mode}
@@ -355,7 +358,7 @@ export default function CinematicHero() {
         </div>
 
         {/* CHOREOGRAPHED HERO TEXT — Hidden at start, reveals in style on scroll */}
-        <div className="absolute inset-x-0 bottom-6 sm:bottom-12 z-[10] px-4 sm:px-6 text-center pointer-events-none">
+        <div className="absolute inset-x-0 bottom-24 md:bottom-12 z-[10] px-4 sm:px-6 text-center pointer-events-none">
           <div className="max-w-3xl mx-auto flex flex-col items-center">
             <span
               ref={ruleRef}

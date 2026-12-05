@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, ExternalLink, MapPin } from "lucide-react";
+import { CheckCircle2, ExternalLink, MapPin, Phone, Clock } from "lucide-react";
 import { EASE_OUT_EXPO, ScrollReveal } from "@/components/MotionPrimitives";
 
 export default function ContactPage() {
@@ -22,13 +22,13 @@ export default function ContactPage() {
   return (
     <main className="bg-white" data-node-id="0:353">
       {/* Top #F9F9F7 Hero Band (Figma Node 0:366) */}
-      <section className="bg-[#F9F9F7] pt-16 sm:pt-20 pb-48 sm:pb-56 px-6 text-center">
-        <div className="max-w-[545px] mx-auto">
+      <section className="bg-[#F9F9F7] pt-8 sm:pt-20 pb-6 sm:pb-56 px-4 sm:px-6 text-left sm:text-center">
+        <div className="max-w-[545px] sm:mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-playfair font-normal text-[40px] min-[360px]:text-5xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-5"
+            className="font-playfair font-normal text-4xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-3 sm:mb-5"
           >
             Contact Us
           </motion.h1>
@@ -36,22 +36,51 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="text-[#495460] text-base sm:text-lg leading-7"
+            className="text-[#495460] text-sm sm:text-lg leading-relaxed sm:leading-7"
           >
             Questions about our Heritage Sawans, wedding &amp; event catering, or
-            group dining? Send us a message below.
+            group dining? Reach us directly or send a note below.
           </motion.p>
+
+          {/* MOBILE INSTANT REACH PILLS */}
+          <div className="sm:hidden grid grid-cols-3 gap-2 pt-4">
+            <a
+              href="tel:+94777262090"
+              className="rounded-[14px] bg-white border border-[#DBDFD0] py-3 px-2 flex flex-col items-center gap-1 text-center shadow-2xs active:scale-95 transition-transform"
+            >
+              <Phone className="w-4 h-4 text-[#AD343E]" />
+              <span className="text-[11px] font-bold text-[#2C2F24]">Call Now</span>
+            </a>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Isnapulla+Heritage,+75B+Main+Street,+Dharga+Town+12090,+Sri+Lanka"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-[14px] bg-white border border-[#DBDFD0] py-3 px-2 flex flex-col items-center gap-1 text-center shadow-2xs active:scale-95 transition-transform"
+            >
+              <MapPin className="w-4 h-4 text-[#AD343E]" />
+              <span className="text-[11px] font-bold text-[#2C2F24]">Directions</span>
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=100063953413099"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-[14px] bg-[#2C2F24] text-white py-3 px-2 flex flex-col items-center gap-1 text-center shadow-2xs active:scale-95 transition-transform"
+            >
+              <Clock className="w-4 h-4 text-[#dfc085]" />
+              <span className="text-[11px] font-bold">11am–11pm</span>
+            </a>
+          </div>
         </div>
       </section>
 
       {/* Overlapping White Form Card + Bottom 3 Info Columns (Figma Nodes 0:371 & 0:355) */}
-      <section className="px-4 sm:px-6 pb-16 sm:pb-24">
-        <div className="max-w-[797px] mx-auto -mt-36 sm:-mt-44 relative z-10">
+      <section className="px-4 sm:px-6 pt-4 sm:pt-0 pb-12 sm:pb-24">
+        <div className="max-w-[797px] mx-auto mt-0 sm:-mt-44 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: EASE_OUT_EXPO }}
-            className="rounded-[16px] bg-white figma-card-shadow border border-[#F9F9F7] p-5 min-[360px]:p-7 sm:p-10"
+            className="rounded-[22px] sm:rounded-[16px] bg-white figma-card-shadow border border-[#DBDFD0]/70 sm:border-[#F9F9F7] p-5 min-[360px]:p-6 sm:p-10"
             data-node-id="0:371"
           >
             {submitted ? (

@@ -95,15 +95,15 @@ function MenuContent() {
   return (
     <>
       {/* TOP MENU SECTION (Figma Node 0:709) */}
-      <section className="pt-12 sm:pt-20 pb-16 sm:pb-24 bg-white" data-node-id="0:709">
+      <section className="pt-8 sm:pt-20 pb-16 sm:pb-24 bg-white" data-node-id="0:709">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           {/* Heading */}
-          <div className="text-center max-w-[620px] mx-auto mb-9 sm:mb-12">
+          <div className="text-left md:text-center max-w-[620px] md:mx-auto mb-5 md:mb-12">
             <motion.h1
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              className="font-playfair font-normal text-4xl min-[380px]:text-5xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-4 sm:mb-5"
+              className="font-playfair font-normal text-4xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-2.5 md:mb-5"
             >
               Our Menu
             </motion.h1>
@@ -111,14 +111,14 @@ function MenuContent() {
               initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_EXPO }}
-              className="text-[#495460] text-base sm:text-lg leading-7"
+              className="text-[#495460] text-sm md:text-lg leading-relaxed md:leading-7"
             >
               Every dish from our official Isnapulla Heritage menu card — cooked
               fresh in the pot with bold spices and generous portions.
             </motion.p>
 
-            {/* Search + Original Menu Card Viewer */}
-            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            {/* Desktop Search + Original Menu Card Viewer */}
+            <div className="hidden md:flex mt-7 items-center gap-3">
               <div className="relative flex-1 w-full">
                 <Search className="w-4 h-4 text-[#737865] absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
@@ -126,7 +126,7 @@ function MenuContent() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search Kottu, Biriyani, Mojito, Watalappam..."
-                  className="w-full h-[48px] rounded-full border border-[#DBDFD0] focus:border-[#AD343E] pl-11 pr-10 text-base sm:text-sm text-[#2C2F24] placeholder-[#737865] focus:outline-none transition-colors"
+                  className="w-full h-[48px] rounded-full border border-[#DBDFD0] focus:border-[#AD343E] pl-11 pr-10 text-sm text-[#2C2F24] placeholder-[#737865] focus:outline-none transition-colors"
                 />
                 {query && (
                   <button
@@ -154,8 +154,74 @@ function MenuContent() {
             </div>
           </div>
 
-          {/* Figma Pill Tabs (swipeable on mobile, wrapped on tablet/desktop) */}
-          <div className="flex sm:flex-wrap items-center sm:justify-center gap-2.5 sm:gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-10 sm:mb-14 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* MOBILE STICKY APP SEARCH + SWIPEABLE CATEGORY PILLS */}
+          <div className="md:hidden sticky top-[60px] z-30 -mx-4 px-4 pt-2.5 pb-3 bg-white/95 backdrop-blur-xl border-b border-[#DBDFD0]/70 mb-5 space-y-2.5">
+            <div className="flex items-center gap-2">
+              <div className="relative flex-1 min-w-0">
+                <Search className="w-4 h-4 text-[#737865] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search Kottu, Biriyani, Mojito..."
+                  className="w-full h-[42px] rounded-full bg-[#F9F9F7] border border-[#DBDFD0] focus:border-[#AD343E] pl-10 pr-9 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#737865]"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setCardPage(0);
+                  setCardModalOpen(true);
+                }}
+                aria-label="View Printed Menu Card"
+                className="h-[42px] px-3.5 rounded-full bg-[#F9F9F7] border border-[#DBDFD0] text-xs font-bold text-[#2C2F24] inline-flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform"
+              >
+                <FileImage className="w-4 h-4 text-[#AD343E]" />
+                <span>Card</span>
+              </button>
+            </div>
+
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
+              {FIGMA_MENU_TABS.map((tab) => {
+                const active = selectedTab === tab.id;
+                return (
+                  <button
+                    key={`mob-${tab.id}`}
+                    type="button"
+                    onClick={() => setSelectedTab(tab.id)}
+                    className={`relative shrink-0 h-9 px-4 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                      active
+                        ? "text-white"
+                        : "bg-[#F9F9F7] border border-[#DBDFD0] text-[#414536]"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="mobileMenuTabPill"
+                        transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-[#AD343E] shadow-xs -z-10"
+                      />
+                    )}
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Desktop Figma Pill Tabs (Node 0:790) */}
+          <div className="hidden md:flex flex-wrap items-center justify-center gap-3 mb-14">
             {FIGMA_MENU_TABS.map((tab) => {
               const active = selectedTab === tab.id;
               return (
@@ -163,7 +229,7 @@ function MenuContent() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedTab(tab.id)}
-                  className={`shrink-0 snap-start min-w-[96px] sm:min-w-[110px] h-[44px] sm:h-[48px] px-5 sm:px-6 rounded-[50px] text-sm sm:text-base font-bold transition-all cursor-pointer ${
+                  className={`min-w-[110px] h-[48px] px-6 rounded-[50px] text-base font-bold transition-all cursor-pointer ${
                     active
                       ? "bg-[#AD343E] text-white shadow-md"
                       : "bg-white border border-[#DBDFD0] text-[#2C2F24] hover:border-[#AD343E]"
@@ -175,9 +241,9 @@ function MenuContent() {
             })}
           </div>
 
-          {/* Figma 4-Column Dish Cards Grid (Node 0:713) */}
+          {/* Dish Items */}
           {filteredItems.length === 0 ? (
-            <div className="text-center py-20 rounded-[12px] bg-[#F9F9F7] border border-[#DBDFD0]">
+            <div className="text-center py-16 sm:py-20 rounded-[16px] bg-[#F9F9F7] border border-[#DBDFD0]">
               <p className="font-playfair text-2xl text-[#2C2F24] mb-2">
                 No dishes found
               </p>
@@ -186,7 +252,118 @@ function MenuContent() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <>
+              {/* MOBILE UI: Compact Horizontal App Dish Rows */}
+              <div className="md:hidden space-y-3">
+                {filteredItems.map((item) => {
+                  const vIdx = variantMap[item.id] ?? 0;
+                  const activeVariant = item.variants?.[vIdx];
+                  const price = activeVariant
+                    ? activeVariant.price
+                    : item.price ?? 0;
+                  const itemKey = activeVariant
+                    ? `${item.id}:${activeVariant.label}`
+                    : item.id;
+                  const isAdded = addedKey === itemKey;
+
+                  return (
+                    <motion.div
+                      layout={!prefersReduced}
+                      key={`mob-${item.id}`}
+                      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="rounded-[18px] border border-[#DBDFD0] bg-white p-3 flex gap-3.5 items-stretch shadow-[0_2px_12px_rgba(44,47,36,0.04)]"
+                    >
+                      <div className="relative w-24 min-[380px]:w-28 rounded-[14px] overflow-hidden bg-[#F9F9F7] shrink-0 self-stretch min-h-[104px]">
+                        <Image
+                          src={item.image}
+                          alt={item.name}
+                          fill
+                          sizes="112px"
+                          className="object-cover"
+                        />
+                        {item.badge && (
+                          <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#AD343E] text-white text-[9px] font-bold">
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
+                        <div>
+                          <div className="flex items-start justify-between gap-1.5">
+                            <h3 className="font-bold text-[15px] leading-snug text-[#2C2F24]">
+                              {item.name}
+                            </h3>
+                            {item.spicy && (
+                              <Flame className="w-3.5 h-3.5 text-[#AD343E] fill-current shrink-0 mt-0.5" />
+                            )}
+                          </div>
+                          <p className="text-xs text-[#737865] line-clamp-2 mt-0.5 leading-relaxed">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        {item.variants && item.variants.length > 0 && (
+                          <div className="flex flex-wrap gap-1">
+                            {item.variants.map((v, idx) => (
+                              <button
+                                key={v.label}
+                                type="button"
+                                onClick={() =>
+                                  setVariantMap((prev) => ({
+                                    ...prev,
+                                    [item.id]: idx,
+                                  }))
+                                }
+                                className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                                  vIdx === idx
+                                    ? "bg-[#2C2F24] text-white"
+                                    : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0]"
+                                }`}
+                              >
+                                {v.label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+
+                        <div className="flex items-center justify-between gap-2 pt-0.5">
+                          <span className="font-bold text-base text-[#AD343E]">
+                            Rs. {price.toLocaleString()}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() => handleAdd(item)}
+                            className={`h-8 px-3.5 rounded-full text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer ${
+                              isAdded
+                                ? "bg-emerald-600 text-white"
+                                : "bg-[#2C2F24] text-white"
+                            }`}
+                          >
+                            {isAdded ? (
+                              <>
+                                <Check className="w-3 h-3" />
+                                Added
+                              </>
+                            ) : (
+                              <>
+                                <Plus className="w-3 h-3" />
+                                Add
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* DESKTOP & TABLET UI: Original 4-Column Dish Cards Grid */}
+              <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               {filteredItems.map((item) => {
                 const vIdx = variantMap[item.id] ?? 0;
                 const activeVariant = item.variants?.[vIdx];
@@ -294,7 +471,8 @@ function MenuContent() {
                   </motion.div>
                 );
               })}
-            </div>
+              </div>
+            </>
           )}
         </div>
       </section>
@@ -316,12 +494,12 @@ function MenuContent() {
 
             <ScrollReveal
               direction="right"
-              className="lg:col-span-8 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5"
+              className="lg:col-span-8 no-scrollbar flex sm:grid sm:grid-cols-3 gap-3 sm:gap-5 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0"
             >
               {ORDER_CHANNELS.map((ch) => (
                 <div
                   key={ch.title}
-                  className="h-[84px] sm:h-[90px] rounded-[12px] bg-white border border-[#F9F9F7] figma-card-shadow px-4 sm:px-6 flex flex-col justify-center items-center text-center"
+                  className="shrink-0 w-[180px] sm:w-auto h-[84px] sm:h-[90px] rounded-[16px] sm:rounded-[12px] bg-white border border-[#DBDFD0]/70 sm:border-[#F9F9F7] figma-card-shadow px-4 sm:px-6 flex flex-col justify-center items-center text-center"
                 >
                   <span
                     className="font-bold text-base sm:text-lg tracking-tight"
@@ -345,14 +523,14 @@ function MenuContent() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setCardModalOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[85] flex items-center justify-center p-2.5 sm:p-4"
+            className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[85] flex items-end sm:items-center justify-center p-0 sm:p-4"
           >
             <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
+              initial={{ y: 36, scale: 0.96, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 36, scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-6xl w-full max-h-[92dvh] overflow-y-auto bg-white rounded-[16px] p-3 sm:p-4 shadow-2xl"
+              className="max-w-6xl w-full max-h-[90dvh] overflow-y-auto bg-white rounded-t-[24px] sm:rounded-[16px] p-4 shadow-2xl pb-[max(1rem,env(safe-area-inset-bottom))]"
             >
               <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 px-1 sm:px-2">
                 <div className="min-w-0">

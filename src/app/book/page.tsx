@@ -25,13 +25,13 @@ export default function BookPage() {
   return (
     <main className="bg-[#F9F9F7]">
       {/* Top Heading Band (Figma Node 0:605) */}
-      <section className="pt-16 sm:pt-20 pb-48 px-6 text-center" data-node-id="0:605">
-        <div className="max-w-[576px] mx-auto">
+      <section className="pt-8 sm:pt-20 pb-8 sm:pb-48 px-4 sm:px-6 text-left sm:text-center" data-node-id="0:605">
+        <div className="max-w-[576px] sm:mx-auto">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-playfair font-normal text-[40px] min-[360px]:text-5xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-5"
+            className="font-playfair font-normal text-4xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-3 sm:mb-5"
           >
             Book A Table
           </motion.h1>
@@ -39,7 +39,7 @@ export default function BookPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: EASE_OUT_EXPO }}
-            className="text-[#495460] text-base sm:text-lg leading-7"
+            className="text-[#495460] text-sm sm:text-lg leading-relaxed sm:leading-7"
           >
             Reserve your table for dine-in or pre-book a 4 or 6 person Heritage
             Sawan &amp; catering package for your group.
@@ -48,14 +48,14 @@ export default function BookPage() {
       </section>
 
       {/* Overlapping Form Card + Map Visual Section (Figma Nodes 0:611 & 0:603) */}
-      <section className="relative pb-24 lg:pb-0">
+      <section className="relative pb-12 sm:pb-24 lg:pb-0">
         {/* Form Card overlapping the boundary */}
-        <div className="max-w-[812px] mx-auto px-4 sm:px-6 -mt-36 relative z-20">
+        <div className="max-w-[812px] mx-auto px-4 sm:px-6 mt-0 sm:-mt-36 relative z-20">
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: EASE_OUT_EXPO }}
-            className="rounded-[16px] bg-white figma-card-shadow border border-[#F9F9F7] p-5 min-[360px]:p-7 sm:p-12"
+            className="rounded-[22px] sm:rounded-[16px] bg-white figma-card-shadow border border-[#DBDFD0]/70 sm:border-[#F9F9F7] p-5 min-[360px]:p-6 sm:p-12"
             data-node-id="0:611"
           >
             {submitted ? (
@@ -127,15 +127,43 @@ export default function BookPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bold text-base text-[#2C2F24] mb-2">
+                    <label className="block font-bold text-sm sm:text-base text-[#2C2F24] mb-2">
                       Time
                     </label>
+                    {/* Mobile Quick-Tap Time Chips */}
+                    <div className="no-scrollbar flex sm:hidden gap-2 overflow-x-auto pb-1">
+                      {[
+                        "12:00 PM",
+                        "01:30 PM",
+                        "06:00 PM",
+                        "06:30 PM",
+                        "07:30 PM",
+                        "08:30 PM",
+                        "09:30 PM",
+                      ].map((t) => {
+                        const active = form.time === t;
+                        return (
+                          <button
+                            key={t}
+                            type="button"
+                            onClick={() => setForm({ ...form, time: t })}
+                            className={`shrink-0 px-4 py-2.5 rounded-full text-xs font-bold border transition-colors ${
+                              active
+                                ? "bg-[#2C2F24] border-[#2C2F24] text-white"
+                                : "bg-[#F9F9F7] border-[#DBDFD0] text-[#414536]"
+                            }`}
+                          >
+                            {t}
+                          </button>
+                        );
+                      })}
+                    </div>
                     <select
                       value={form.time}
                       onChange={(e) =>
                         setForm({ ...form, time: e.target.value })
                       }
-                      className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
+                      className="hidden sm:block w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
                     >
                       {[
                         "12:00 PM",
@@ -190,15 +218,42 @@ export default function BookPage() {
 
                 {/* Row 3: Total Person */}
                 <div>
-                  <label className="block font-bold text-base text-[#2C2F24] mb-2">
+                  <label className="block font-bold text-sm sm:text-base text-[#2C2F24] mb-2">
                     Total Person / Package
                   </label>
+                  {/* Mobile Quick-Tap Package Chips */}
+                  <div className="grid grid-cols-2 gap-2 sm:hidden">
+                    {[
+                      "1 Person",
+                      "2 Persons",
+                      "4 Persons",
+                      "6 Persons",
+                      "8–12 Persons",
+                      "25+ Catering",
+                    ].map((p) => {
+                      const active = form.persons.startsWith(p.split(" ")[0]);
+                      return (
+                        <button
+                          key={p}
+                          type="button"
+                          onClick={() => setForm({ ...form, persons: p })}
+                          className={`px-3 py-2.5 rounded-xl text-xs font-bold border text-center transition-colors ${
+                            active
+                              ? "bg-[#2C2F24] border-[#2C2F24] text-white"
+                              : "bg-[#F9F9F7] border-[#DBDFD0] text-[#414536]"
+                          }`}
+                        >
+                          {p}
+                        </button>
+                      );
+                    })}
+                  </div>
                   <select
                     value={form.persons}
                     onChange={(e) =>
                       setForm({ ...form, persons: e.target.value })
                     }
-                    className="w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
+                    className="hidden sm:block w-full min-w-0 h-[52px] sm:h-[60px] rounded-[72px] border border-[#DBDFD0] focus:border-[#AD343E] px-4 sm:px-6 text-base text-[#2C2F24] bg-white focus:outline-none"
                   >
                     {[
                       "1 Person",
@@ -228,7 +283,7 @@ export default function BookPage() {
 
         {/* Map Backdrop Band Beneath Card (Figma Node 0:603) */}
         <div
-          className="relative h-[420px] min-[400px]:h-[460px] sm:h-[560px] -mt-32 z-10 overflow-hidden bg-[#E8ECE2] border-t border-[#DBDFD0] flex items-end justify-center pb-12"
+          className="relative h-[260px] sm:h-[560px] mt-8 sm:-mt-32 z-10 overflow-hidden bg-[#E8ECE2] border-t border-[#DBDFD0] flex items-center sm:items-end justify-center sm:pb-12"
           data-node-id="0:603"
           style={{
             backgroundImage:

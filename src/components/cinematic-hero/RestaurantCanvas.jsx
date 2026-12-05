@@ -201,6 +201,7 @@ export default function RestaurantCanvas({ scrollState, quality = "high", onRead
       }}
       camera={{ position: [0, 2.48, 20.6], fov: 44, near: 0.15, far: 160 }}
       onCreated={handleCreated}
+      style={{ touchAction: "pan-y", pointerEvents: "none" }}
       className="!absolute !inset-0 !w-full !h-full"
     >
       <ExperienceStage

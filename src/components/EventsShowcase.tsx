@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -84,7 +84,39 @@ const EVENT_PILLARS = [
 
 export default function EventsShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const railRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
+
+  const selectMobilePillar = (idx: number) => {
+    setActiveIndex(idx);
+    const rail = railRef.current;
+    if (!rail) return;
+    const card = rail.children[idx] as HTMLElement | undefined;
+    if (card) {
+      rail.scrollTo({
+        left: card.offsetLeft - 16,
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+    }
+  };
+
+  const handleMobileScroll = () => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const center = rail.scrollLeft + rail.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    for (let i = 0; i < rail.children.length; i++) {
+      const el = rail.children[i] as HTMLElement;
+      const elCenter = el.offsetLeft + el.offsetWidth / 2;
+      const dist = Math.abs(center - elCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = i;
+      }
+    }
+    if (closest !== activeIndex) setActiveIndex(closest);
+  };
 
   return (
     <section
@@ -120,21 +152,28 @@ export default function EventsShowcase() {
           </div>
         </ScrollReveal>
 
-        {/* Quick Selector Pills (swipeable on mobile, synced with accordion) */}
-        <div className="flex sm:flex-wrap gap-2.5 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-6 sm:mb-8 snap-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Quick Selector Pills (synced with accordion on desktop & snap carousel on mobile) */}
+        <div className="flex sm:flex-wrap gap-2.5 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-6 sm:mb-8 no-scrollbar">
           {EVENT_PILLARS.map((item, idx) => {
             const active = activeIndex === idx;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`shrink-0 snap-start min-h-[42px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer flex items-center gap-2 ${
+                onClick={() => selectMobilePillar(idx)}
+                className={`relative shrink-0 min-h-[42px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-colors cursor-pointer flex items-center gap-2 ${
                   active
-                    ? "bg-[#2C2F24] text-white shadow-md"
+                    ? "text-white"
                     : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0] hover:border-[#2C2F24]"
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="eventsActivePill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-[#2C2F24] shadow-md -z-10"
+                  />
+                )}
                 <span
                   className={active ? "text-[#dfc085]" : "text-[#AD343E]"}
                 >
@@ -283,71 +322,89 @@ export default function EventsShowcase() {
           })}
         </div>
 
-        {/* MOBILE & TABLET: Rich Interactive Featured Card */}
+        {/* MOBILE & TABLET: Swipeable App-Style Story Carousel */}
         <div className="lg:hidden">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={EVENT_PILLARS[activeIndex].id}
-              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReduced ? undefined : { opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-              className="rounded-[20px] overflow-hidden bg-[#14110f] text-white border border-[#DBDFD0] shadow-xl"
-            >
-              <div className="relative h-[230px] min-[400px]:h-[280px] sm:h-[360px]">
-                <Image
-                  src={EVENT_PILLARS[activeIndex].image}
-                  alt={EVENT_PILLARS[activeIndex].title}
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#14110f] via-transparent to-black/30" />
-                <div className="absolute top-3.5 left-3.5 right-3.5 sm:top-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-3 sm:px-3.5 py-1.5 rounded-full bg-[#AD343E] text-white text-xs font-bold tracking-widest">
-                    {EVENT_PILLARS[activeIndex].num}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-xs font-medium text-[#f5ede0]">
-                    <Users className="w-3.5 h-3.5 text-[#dfc085] shrink-0" />
-                    {EVENT_PILLARS[activeIndex].capacity}
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-8 space-y-3.5 sm:space-y-4">
-                <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[#dfc085]">
-                  {EVENT_PILLARS[activeIndex].tagline}
-                </div>
-                <h3 className="font-playfair text-2xl sm:text-3xl text-white">
-                  {EVENT_PILLARS[activeIndex].title}
-                </h3>
-                <p className="text-sm sm:text-base text-[#e0d6c5]/85 leading-relaxed">
-                  {EVENT_PILLARS[activeIndex].description}
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {EVENT_PILLARS[activeIndex].highlights.map((chip) => (
-                    <span
-                      key={chip}
-                      className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-[#f6efe3]"
-                    >
-                      {chip}
+          <div
+            ref={railRef}
+            onScroll={handleMobileScroll}
+            className="mobile-snap-rail flex gap-3.5 overflow-x-auto -mx-4 px-4 pb-2"
+          >
+            {EVENT_PILLARS.map((item) => (
+              <div
+                key={item.id}
+                className="w-[84vw] max-w-[360px] sm:w-[400px] shrink-0 snap-center rounded-[22px] overflow-hidden bg-[#14110f] text-white border border-[#DBDFD0] shadow-lg flex flex-col"
+              >
+                <div className="relative h-[210px] sm:h-[260px]">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="380px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110f] via-transparent to-black/30" />
+                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-[#AD343E] text-white text-[11px] font-bold tracking-widest">
+                      {item.num}
                     </span>
-                  ))}
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-medium text-[#f5ede0]">
+                      <Users className="w-3 h-3 text-[#dfc085] shrink-0" />
+                      {item.capacity}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="pt-2 sm:pt-3">
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-2.5">
+                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#dfc085]">
+                      {item.tagline}
+                    </div>
+                    <h3 className="font-playfair text-2xl text-white leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#e0d6c5]/85 leading-relaxed line-clamp-3">
+                      {item.description}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {item.highlights.map((chip) => (
+                        <span
+                          key={chip}
+                          className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-[#f6efe3]"
+                        >
+                          {chip}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
                   <Link
-                    href={EVENT_PILLARS[activeIndex].href}
-                    className="btn-figma-primary w-full sm:w-auto justify-center px-6 py-3.5 text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2"
+                    href={item.href}
+                    className="btn-figma-primary w-full justify-center px-5 py-3 text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2 active:scale-[0.98]"
                   >
-                    {EVENT_PILLARS[activeIndex].ctaLabel}
+                    {item.ctaLabel}
                     <ArrowUpRight className="w-4 h-4 shrink-0" />
                   </Link>
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-center gap-1.5 mt-4">
+            {EVENT_PILLARS.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={`View ${item.shortTitle}`}
+                onClick={() => selectMobilePillar(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  activeIndex === idx
+                    ? "w-6 bg-[#AD343E]"
+                    : "w-1.5 bg-[#DBDFD0]"
+                }`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </section>

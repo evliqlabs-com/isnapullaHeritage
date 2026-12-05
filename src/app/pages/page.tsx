@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ChevronRight } from "lucide-react";
 import {
   staggerContainerVariants,
   fadeUpItemVariants,
@@ -145,12 +145,71 @@ export default function PagesHighlights() {
           </motion.p>
         </div>
 
-        {/* 4-Column Blog/Highlights Cards Grid (Figma Node 0:484) */}
+        {/* MOBILE UI: Featured Card + Compact App Article Feed */}
+        <div className="md:hidden space-y-3">
+          {ARTICLES.slice(0, 1).map((art) => (
+            <button
+              type="button"
+              key={`mob-feat-${art.id}`}
+              onClick={() => setActiveArticle(art)}
+              className="w-full text-left rounded-[20px] bg-white border border-[#DBDFD0] overflow-hidden shadow-xs active:scale-[0.99] transition-transform cursor-pointer"
+            >
+              <div className="relative h-[200px] w-full overflow-hidden">
+                <Image
+                  src={art.image}
+                  alt={art.title}
+                  fill
+                  sizes="100vw"
+                  className="object-cover"
+                />
+                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/92 text-[#AD343E] text-[11px] font-bold">
+                  {art.category}
+                </span>
+              </div>
+              <div className="p-4 space-y-1.5">
+                <h2 className="font-bold text-lg leading-snug text-[#2C2F24]">
+                  {art.title}
+                </h2>
+                <p className="text-xs text-[#737865] line-clamp-2">{art.excerpt}</p>
+              </div>
+            </button>
+          ))}
+
+          {ARTICLES.slice(1).map((art) => (
+            <button
+              type="button"
+              key={`mob-${art.id}`}
+              onClick={() => setActiveArticle(art)}
+              className="w-full text-left flex items-center gap-3.5 p-2.5 rounded-[16px] bg-white border border-[#DBDFD0]/90 active:scale-[0.99] transition-transform cursor-pointer"
+            >
+              <div className="relative w-20 h-20 rounded-[12px] overflow-hidden shrink-0">
+                <Image
+                  src={art.image}
+                  alt={art.title}
+                  fill
+                  sizes="80px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] font-bold text-[#AD343E] mb-0.5">
+                  {art.category}
+                </div>
+                <h2 className="font-bold text-sm leading-snug text-[#2C2F24] line-clamp-2">
+                  {art.title}
+                </h2>
+              </div>
+              <ChevronRight className="w-4 h-4 text-[#737865] shrink-0 mr-1" />
+            </button>
+          ))}
+        </div>
+
+        {/* DESKTOP & TABLET UI: 4-Column Blog/Highlights Cards Grid (Figma Node 0:484) */}
         <motion.div
           variants={staggerContainerVariants}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6"
         >
           {ARTICLES.map((art) => (
             <motion.button
@@ -195,14 +254,14 @@ export default function PagesHighlights() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveArticle(null)}
-            className="fixed inset-0 bg-black/75 backdrop-blur-xs z-[85] flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs z-[85] flex items-end sm:items-center justify-center p-0 sm:p-4"
           >
             <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
+              initial={{ y: 36, scale: 0.96, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 36, scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-3xl w-full bg-white rounded-[16px] overflow-hidden shadow-2xl max-h-[90dvh] overflow-y-auto"
+              className="max-w-3xl w-full bg-white rounded-t-[24px] sm:rounded-[16px] overflow-hidden shadow-2xl max-h-[90dvh] overflow-y-auto pb-[env(safe-area-inset-bottom)]"
             >
               <div className="relative h-52 sm:h-96">
                 <Image

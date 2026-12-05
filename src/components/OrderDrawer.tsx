@@ -1,12 +1,24 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from "lucide-react";
 import { useOrder } from "@/context/OrderContext";
 
+function subscribeMobile(cb: () => void) {
+  const mq = window.matchMedia("(max-width: 767px)");
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+
+function getIsMobile() {
+  return window.matchMedia("(max-width: 767px)").matches;
+}
+
 export default function OrderDrawer() {
   const router = useRouter();
+  const isMobile = useSyncExternalStore(subscribeMobile, getIsMobile, () => false);
   const {
     items,
     drawerOpen,
@@ -31,17 +43,28 @@ export default function OrderDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDrawerOpen(false)}
-            className="fixed inset-0 bg-[#2C2F24]/50 backdrop-blur-xs z-[75]"
+            className="fixed inset-0 bg-[#2C2F24]/55 backdrop-blur-xs z-[75]"
           />
 
           <motion.aside
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-[#DBDFD0] z-[80] flex flex-col shadow-2xl"
+            initial={isMobile ? { y: "100%" } : { x: "100%" }}
+            animate={isMobile ? { y: 0 } : { x: 0 }}
+            exit={isMobile ? { y: "100%" } : { x: "100%" }}
+            transition={{ type: "spring", stiffness: 340, damping: 34 }}
+            className={
+              isMobile
+                ? "fixed inset-x-0 bottom-0 max-h-[86dvh] bg-white rounded-t-[26px] border-t border-[#DBDFD0] z-[80] flex flex-col shadow-2xl pb-[env(safe-area-inset-bottom)]"
+                : "fixed top-0 right-0 bottom-0 w-full max-w-md bg-white border-l border-[#DBDFD0] z-[80] flex flex-col shadow-2xl"
+            }
           >
-            <div className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-[#DBDFD0] bg-[#F9F9F7]">
+            {/* Mobile Sheet Drag Handle */}
+            {isMobile && (
+              <div className="flex justify-center pt-2.5 pb-1 bg-[#F9F9F7] rounded-t-[26px]">
+                <span className="w-10 h-1 rounded-full bg-[#DBDFD0]" />
+              </div>
+            )}
+
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 sm:py-5 border-b border-[#DBDFD0] bg-[#F9F9F7]">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-[#AD343E]/10 flex items-center justify-center text-[#AD343E] shrink-0">
                   <ShoppingBag className="w-5 h-5" />
@@ -65,9 +88,9 @@ export default function OrderDrawer() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-4 sm:py-5 space-y-3">
               {items.length === 0 ? (
-                <div className="text-center py-20">
+                <div className="text-center py-14 sm:py-20">
                   <ShoppingBag className="w-12 h-12 text-[#DBDFD0] mx-auto mb-4" />
                   <p className="font-playfair text-xl text-[#2C2F24] mb-1">
                     Your tray is empty
@@ -81,7 +104,7 @@ export default function OrderDrawer() {
                   <motion.div
                     layout
                     key={item.key}
-                    className="p-4 rounded-[12px] bg-[#F9F9F7] border border-[#DBDFD0] flex items-center justify-between gap-3"
+                    className="p-3.5 sm:p-4 rounded-[14px] bg-[#F9F9F7] border border-[#DBDFD0] flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
                       <div className="text-sm font-bold text-[#2C2F24] truncate">
@@ -101,7 +124,7 @@ export default function OrderDrawer() {
                       <button
                         type="button"
                         onClick={() => updateQty(item.key, -1)}
-                        className="w-8 h-8 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer active:scale-95"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-3.5 h-3.5" />
@@ -112,7 +135,7 @@ export default function OrderDrawer() {
                       <button
                         type="button"
                         onClick={() => updateQty(item.key, 1)}
-                        className="w-8 h-8 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer"
+                        className="w-8 h-8 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] flex items-center justify-center text-[#2C2F24] cursor-pointer active:scale-95"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -132,7 +155,7 @@ export default function OrderDrawer() {
             </div>
 
             {items.length > 0 && (
-              <div className="p-4 sm:p-6 border-t border-[#DBDFD0] bg-[#F9F9F7] space-y-4">
+              <div className="p-4 sm:p-6 border-t border-[#DBDFD0] bg-[#F9F9F7] space-y-3.5 sm:space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-medium text-[#414536]">
                     Estimated Total

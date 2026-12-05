@@ -4,6 +4,7 @@ import "./globals.css";
 import { OrderProvider } from "@/context/OrderContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileBottomBar from "@/components/MobileBottomBar";
 import OrderDrawer from "@/components/OrderDrawer";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -56,6 +57,7 @@ export default function RootLayout({
           <Header />
           <div className="min-h-screen min-w-0">{children}</div>
           <Footer />
+          <MobileBottomBar />
           <OrderDrawer />
           <ScrollToTop />
         </OrderProvider>

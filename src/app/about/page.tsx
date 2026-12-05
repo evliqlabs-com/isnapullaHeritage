@@ -57,10 +57,62 @@ export default function AboutPage() {
 
   return (
     <main>
-      {/* 1. HERO STORY (Figma Node 0:926) */}
-      <section className="py-14 sm:py-20 lg:py-28 bg-[#F9F9F7]" data-node-id="0:926">
+      {/* 1. HERO STORY (App Story Card on Mobile, Overlap on Desktop) */}
+      <section className="py-8 sm:py-20 lg:py-28 bg-[#F9F9F7]" data-node-id="0:926">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
+          {/* MOBILE UI */}
+          <ScrollReveal className="md:hidden space-y-5">
+            <div className="rounded-[22px] overflow-hidden bg-white border border-[#DBDFD0] shadow-sm">
+              <div className="relative h-[220px]">
+                <Image
+                  src="/figma/about-wrap.png"
+                  alt="Isnapulla Heritage signature cuisine"
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#AD343E] text-white text-[11px] font-bold uppercase tracking-wider">
+                    Our Story
+                  </span>
+                  <span className="text-[11px] text-white/90 font-medium">
+                    75B Main St, Dharga Town
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-5 space-y-3">
+                <h1 className="font-playfair font-medium text-[28px] leading-tight text-[#2C2F24]">
+                  Bold pot-cooked food for your family &amp; crew.
+                </h1>
+                <p className="text-sm leading-relaxed text-[#414536]">
+                  Authentic pot-simmered recipes, high-heat wok mastery, and a
+                  vibrant contemporary atmosphere — from 6-person Dum Biriyani
+                  Sawans to sizzling Kottu and craft Mojitos.
+                </p>
+                <div className="pt-2 grid grid-cols-2 gap-2.5">
+                  <Link
+                    href="/menu"
+                    className="btn-figma-primary py-3 text-xs text-center flex items-center justify-center"
+                  >
+                    Explore Menu
+                  </Link>
+                  <a
+                    href="tel:+94777262090"
+                    className="btn-figma-outline py-3 text-xs text-center flex items-center justify-center gap-1.5"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#AD343E]" />
+                    Call Desk
+                  </a>
+                </div>
+              </div>
+            </div>
+          </ScrollReveal>
+
+          {/* DESKTOP & TABLET UI */}
+          <div className="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <ScrollReveal direction="left" className="lg:col-span-6 relative pb-10 sm:pb-16">
               <div className="relative h-[300px] min-[400px]:h-[380px] sm:h-[566px] w-full sm:w-[90%] rounded-[12px] overflow-hidden">
                 <Image
@@ -129,10 +181,56 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 1B. FOUNDER'S MESSAGE */}
-      <section className="py-16 sm:py-24 lg:py-[112px] bg-white border-t border-[#DBDFD0]/60">
+      {/* 1B. FOUNDER'S MESSAGE (Compact Portrait Header Card on Mobile, Editorial 2-Col on Desktop) */}
+      <section className="py-12 sm:py-24 lg:py-[112px] bg-white border-t border-[#DBDFD0]/60">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-center">
+          {/* MOBILE UI */}
+          <ScrollReveal className="md:hidden rounded-[22px] bg-[#F9F9F7] border border-[#DBDFD0] p-5 space-y-4">
+            <div className="flex items-center gap-4">
+              <div className="relative w-20 h-20 rounded-[16px] overflow-hidden border border-[#DBDFD0] bg-white shrink-0">
+                <Image
+                  src="/images/founder-iras-ismail.jpg"
+                  alt="Iras Ismail — Founder & Owner of Isnapulla Heritage"
+                  fill
+                  sizes="80px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-1.5 text-[#AD343E] text-[10px] font-bold uppercase tracking-[0.2em] mb-1">
+                  <Quote className="w-3 h-3 shrink-0" />
+                  Founder&apos;s Message
+                </div>
+                <div className="font-playfair font-semibold text-xl text-[#2C2F24]">
+                  Iras Ismail
+                </div>
+                <div className="text-[11px] font-medium text-[#737865]">
+                  Founder &amp; Owner • Isnapulla Heritage
+                </div>
+              </div>
+            </div>
+
+            <h2 className="font-playfair font-medium text-2xl leading-snug text-[#2C2F24]">
+              Every pot we cook is a promise of warmth, flavour &amp; pride.
+            </h2>
+
+            <blockquote className="space-y-3 text-[#414536] text-sm leading-relaxed border-l-2 border-[#AD343E] pl-3.5">
+              <p>
+                &ldquo;When I started Isnapulla Heritage, my goal was simple:
+                create a lively, modern place where friends, families, and
+                celebrations could come together over food that tastes
+                unmistakably honest and unforgettable.&rdquo;
+              </p>
+              <p>
+                &ldquo;Whether it&apos;s a 6-person Dum Biriyani Sawan or
+                late-night Kottu, thank you for making us part of your
+                table.&rdquo;
+              </p>
+            </blockquote>
+          </ScrollReveal>
+
+          {/* DESKTOP & TABLET UI */}
+          <div className="hidden md:grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Founder Portrait */}
             <ScrollReveal direction="left" className="lg:col-span-5">
               <div className="relative max-w-[400px] sm:max-w-[440px] mx-auto">
@@ -312,21 +410,60 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. TESTIMONIALS (Figma Node 0:798) */}
-      <section className="py-16 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:798">
+      {/* 4. TESTIMONIALS (Swipeable Cards on Mobile, 3-Col Grid on Desktop) */}
+      <section className="py-12 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:798">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-          <ScrollReveal className="text-center mb-10 sm:mb-16">
-            <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+          <ScrollReveal className="flex items-end justify-between md:block md:text-center mb-6 sm:mb-16">
+            <h2 className="font-playfair font-medium text-[28px] min-[400px]:text-3xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
               What Our Customers Say
             </h2>
+            <span className="md:hidden text-[11px] font-medium text-[#737865] shrink-0 pb-1">
+              Swipe →
+            </span>
           </ScrollReveal>
 
+          {/* MOBILE UI */}
+          <div className="md:hidden mobile-snap-rail flex gap-3.5 overflow-x-auto -mx-4 px-4 pb-2">
+            {REVIEWS.map((r) => (
+              <div
+                key={`mob-${r.name}`}
+                className="w-[82vw] max-w-[320px] shrink-0 snap-center rounded-[18px] bg-[#F9F9F7] border border-[#DBDFD0]/70 p-5 flex flex-col justify-between gap-5"
+              >
+                <div>
+                  <h3 className="font-bold text-lg text-[#AD343E] mb-3">
+                    {r.title}
+                  </h3>
+                  <p className="text-[#414536] text-sm leading-relaxed">
+                    {r.body}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3.5 pt-4 border-t border-[#DBDFD0]">
+                  <Image
+                    src={r.avatar}
+                    alt={r.name}
+                    width={48}
+                    height={48}
+                    className="rounded-full object-cover w-12 h-12 shrink-0"
+                  />
+                  <div>
+                    <div className="font-bold text-sm text-[#2C2F24]">
+                      {r.name}
+                    </div>
+                    <div className="text-xs text-[#737865]">{r.role}</div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* DESKTOP & TABLET UI */}
           <motion.div
             variants={staggerContainerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+            viewport={{ once: true, amount: 0.12 }}
+            className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
             {REVIEWS.map((r) => (
               <motion.div
@@ -372,14 +509,14 @@ export default function AboutPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setStoryModalOpen(false)}
-            className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[85] flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/80 backdrop-blur-xs z-[85] flex items-end sm:items-center justify-center p-0 sm:p-4"
           >
             <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
+              initial={{ y: 36, scale: 0.96, opacity: 0 }}
+              animate={{ y: 0, scale: 1, opacity: 1 }}
+              exit={{ y: 36, scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-2xl w-full max-h-[90dvh] overflow-y-auto bg-white rounded-[16px] shadow-2xl"
+              className="max-w-2xl w-full max-h-[90dvh] overflow-y-auto bg-white rounded-t-[24px] sm:rounded-[16px] shadow-2xl pb-[env(safe-area-inset-bottom)]"
             >
               <div className="relative h-52 sm:h-72">
                 <Image
