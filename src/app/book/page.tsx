@@ -31,7 +31,7 @@ export default function BookPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-playfair font-normal text-4xl min-[380px]:text-[42px] sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-3 sm:mb-5"
+            className="font-display font-bold text-4xl min-[380px]:text-[42px] sm:text-6xl lg:text-[68px] leading-[1.05] text-[#2C2F24] mb-3 sm:mb-5"
           >
             Book A Table
           </motion.h1>
@@ -61,7 +61,7 @@ export default function BookPage() {
             {submitted ? (
               <div className="py-10 text-center space-y-4">
                 <CheckCircle2 className="w-14 h-14 text-[#AD343E] mx-auto" />
-                <h2 className="font-playfair text-2xl sm:text-3xl text-[#2C2F24]">
+                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#2C2F24]">
                   Reservation Request Ready!
                 </h2>
                 <p className="text-[#414536] text-base max-w-md mx-auto break-words">

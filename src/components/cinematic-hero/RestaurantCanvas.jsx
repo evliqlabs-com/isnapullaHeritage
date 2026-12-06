@@ -22,20 +22,20 @@ function ExperienceStage({ scrollState, quality, onFirstFrame }) {
 
   const assets = useMemo(() => createSceneAssets(quality), [quality]);
 
-  // Redraw signboard once Playfair Display & DM Sans web fonts finish loading
+  // Redraw signboard once Plus Jakarta Sans & Inter web fonts finish loading
   useEffect(() => {
     let active = true;
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (!active) return;
         const rootStyle = getComputedStyle(document.documentElement);
-        const serif =
-          rootStyle.getPropertyValue("--font-playfair").trim() ||
-          "Georgia, 'Times New Roman', serif";
+        const display =
+          rootStyle.getPropertyValue("--font-display").trim() ||
+          "system-ui, -apple-system, sans-serif";
         const sans =
-          rootStyle.getPropertyValue("--font-dm-sans").trim() ||
-          "Arial, Helvetica, sans-serif";
-        assets.sign.redraw(serif, sans);
+          rootStyle.getPropertyValue("--font-sans").trim() ||
+          "system-ui, -apple-system, sans-serif";
+        assets.sign.redraw(display, sans);
       });
     }
     return () => {

@@ -130,7 +130,7 @@ export default function PagesHighlights() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-playfair font-normal text-3xl min-[380px]:text-4xl sm:text-[80px] leading-[1.06] sm:leading-none text-[#2C2F24] mb-4 sm:mb-5"
+            className="font-display font-bold text-3xl min-[380px]:text-4xl sm:text-6xl lg:text-[64px] leading-[1.08] text-[#2C2F24] mb-4 sm:mb-5"
           >
             Our Highlights &amp; Stories
           </motion.h1>
@@ -285,7 +285,7 @@ export default function PagesHighlights() {
                 <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#AD343E]">
                   {activeArticle.category}
                 </div>
-                <h2 className="font-playfair text-2xl sm:text-4xl text-[#2C2F24]">
+                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#2C2F24]">
                   {activeArticle.title}
                 </h2>
                 {activeArticle.details.map((para, i) => (

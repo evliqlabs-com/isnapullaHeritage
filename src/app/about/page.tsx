@@ -84,7 +84,7 @@ export default function AboutPage() {
               </div>
 
               <div className="p-5 space-y-3">
-                <h1 className="font-playfair font-medium text-[28px] leading-tight text-[#2C2F24]">
+                <h1 className="font-display font-semibold text-[28px] leading-tight text-[#2C2F24]">
                   Bold pot-cooked food for your family &amp; crew.
                 </h1>
                 <p className="text-sm leading-relaxed text-[#414536]">
@@ -154,7 +154,7 @@ export default function AboutPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="right" className="lg:col-span-6 space-y-5 sm:space-y-6">
-              <h1 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+              <h1 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[46px] leading-[1.14] text-[#2C2F24]">
                 We provide bold pot-cooked food for your family &amp; crew.
               </h1>
               <p className="font-medium text-base sm:text-lg leading-7 text-[#2C2F24]">
@@ -201,7 +201,7 @@ export default function AboutPage() {
                   <Quote className="w-3 h-3 shrink-0" />
                   Founder&apos;s Message
                 </div>
-                <div className="font-playfair font-semibold text-xl text-[#2C2F24]">
+                <div className="font-display font-semibold text-xl text-[#2C2F24]">
                   Iras Ismail
                 </div>
                 <div className="text-[11px] font-medium text-[#737865]">
@@ -210,7 +210,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <h2 className="font-playfair font-medium text-2xl leading-snug text-[#2C2F24]">
+            <h2 className="font-display font-semibold text-2xl leading-snug text-[#2C2F24]">
               Every pot we cook is a promise of warmth, flavour &amp; pride.
             </h2>
 
@@ -244,7 +244,7 @@ export default function AboutPage() {
                   />
                 </div>
                 <div className="mt-4 sm:mt-5 text-center">
-                  <div className="font-playfair font-semibold text-xl sm:text-2xl text-[#2C2F24]">
+                  <div className="font-display font-semibold text-xl sm:text-2xl text-[#2C2F24]">
                     Iras Ismail
                   </div>
                   <div className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#AD343E] mt-1">
@@ -261,7 +261,7 @@ export default function AboutPage() {
                 Founder&apos;s Message
               </div>
 
-              <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[52px] leading-tight sm:leading-[58px] text-[#2C2F24]">
+              <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[44px] leading-[1.14] text-[#2C2F24]">
                 Every pot we cook is a promise of warmth, flavour &amp; pride.
               </h2>
 
@@ -285,7 +285,7 @@ export default function AboutPage() {
               <div className="pt-4 flex items-center gap-4">
                 <div className="h-px w-12 bg-[#AD343E]" />
                 <div>
-                  <div className="font-playfair italic font-semibold text-2xl text-[#2C2F24]">
+                  <div className="font-display font-semibold text-xl text-[#2C2F24]">
                     Iras Ismail
                   </div>
                   <div className="text-sm text-[#737865]">
@@ -319,7 +319,7 @@ export default function AboutPage() {
             >
               <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
             </button>
-            <h2 className="font-playfair font-medium text-2xl min-[380px]:text-3xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-white">
+            <h2 className="font-display font-semibold text-2xl min-[380px]:text-3xl sm:text-[46px] leading-[1.15] text-white">
               Feel the authentic &amp; original taste from us
             </h2>
           </ScrollReveal>
@@ -368,7 +368,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center">
             <ScrollReveal direction="left" className="lg:col-span-7 space-y-8 sm:space-y-10">
               <div className="max-w-[556px] space-y-4">
-                <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+                <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[46px] leading-[1.14] text-[#2C2F24]">
                   A little information for our valuable guests
                 </h2>
                 <p className="text-[#414536] text-base leading-6">
@@ -384,7 +384,7 @@ export default function AboutPage() {
                     key={fact.label}
                     className="h-[136px] sm:h-[174px] rounded-[8px] bg-white border border-[#DBDFD0] flex flex-col items-center justify-center text-center px-3 sm:px-6"
                   >
-                    <div className="font-playfair font-medium text-3xl min-[380px]:text-4xl sm:text-[55px] leading-none text-[#2C2F24] mb-2 sm:mb-3">
+                    <div className="font-display font-bold text-3xl min-[380px]:text-4xl sm:text-[48px] leading-none text-[#2C2F24] mb-2 sm:mb-3">
                       {fact.value}
                     </div>
                     <div className="font-medium text-sm sm:text-lg text-[#414536]">
@@ -414,7 +414,7 @@ export default function AboutPage() {
       <section className="py-12 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:798">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <ScrollReveal className="flex items-end justify-between md:block md:text-center mb-6 sm:mb-16">
-            <h2 className="font-playfair font-medium text-[28px] min-[400px]:text-3xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+            <h2 className="font-display font-semibold text-[28px] min-[400px]:text-3xl sm:text-[46px] leading-[1.14] text-[#2C2F24]">
               What Our Customers Say
             </h2>
             <span className="md:hidden text-[11px] font-medium text-[#737865] shrink-0 pb-1">
@@ -539,7 +539,7 @@ export default function AboutPage() {
                 <div className="text-xs font-bold uppercase tracking-[0.2em] text-[#AD343E]">
                   Taste of the Pot
                 </div>
-                <h3 className="font-playfair text-2xl sm:text-3xl text-[#2C2F24]">
+                <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#2C2F24]">
                   Crafted Fresh for Every Table &amp; Celebration
                 </h3>
                 <p className="text-[#414536] text-base leading-6">

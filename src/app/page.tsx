@@ -87,7 +87,7 @@ export default function HomePage() {
               <span className="md:hidden text-[11px] font-bold uppercase tracking-[0.2em] text-[#AD343E] block mb-1">
                 Taste of the Pot
               </span>
-              <h2 className="font-playfair font-medium text-[28px] min-[400px]:text-3xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
+              <h2 className="font-display font-semibold text-[28px] min-[400px]:text-3xl sm:text-[40px] md:text-[48px] leading-[1.14] break-words text-[#2C2F24]">
                 Browse Our Menu
               </h2>
             </div>
@@ -210,7 +210,7 @@ export default function HomePage() {
               </div>
 
               <div className="p-5 space-y-3">
-                <h2 className="font-playfair font-medium text-2xl leading-tight text-[#2C2F24]">
+                <h2 className="font-display font-semibold text-2xl leading-tight text-[#2C2F24]">
                   We craft bold pot flavours for your crew.
                 </h2>
                 <p className="text-sm leading-relaxed text-[#414536]">
@@ -287,7 +287,7 @@ export default function HomePage() {
             </ScrollReveal>
 
             <ScrollReveal direction="right" className="lg:col-span-6 space-y-6">
-              <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
+              <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[40px] md:text-[48px] leading-[1.14] break-words text-[#2C2F24]">
                 We craft bold pot flavours for your crew.
               </h2>
               <p className="font-medium text-lg leading-7 text-[#2C2F24]">
@@ -326,7 +326,7 @@ export default function HomePage() {
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#AD343E] block">
                 Hot From The Pot
               </span>
-              <h2 className="font-playfair font-medium text-[28px] leading-tight text-[#2C2F24]">
+              <h2 className="font-display font-semibold text-[28px] leading-tight text-[#2C2F24]">
                 Pot-Fresh Takeaway &amp; Catering
               </h2>
               <p className="text-sm text-[#414536] leading-relaxed">
@@ -416,7 +416,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="right" className="lg:col-span-5 space-y-8">
               <div className="space-y-5">
-                <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
+                <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[40px] md:text-[48px] leading-[1.14] break-words text-[#2C2F24]">
                   Pot-Fresh Takeaway &amp; Catering in City
                 </h2>
                 <p className="text-[#414536] text-base leading-6">
@@ -453,7 +453,7 @@ export default function HomePage() {
       <section className="py-12 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:1076">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <ScrollReveal className="flex items-end justify-between md:block md:text-center mb-6 sm:mb-16">
-            <h2 className="font-playfair font-medium text-[28px] min-[400px]:text-3xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
+            <h2 className="font-display font-semibold text-[28px] min-[400px]:text-3xl sm:text-[40px] md:text-[48px] leading-[1.14] break-words text-[#2C2F24]">
               What Our Customers Say
             </h2>
             <span className="md:hidden text-[11px] font-medium text-[#737865] shrink-0 pb-1">

@@ -256,7 +256,7 @@ export default function CinematicHero() {
           <p className="text-xs sm:text-sm tracking-[0.36em] uppercase text-[#d1ab67] mb-3">
             GOOD FOOD. GREAT TIMES.
           </p>
-          <h1 className="font-playfair text-3xl sm:text-5xl lg:text-6xl font-medium text-[#f6efe3] tracking-tight mb-4">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-semibold text-[#f6efe3] tracking-tight mb-4">
             Isnapulla Heritage Family Restaurant
           </h1>
           <p className="text-sm sm:text-base text-[#d8ccb8]/90 max-w-xl mx-auto leading-relaxed">
@@ -347,9 +347,9 @@ export default function CinematicHero() {
               />
             </div>
             <span className="block w-12 sm:w-14 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3 sm:mb-3.5" />
-            <h2 className="font-playfair font-normal text-xl min-[380px]:text-2xl sm:text-3xl lg:text-[38px] leading-[1.2] text-[#f6efe3] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
+            <h2 className="font-display font-semibold text-lg min-[380px]:text-xl sm:text-3xl lg:text-[34px] leading-[1.25] text-[#f6efe3] tracking-[-0.015em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
               Welcome to{" "}
-              <span className="italic text-[#dfc085]">
+              <span className="text-[#dfc085]">
                 Dharga Town&apos;s Finest
               </span>{" "}
               Family Table
@@ -374,14 +374,14 @@ export default function CinematicHero() {
 
             <h1
               ref={titleRef}
-              className="font-playfair font-normal text-2xl min-[380px]:text-3xl sm:text-5xl lg:text-[56px] leading-[1.12] text-[#f6efe3] tracking-[-0.01em] mb-2.5 sm:mb-3.5 opacity-0 invisible drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
+              className="font-display font-semibold text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[50px] leading-[1.15] text-[#f6efe3] tracking-[-0.02em] mb-2.5 sm:mb-3.5 opacity-0 invisible drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
             >
               Isnapulla Heritage Family Restaurant
             </h1>
 
             <p
               ref={subtitleRef}
-              className="font-dm-sans text-xs min-[380px]:text-sm sm:text-base lg:text-[17px] text-[#e0d4c0]/92 max-w-xl mx-auto leading-relaxed mb-4 sm:mb-6 opacity-0 invisible drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
+              className="font-sans text-xs min-[380px]:text-sm sm:text-base lg:text-[17px] text-[#e0d4c0]/92 max-w-xl mx-auto leading-relaxed mb-4 sm:mb-6 opacity-0 invisible drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)]"
             >
               A place where tradition meets taste... for you and your family.
             </p>

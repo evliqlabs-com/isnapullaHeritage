@@ -28,7 +28,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-playfair font-normal text-4xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-3 sm:mb-5"
+            className="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] text-[#2C2F24] mb-3 sm:mb-5"
           >
             Contact Us
           </motion.h1>
@@ -86,7 +86,7 @@ export default function ContactPage() {
             {submitted ? (
               <div className="py-12 text-center space-y-4">
                 <CheckCircle2 className="w-14 h-14 text-[#AD343E] mx-auto" />
-                <h2 className="font-playfair text-2xl sm:text-3xl text-[#2C2F24]">
+                <h2 className="font-display font-semibold text-2xl sm:text-3xl text-[#2C2F24]">
                   Message Prepared!
                 </h2>
                 <p className="text-[#414536] text-base max-w-md mx-auto break-words">
@@ -250,7 +250,7 @@ export default function ContactPage() {
                 <MapPin className="w-4 h-4" />
                 Find Us On The Map
               </div>
-              <h2 className="font-playfair font-medium text-[28px] min-[360px]:text-3xl sm:text-[44px] leading-tight text-[#2C2F24]">
+              <h2 className="font-display font-semibold text-[28px] min-[360px]:text-3xl sm:text-[40px] leading-tight text-[#2C2F24]">
                 Visit Isnapulla Heritage
               </h2>
             </div>

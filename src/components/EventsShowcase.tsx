@@ -127,9 +127,9 @@ export default function EventsShowcase() {
         {/* Top Editorial Header */}
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12 lg:mb-14">
           <div className="max-w-2xl">
-            <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[54px] leading-[1.08] text-[#2C2F24]">
+            <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[46px] leading-[1.12] text-[#2C2F24]">
               Signature hospitality for{" "}
-              <span className="italic text-[#AD343E]">every celebration.</span>
+              <span className="text-[#AD343E]">every celebration.</span>
             </h2>
           </div>
 
@@ -269,7 +269,7 @@ export default function EventsShowcase() {
                           {item.tagline}
                         </div>
 
-                        <h3 className="font-playfair text-3xl xl:text-4xl font-normal text-white leading-tight">
+                        <h3 className="font-display text-3xl xl:text-[34px] font-semibold text-white leading-tight">
                           {item.title}
                         </h3>
 
@@ -307,7 +307,7 @@ export default function EventsShowcase() {
                       <div className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#dfc085]/90">
                         {item.capacity}
                       </div>
-                      <h3 className="font-playfair text-2xl text-white font-normal">
+                      <h3 className="font-display text-xl text-white font-semibold">
                         {item.shortTitle}
                       </h3>
                     </div>
@@ -355,7 +355,7 @@ export default function EventsShowcase() {
                     <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#dfc085]">
                       {item.tagline}
                     </div>
-                    <h3 className="font-playfair text-2xl text-white leading-snug">
+                    <h3 className="font-display font-semibold text-xl sm:text-2xl text-white leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#e0d6c5]/85 leading-relaxed line-clamp-3">

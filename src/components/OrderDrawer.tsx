@@ -70,7 +70,7 @@ export default function OrderDrawer() {
                   <ShoppingBag className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-playfair font-medium text-lg sm:text-xl text-[#2C2F24]">
+                  <h3 className="font-display font-semibold text-lg sm:text-xl text-[#2C2F24]">
                     Your Order Tray
                   </h3>
                   <p className="text-xs text-[#737865] truncate">
@@ -92,7 +92,7 @@ export default function OrderDrawer() {
               {items.length === 0 ? (
                 <div className="text-center py-14 sm:py-20">
                   <ShoppingBag className="w-12 h-12 text-[#DBDFD0] mx-auto mb-4" />
-                  <p className="font-playfair text-xl text-[#2C2F24] mb-1">
+                  <p className="font-display font-semibold text-xl text-[#2C2F24] mb-1">
                     Your tray is empty
                   </p>
                   <p className="text-sm text-[#737865] max-w-xs mx-auto">

@@ -103,7 +103,7 @@ function MenuContent() {
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              className="font-playfair font-normal text-4xl sm:text-[80px] lg:text-[100px] leading-none text-[#2C2F24] mb-2.5 md:mb-5"
+              className="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] text-[#2C2F24] mb-3 md:mb-5"
             >
               Our Menu
             </motion.h1>
@@ -244,7 +244,7 @@ function MenuContent() {
           {/* Dish Items */}
           {filteredItems.length === 0 ? (
             <div className="text-center py-16 sm:py-20 rounded-[16px] bg-[#F9F9F7] border border-[#DBDFD0]">
-              <p className="font-playfair text-2xl text-[#2C2F24] mb-2">
+              <p className="font-display font-semibold text-2xl text-[#2C2F24] mb-2">
                 No dishes found
               </p>
               <p className="text-sm text-[#737865]">
@@ -482,7 +482,7 @@ function MenuContent() {
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <ScrollReveal direction="left" className="lg:col-span-4 space-y-5">
-              <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[55px] leading-tight sm:leading-[60.5px] text-[#2C2F24]">
+              <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[46px] leading-[1.14] text-[#2C2F24]">
                 Order direct or book for events
               </h2>
               <p className="text-[#414536] text-base leading-6">
@@ -630,7 +630,7 @@ export default function MenuPage() {
     <main>
       <Suspense
         fallback={
-          <div className="py-32 text-center font-playfair text-2xl text-[#2C2F24]">
+          <div className="py-32 text-center font-display font-semibold text-2xl text-[#2C2F24]">
             Loading Menu...
           </div>
         }

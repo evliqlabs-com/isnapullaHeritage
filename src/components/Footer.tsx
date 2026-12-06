@@ -30,7 +30,7 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <span className="font-playfair font-semibold italic text-2xl sm:text-[28px] leading-tight text-white block">
+                <span className="font-display font-bold text-xl sm:text-[24px] leading-tight text-white block">
                   Isnapulla Heritage
                 </span>
                 <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#DBDFD0] block">
