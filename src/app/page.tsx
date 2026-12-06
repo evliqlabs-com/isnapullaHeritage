@@ -11,7 +11,6 @@ import {
   Tag,
   ShoppingCart,
   ArrowUpRight,
-  ChevronRight,
 } from "lucide-react";
 import CinematicHero from "@/components/cinematic-hero/CinematicHero";
 import EventsShowcase from "@/components/EventsShowcase";
@@ -69,29 +68,6 @@ const TESTIMONIALS = [
     name: "Mohamed Rafiq",
     location: "Event Host",
     avatar: "/figma/avatar-3.png",
-  },
-];
-
-const SMALL_HIGHLIGHTS = [
-  {
-    date: "Signature Dish",
-    title: "Why our sizzling griddle Chicken & Seafood Kottu hits different",
-    image: "/images/menu-kottu.jpg",
-  },
-  {
-    date: "Spicy Favourite",
-    title: "Inside the wok: Sweet-heat glaze on our Devil Chicken & Prawns",
-    image: "/images/menu-devil.jpg",
-  },
-  {
-    date: "Fusion Comfort",
-    title: "Velvety cheese & grilled chicken in our Shower Pasta",
-    image: "/images/menu-pasta.jpg",
-  },
-  {
-    date: "Pot Classics",
-    title: "Pairing flaky golden Ghee Parata with slow-simmered Chicken Masala",
-    image: "/images/menu-masala.jpg",
   },
 ];
 
@@ -561,148 +537,6 @@ export default function HomePage() {
               </motion.div>
             ))}
           </motion.div>
-        </div>
-      </section>
-
-      {/* 7. OUR STORIES & HIGHLIGHTS (Compact App Feed on Mobile, Editorial Collage on Desktop) */}
-      <section className="py-12 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:1022">
-        <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-          <ScrollReveal className="flex items-end sm:items-center justify-between gap-4 mb-6 sm:mb-16">
-            <h2 className="font-playfair font-medium text-[28px] min-[400px]:text-3xl sm:text-[44px] md:text-[55px] leading-tight md:leading-[60.5px] break-words text-[#2C2F24]">
-              Our Stories &amp; Highlights
-            </h2>
-            <Link
-              href="/pages"
-              className="hidden sm:inline-flex btn-figma-primary px-8 py-4 text-base w-fit shrink-0"
-            >
-              Read All Articles
-            </Link>
-            <Link
-              href="/pages"
-              className="sm:hidden inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#AD343E] shrink-0 pb-1"
-            >
-              View All
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </ScrollReveal>
-
-          {/* MOBILE UI: Featured Card + Compact List Rows */}
-          <div className="lg:hidden space-y-3.5">
-            <Link
-              href="/pages"
-              className="block rounded-[18px] bg-white border border-[#DBDFD0] overflow-hidden shadow-xs active:scale-[0.99] transition-transform"
-            >
-              <div className="relative h-[200px]">
-                <Image
-                  src="/images/hero-feast.jpg"
-                  alt="Dum Biriyani Heritage Sawan Feast"
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/92 text-[#AD343E] text-[11px] font-bold">
-                  House Signature
-                </span>
-              </div>
-              <div className="p-4 space-y-1.5">
-                <h3 className="font-bold text-base text-[#2C2F24] leading-snug">
-                  The craft behind our 4 &amp; 6 Person Dum Biriyani Heritage Sawan
-                </h3>
-                <p className="text-xs text-[#737865] line-clamp-2">
-                  Layered with fragrant basmati rice, spiced roast chicken or beef, Malay pickle &amp; Maldive fish sambal.
-                </p>
-              </div>
-            </Link>
-
-            <div className="space-y-2.5">
-              {SMALL_HIGHLIGHTS.map((card) => (
-                <Link
-                  key={`mob-${card.title}`}
-                  href="/pages"
-                  className="flex items-center gap-3.5 p-2.5 rounded-[16px] bg-white border border-[#DBDFD0]/80 active:scale-[0.99] transition-transform"
-                >
-                  <div className="relative w-20 h-20 rounded-[12px] overflow-hidden shrink-0">
-                    <Image
-                      src={card.image}
-                      alt={card.title}
-                      fill
-                      sizes="80px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#AD343E] mb-0.5">
-                      {card.date}
-                    </div>
-                    <h4 className="font-bold text-sm text-[#2C2F24] leading-snug line-clamp-2">
-                      {card.title}
-                    </h4>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-[#737865] shrink-0 mr-1" />
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          {/* DESKTOP UI */}
-          <div className="hidden lg:grid lg:grid-cols-12 gap-6">
-            <ScrollReveal
-              direction="up"
-              className="lg:col-span-6 rounded-[12px] bg-white figma-card-shadow overflow-hidden flex flex-col group"
-            >
-              <div className="relative h-[240px] min-[400px]:h-[280px] sm:h-[456px] overflow-hidden">
-                <Image
-                  src="/images/hero-feast.jpg"
-                  alt="Dum Biriyani Heritage Sawan Feast"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6 sm:p-10 space-y-4 flex-1">
-                <div className="text-[#737865] font-medium text-base">
-                  House Signature • Heritage Sawan
-                </div>
-                <h3 className="font-medium text-[20px] leading-[26px] text-[#2C2F24]">
-                  The craft behind our 4 &amp; 6 Person Dum Biriyani Heritage Sawan
-                  feast
-                </h3>
-                <p className="text-[#414536] text-base leading-6">
-                  Layered with fragrant basmati rice, spiced roast chicken or beef,
-                  sweet pineapple, Malay pickle, Maldive fish sambal, and boiled eggs
-                  for the ultimate table centrepiece.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {SMALL_HIGHLIGHTS.map((card, i) => (
-                <ScrollReveal
-                  key={card.title}
-                  delay={i * 0.08}
-                  className="rounded-[12px] bg-white figma-card-shadow overflow-hidden group flex flex-col"
-                >
-                  <div className="relative h-[200px] overflow-hidden">
-                    <Image
-                      src={card.image}
-                      alt={card.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 25vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-6 space-y-2.5 flex-1">
-                    <div className="text-[#737865] font-medium text-sm">
-                      {card.date}
-                    </div>
-                    <h4 className="font-medium text-[19px] leading-[26px] text-[#2C2F24]">
-                      {card.title}
-                    </h4>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
     </main>
