@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Users, Sparkles, UtensilsCrossed } from "lucide-react";
+import { ArrowUpRight, Users, UtensilsCrossed } from "lucide-react";
 import { ScrollReveal, EASE_OUT_EXPO } from "./MotionPrimitives";
 
 const EVENT_PILLARS = [
@@ -127,10 +127,6 @@ export default function EventsShowcase() {
         {/* Top Editorial Header */}
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12 lg:mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F9F9F7] border border-[#DBDFD0] text-[#AD343E] text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.2em] mb-4">
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
-              Events &amp; Bespoke Catering
-            </div>
             <h2 className="font-playfair font-medium text-3xl min-[400px]:text-4xl sm:text-[54px] leading-[1.08] text-[#2C2F24]">
               Signature hospitality for{" "}
               <span className="italic text-[#AD343E]">every celebration.</span>

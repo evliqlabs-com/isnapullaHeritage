@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import MobileBottomBar from "@/components/MobileBottomBar";
 import OrderDrawer from "@/components/OrderDrawer";
 import ScrollProgress from "@/components/ScrollProgress";
-import ScrollToTop from "@/components/ScrollToTop";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -59,7 +59,7 @@ export default function RootLayout({
           <Footer />
           <MobileBottomBar />
           <OrderDrawer />
-          <ScrollToTop />
+          <WhatsAppButton />
         </OrderProvider>
       </body>
     </html>

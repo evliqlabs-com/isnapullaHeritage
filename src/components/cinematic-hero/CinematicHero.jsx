@@ -335,7 +335,7 @@ export default function CinematicHero() {
           ref={scrollCueRef}
           className="absolute inset-x-0 bottom-8 sm:bottom-14 z-[10] px-4 sm:px-6 text-center pointer-events-none"
         >
-          <div className="max-w-3xl mx-auto flex flex-col items-center">
+          <div className="max-w-4xl mx-auto flex flex-col items-center">
             <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[#c9a66b] shadow-[0_8px_30px_rgba(0,0,0,0.85)] mb-3 sm:mb-4">
               <Image
                 src="/logo.jpg"
@@ -347,12 +347,12 @@ export default function CinematicHero() {
               />
             </div>
             <span className="block w-12 sm:w-14 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3 sm:mb-3.5" />
-            <h2 className="font-playfair font-normal text-xl min-[380px]:text-2xl sm:text-4xl lg:text-[42px] leading-[1.2] text-[#f6efe3] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
+            <h2 className="font-playfair font-normal text-xl min-[380px]:text-2xl sm:text-3xl lg:text-[38px] leading-[1.2] text-[#f6efe3] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
               Welcome to{" "}
               <span className="italic text-[#dfc085]">
-                Dharga Town&apos;s Tastiest
+                Dharga Town&apos;s Finest
               </span>{" "}
-              Family Restaurant
+              Family Table
             </h2>
           </div>
         </div>
