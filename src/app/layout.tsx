@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Lora, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { OrderProvider } from "@/context/OrderContext";
 import Header from "@/components/Header";
@@ -9,10 +9,18 @@ import OrderDrawer from "@/components/OrderDrawer";
 import ScrollProgress from "@/components/ScrollProgress";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const lora = Lora({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-ui",
   display: "swap",
 });
 
@@ -48,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${inter.variable} scroll-smooth`}
+      className={`${lora.variable} ${plusJakarta.variable} ${inter.variable} scroll-smooth`}
     >
       <body className="antialiased bg-white text-[#2C2F24] selection:bg-[#AD343E] selection:text-white">
         <OrderProvider>

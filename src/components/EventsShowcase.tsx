@@ -127,9 +127,9 @@ export default function EventsShowcase() {
         {/* Top Editorial Header */}
         <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12 lg:mb-14">
           <div className="max-w-2xl">
-            <h2 className="font-display font-semibold text-3xl min-[400px]:text-4xl sm:text-[46px] leading-[1.12] text-[#2C2F24]">
+            <h2 className="font-display font-medium text-3xl min-[400px]:text-4xl sm:text-[50px] leading-[1.12] text-[#2C2F24]">
               Signature hospitality for{" "}
-              <span className="text-[#AD343E]">every celebration.</span>
+              <span className="italic text-[#AD343E]">every celebration.</span>
             </h2>
           </div>
 

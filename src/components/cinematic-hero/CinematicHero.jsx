@@ -347,9 +347,9 @@ export default function CinematicHero() {
               />
             </div>
             <span className="block w-12 sm:w-14 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3 sm:mb-3.5" />
-            <h2 className="font-display font-semibold text-lg min-[380px]:text-xl sm:text-3xl lg:text-[34px] leading-[1.25] text-[#f6efe3] tracking-[-0.015em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
+            <h2 className="font-display font-medium text-lg min-[380px]:text-xl sm:text-3xl lg:text-[36px] leading-[1.25] text-[#f6efe3] tracking-[-0.01em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.92)]">
               Welcome to{" "}
-              <span className="text-[#dfc085]">
+              <span className="italic text-[#dfc085]">
                 Dharga Town&apos;s Finest
               </span>{" "}
               Family Table
@@ -367,14 +367,14 @@ export default function CinematicHero() {
 
             <p
               ref={eyebrowRef}
-              className="text-[10px] sm:text-xs tracking-[0.24em] sm:tracking-[0.42em] uppercase text-[#d8b474] font-medium mb-2 sm:mb-3 opacity-0 invisible drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+              className="font-ui text-[10px] sm:text-xs tracking-[0.26em] sm:tracking-[0.42em] uppercase text-[#d8b474] font-semibold mb-2 sm:mb-3 opacity-0 invisible drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
             >
               GOOD FOOD. GREAT TIMES.
             </p>
 
             <h1
               ref={titleRef}
-              className="font-display font-semibold text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[50px] leading-[1.15] text-[#f6efe3] tracking-[-0.02em] mb-2.5 sm:mb-3.5 opacity-0 invisible drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
+              className="font-display font-medium text-2xl min-[380px]:text-3xl sm:text-4xl lg:text-[54px] leading-[1.14] text-[#f6efe3] tracking-[-0.01em] mb-2.5 sm:mb-3.5 opacity-0 invisible drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]"
             >
               Isnapulla Heritage Family Restaurant
             </h1>

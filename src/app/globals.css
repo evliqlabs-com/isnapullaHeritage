@@ -94,14 +94,28 @@ a {
   background: var(--brand-red);
 }
 
-/* Crisp modern typography helpers */
+/* 3-Font Editorial Hierarchy:
+   1. Lora (--font-display): Headlines, titles & brand wordmark
+   2. Plus Jakarta Sans (--font-ui): Navigation, buttons, labels & dish titles
+   3. Inter (--font-sans): Body copy, inputs & tabular pricing */
 .font-display {
-  font-family: var(--font-display), var(--font-sans), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.font-ui {
+  font-family: var(--font-ui), var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 .font-sans {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Crisp UI typography on controls & navigation */
+button,
+nav,
+label {
+  font-family: var(--font-ui), var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
 /* Figma shadow token: Effect(DROP_SHADOW, #00000014, offset (0, 2.98), radius 59.57) */
@@ -111,6 +125,7 @@ a {
 
 /* Figma Primary Pill Button (#AD343E) */
 .btn-figma-primary {
+  font-family: var(--font-ui), var(--font-sans), system-ui, -apple-system, sans-serif;
   background-color: var(--brand-red);
   color: #ffffff;
   border-radius: 118px;
@@ -126,6 +141,7 @@ a {
 
 /* Figma Outline Pill Button (1.5px #2C2F24) */
 .btn-figma-outline {
+  font-family: var(--font-ui), var(--font-sans), system-ui, -apple-system, sans-serif;
   background-color: transparent;
   color: var(--btn-dark);
   border: 1.5px solid var(--neutral-07);

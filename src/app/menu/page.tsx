@@ -108,7 +108,7 @@ function MenuContent() {
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              className="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] text-[#2C2F24] mb-3 md:mb-5"
+              className="font-display font-medium text-4xl sm:text-6xl lg:text-[76px] leading-[1.05] text-[#2C2F24] mb-3 md:mb-5"
             >
               Our Menu
             </motion.h1>
@@ -351,7 +351,7 @@ function MenuContent() {
                       <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
                         <div>
                           <div className="flex items-start justify-between gap-1.5">
-                            <h3 className="font-bold text-[15px] leading-snug text-[#2C2F24]">
+                            <h3 className="font-ui font-bold text-[15px] leading-snug text-[#2C2F24]">
                               {item.name}
                             </h3>
                             {item.spicy && (
@@ -388,7 +388,7 @@ function MenuContent() {
                         )}
 
                         <div className="flex items-center justify-between gap-2 pt-0.5">
-                          <span className="font-bold text-base text-[#AD343E]">
+                          <span className="font-ui tabular-nums font-bold text-base text-[#AD343E]">
                             {formatPrice(price)}
                           </span>
 
@@ -467,10 +467,10 @@ function MenuContent() {
                     {/* Centered Price, Title, Description & Variant Controls */}
                     <div className="p-6 text-center flex-1 flex flex-col justify-between">
                       <div>
-                        <div className="font-bold text-[24px] leading-[30px] tracking-[-0.72px] text-[#AD343E] mb-2">
+                        <div className="font-ui tabular-nums font-bold text-[23px] leading-[30px] tracking-[-0.02em] text-[#AD343E] mb-2">
                           {formatPrice(price)}
                         </div>
-                        <h3 className="font-bold text-[20px] leading-[26px] text-[#2C2F24] mb-2.5">
+                        <h3 className="font-ui font-bold text-[19px] leading-[26px] text-[#2C2F24] mb-2.5">
                           {item.name}
                         </h3>
                         <p className="text-[#414536] text-sm leading-5 mb-4">

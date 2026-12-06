@@ -28,7 +28,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.05] text-[#2C2F24] mb-3 sm:mb-5"
+            className="font-display font-medium text-4xl sm:text-6xl lg:text-[74px] leading-[1.05] text-[#2C2F24] mb-3 sm:mb-5"
           >
             Contact Us
           </motion.h1>

@@ -161,7 +161,7 @@ export default function OrderDrawer() {
                   <span className="text-sm font-medium text-[#414536]">
                     Estimated Total
                   </span>
-                  <span className="text-xl sm:text-2xl font-bold text-[#AD343E]">
+                  <span className="font-ui tabular-nums text-xl sm:text-2xl font-bold text-[#AD343E]">
                     {formatPrice(subtotal)}
                   </span>
                 </div>

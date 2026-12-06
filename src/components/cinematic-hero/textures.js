@@ -413,6 +413,6 @@ export function makeSign(aniso) {
     emissive.needsUpdate = true;
   }
 
-  redraw("system-ui, -apple-system, 'Segoe UI', sans-serif", "system-ui, -apple-system, 'Segoe UI', sans-serif");
+  redraw("Georgia, 'Times New Roman', serif", "system-ui, -apple-system, 'Segoe UI', sans-serif");
   return { map, emissive, redraw };
 }

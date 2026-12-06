@@ -162,10 +162,10 @@ export default function Header() {
               />
             </div>
             <div className="leading-tight min-w-0">
-              <span className="font-display font-bold text-[17px] min-[380px]:text-xl sm:text-[23px] tracking-[-0.02em] text-[#2C2F24] block truncate">
+              <span className="font-display font-semibold text-[18px] min-[380px]:text-[21px] sm:text-[25px] tracking-[-0.015em] text-[#2C2F24] block truncate">
                 Isnapulla Heritage
               </span>
-              <span className="text-[9px] min-[380px]:text-[11px] font-medium tracking-[0.13em] sm:tracking-[0.18em] uppercase text-[#AD343E] block truncate">
+              <span className="font-ui text-[9px] min-[380px]:text-[10px] font-semibold tracking-[0.2em] uppercase text-[#AD343E] block truncate">
                 Taste of the Pot
               </span>
             </div>

@@ -30,10 +30,10 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <span className="font-display font-bold text-xl sm:text-[24px] leading-tight text-white block">
+                <span className="font-display font-semibold text-xl sm:text-[25px] leading-tight text-white block">
                   Isnapulla Heritage
                 </span>
-                <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#DBDFD0] block">
+                <span className="font-ui text-[10px] sm:text-xs font-semibold tracking-[0.2em] uppercase text-[#DBDFD0] block">
                   Restaurant &amp; Catering
                 </span>
               </div>

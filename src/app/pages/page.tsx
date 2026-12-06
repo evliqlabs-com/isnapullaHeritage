@@ -130,7 +130,7 @@ export default function PagesHighlights() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="font-display font-bold text-3xl min-[380px]:text-4xl sm:text-6xl lg:text-[64px] leading-[1.08] text-[#2C2F24] mb-4 sm:mb-5"
+            className="font-display font-medium text-3xl min-[380px]:text-4xl sm:text-6xl lg:text-[70px] leading-[1.08] text-[#2C2F24] mb-4 sm:mb-5"
           >
             Our Highlights &amp; Stories
           </motion.h1>

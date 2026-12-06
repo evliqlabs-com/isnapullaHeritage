@@ -22,7 +22,7 @@ function ExperienceStage({ scrollState, quality, onFirstFrame }) {
 
   const assets = useMemo(() => createSceneAssets(quality), [quality]);
 
-  // Redraw signboard once Plus Jakarta Sans & Inter web fonts finish loading
+  // Redraw signboard once Lora & Plus Jakarta Sans web fonts finish loading
   useEffect(() => {
     let active = true;
     if (document.fonts && document.fonts.ready) {
@@ -31,11 +31,11 @@ function ExperienceStage({ scrollState, quality, onFirstFrame }) {
         const rootStyle = getComputedStyle(document.documentElement);
         const display =
           rootStyle.getPropertyValue("--font-display").trim() ||
+          "Georgia, serif";
+        const ui =
+          rootStyle.getPropertyValue("--font-ui").trim() ||
           "system-ui, -apple-system, sans-serif";
-        const sans =
-          rootStyle.getPropertyValue("--font-sans").trim() ||
-          "system-ui, -apple-system, sans-serif";
-        assets.sign.redraw(display, sans);
+        assets.sign.redraw(display, ui);
       });
     }
     return () => {

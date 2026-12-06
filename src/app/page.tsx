@@ -127,7 +127,7 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-[15px] leading-snug text-[#2C2F24] mb-1">
+                    <h3 className="font-ui font-bold text-[15px] leading-snug text-[#2C2F24] mb-1">
                       {cat.title}
                     </h3>
                     <p className="text-[11px] leading-relaxed text-[#737865] line-clamp-2">
@@ -171,7 +171,7 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <h3 className="font-bold text-[24px] leading-[30px] tracking-[-0.72px] text-[#2C2F24] mb-4">
+                <h3 className="font-ui font-bold text-[22px] leading-[28px] tracking-[-0.02em] text-[#2C2F24] mb-3.5">
                   {cat.title}
                 </h3>
                 <p className="text-[#414536] text-base leading-6 mb-7 flex-1">
