@@ -48,20 +48,20 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  const hiddenOnHeroStart = isHome && !homeRevealed;
+  const isGlassy = isHome && !homeRevealed;
 
   return (
     <header
       className={`${
         isHome ? "fixed top-0 left-0 right-0" : "sticky top-0"
-      } z-50 w-full transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        hiddenOnHeroStart
-          ? "opacity-0 -translate-y-full blur-[4px] pointer-events-none"
-          : "opacity-100 translate-y-0 blur-0 pointer-events-auto"
-      }`}
+      } z-50 w-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]`}
     >
-      {/* Figma Top Utility Bar (#474747, 45px height — Desktop & Tablet only for sleek Mobile App Header) */}
-      <div className="hidden md:block bg-[#474747] text-[#F9F9F7] text-xs sm:text-sm">
+      {/* Figma Top Utility Bar (#474747, collapses smoothly while hero navbar is in glassy mode) */}
+      <div
+        className={`hidden md:block bg-[#474747] text-[#F9F9F7] text-xs sm:text-sm overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isGlassy ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
+        }`}
+      >
         <div className="max-w-[1296px] mx-auto px-3.5 sm:px-6 h-9 sm:h-[45px] flex items-center justify-between gap-3">
           <div className="flex items-center gap-4 sm:gap-7 min-w-0 overflow-hidden">
             <a
@@ -136,10 +136,12 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Figma Main Navigation Row */}
+      {/* Main Navigation Row */}
       <div
-        className={`transition-all duration-300 ${
-          scrolled
+        className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isGlassy
+            ? "bg-black/20 backdrop-blur-md border-b border-white/15 py-3 sm:py-3.5"
+            : scrolled
             ? "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.06)] py-2.5 sm:py-3"
             : "bg-[#F9F9F7] py-3 sm:py-4"
         }`}
@@ -151,7 +153,11 @@ export default function Header() {
             onClick={() => setMobileOpen(false)}
             className="flex items-center gap-2 sm:gap-3 group min-w-0"
           >
-            <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shadow-xs transition-transform duration-300 group-hover:scale-105 shrink-0">
+            <div
+              className={`relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 shadow-xs transition-all duration-300 group-hover:scale-105 shrink-0 ${
+                isGlassy ? "border-[#c9a66b]" : "border-[#AD343E]"
+              }`}
+            >
               <Image
                 src="/logo.jpg"
                 alt="Isnapulla Heritage Logo"
@@ -162,16 +168,24 @@ export default function Header() {
               />
             </div>
             <div className="leading-tight min-w-0">
-              <span className="font-display font-semibold text-[18px] min-[380px]:text-[21px] sm:text-[25px] tracking-[-0.015em] text-[#2C2F24] block truncate">
+              <span
+                className={`font-display font-semibold text-[18px] min-[380px]:text-[21px] sm:text-[25px] tracking-[-0.015em] block truncate transition-colors duration-300 ${
+                  isGlassy ? "text-[#f6efe3]" : "text-[#2C2F24]"
+                }`}
+              >
                 Isnapulla Heritage
               </span>
-              <span className="font-ui text-[9px] min-[380px]:text-[10px] font-semibold tracking-[0.2em] uppercase text-[#AD343E] block truncate">
+              <span
+                className={`font-ui text-[9px] min-[380px]:text-[10px] font-semibold tracking-[0.2em] uppercase block truncate transition-colors duration-300 ${
+                  isGlassy ? "text-[#dfc085]" : "text-[#AD343E]"
+                }`}
+              >
                 Taste of the Pot
               </span>
             </div>
           </Link>
 
-          {/* Center Nav Pills (#DBDFD0 active pill from Figma) */}
+          {/* Center Nav Pills */}
           <nav className="hidden lg:flex items-center gap-2">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.href;
@@ -179,16 +193,34 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="relative px-4 py-1.5 rounded-[34px] text-[16px] font-medium text-[#2C2F24] hover:text-[#AD343E] transition-colors"
+                  className={`relative px-4 py-1.5 rounded-[34px] text-[16px] font-medium transition-colors ${
+                    isGlassy
+                      ? "text-[#f4ece0]/90 hover:text-[#dfc085]"
+                      : "text-[#2C2F24] hover:text-[#AD343E]"
+                  }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="figmaNavPill"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-[34px] bg-[#DBDFD0] -z-10"
+                      className={`absolute inset-0 rounded-[34px] -z-10 transition-colors duration-300 ${
+                        isGlassy
+                          ? "bg-white/15 border border-[#c9a66b]/45"
+                          : "bg-[#DBDFD0]"
+                      }`}
                     />
                   )}
-                  <span className={active ? "text-[#2C2F24]" : ""}>{item.label}</span>
+                  <span
+                    className={
+                      active
+                        ? isGlassy
+                          ? "text-white"
+                          : "text-[#2C2F24]"
+                        : ""
+                    }
+                  >
+                    {item.label}
+                  </span>
                 </Link>
               );
             })}
@@ -200,7 +232,11 @@ export default function Header() {
             <a
               href="tel:+94777262090"
               aria-label="Call Isnapulla Heritage"
-              className="md:hidden w-10 h-10 rounded-full bg-[#F9F9F7] border border-[#DBDFD0] text-[#AD343E] inline-flex items-center justify-center active:scale-95 transition-transform"
+              className={`md:hidden w-10 h-10 rounded-full border inline-flex items-center justify-center active:scale-95 transition-all ${
+                isGlassy
+                  ? "bg-white/10 border-white/25 text-[#dfc085]"
+                  : "bg-[#F9F9F7] border-[#DBDFD0] text-[#AD343E]"
+              }`}
             >
               <Phone className="w-4 h-4" />
             </a>
@@ -209,9 +245,17 @@ export default function Header() {
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open order tray"
-              className="hidden md:inline-flex relative items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-white border border-[#DBDFD0] hover:border-[#2C2F24] text-[#2C2F24] text-sm font-bold transition-colors cursor-pointer"
+              className={`hidden md:inline-flex relative items-center justify-center gap-2 min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full border text-sm font-bold transition-all cursor-pointer ${
+                isGlassy
+                  ? "bg-white/10 hover:bg-white/20 border-white/25 text-[#f6efe3]"
+                  : "bg-white border-[#DBDFD0] hover:border-[#2C2F24] text-[#2C2F24]"
+              }`}
             >
-              <ShoppingBag className="w-4 h-4 text-[#AD343E]" />
+              <ShoppingBag
+                className={`w-4 h-4 ${
+                  isGlassy ? "text-[#dfc085]" : "text-[#AD343E]"
+                }`}
+              />
               <span className="hidden sm:inline">Tray</span>
               {totalCount > 0 && (
                 <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#AD343E] text-white text-xs font-bold">
@@ -222,7 +266,11 @@ export default function Header() {
 
             <Link
               href="/book"
-              className="hidden md:inline-flex btn-figma-outline px-6 py-2.5 text-[15px] leading-6"
+              className={
+                isGlassy
+                  ? "hidden md:inline-flex rounded-full border-[1.5px] border-[#c9a66b]/75 bg-white/10 hover:bg-[#c9a66b] text-[#f6efe3] hover:text-[#0c0a09] font-bold px-6 py-2.5 text-[15px] leading-6 transition-all"
+                  : "hidden md:inline-flex btn-figma-outline px-6 py-2.5 text-[15px] leading-6"
+              }
             >
               Book A Table
             </Link>
@@ -231,7 +279,11 @@ export default function Header() {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="lg:hidden w-10 h-10 rounded-full bg-white border border-[#DBDFD0] text-[#2C2F24] inline-flex items-center justify-center cursor-pointer active:scale-95 transition-transform"
+              className={`lg:hidden w-10 h-10 rounded-full border inline-flex items-center justify-center cursor-pointer active:scale-95 transition-all ${
+                isGlassy
+                  ? "bg-white/10 border-white/25 text-[#f6efe3]"
+                  : "bg-white border-[#DBDFD0] text-[#2C2F24]"
+              }`}
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -247,7 +299,11 @@ export default function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden bg-white/95 backdrop-blur-xl border-b border-[#DBDFD0] shadow-2xl px-4 sm:px-6 py-4 sm:py-5 max-h-[calc(100dvh-90px)] overflow-y-auto"
+            className={`lg:hidden backdrop-blur-xl border-b shadow-2xl px-4 sm:px-6 py-4 sm:py-5 max-h-[calc(100dvh-90px)] overflow-y-auto ${
+              isGlassy
+                ? "bg-[#120e0b]/92 border-white/15 text-[#f6efe3]"
+                : "bg-white/95 border-[#DBDFD0] text-[#2C2F24]"
+            }`}
           >
             <div className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
@@ -258,23 +314,45 @@ export default function Header() {
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
                     className={`px-4 py-3 rounded-xl text-base font-medium min-h-[44px] flex items-center justify-between ${
-                      active
+                      isGlassy
+                        ? active
+                          ? "bg-white/15 text-[#dfc085] font-bold"
+                          : "text-[#f6efe3] hover:bg-white/10"
+                        : active
                         ? "bg-[#DBDFD0] text-[#2C2F24] font-bold"
                         : "text-[#2C2F24] hover:bg-[#F9F9F7]"
                     }`}
                   >
                     <span>{item.label}</span>
-                    {active && <span className="w-2 h-2 rounded-full bg-[#AD343E]" />}
+                    {active && (
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          isGlassy ? "bg-[#dfc085]" : "bg-[#AD343E]"
+                        }`}
+                      />
+                    )}
                   </Link>
                 );
               })}
 
-              <div className="mt-2 pt-3 border-t border-[#DBDFD0]/70 grid grid-cols-2 gap-2.5">
+              <div
+                className={`mt-2 pt-3 border-t grid grid-cols-2 gap-2.5 ${
+                  isGlassy ? "border-white/15" : "border-[#DBDFD0]/70"
+                }`}
+              >
                 <a
                   href="tel:+94777262090"
-                  className="px-4 py-3 rounded-xl bg-[#F9F9F7] border border-[#DBDFD0] text-xs font-bold text-[#2C2F24] flex items-center justify-center gap-1.5"
+                  className={`px-4 py-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 ${
+                    isGlassy
+                      ? "bg-white/10 border-white/20 text-[#f6efe3]"
+                      : "bg-[#F9F9F7] border-[#DBDFD0] text-[#2C2F24]"
+                  }`}
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#AD343E]" />
+                  <Phone
+                    className={`w-3.5 h-3.5 ${
+                      isGlassy ? "text-[#dfc085]" : "text-[#AD343E]"
+                    }`}
+                  />
                   Call Desk
                 </a>
                 <Link
