@@ -7,7 +7,7 @@ import { useOrder } from "@/context/OrderContext";
 import { EASE_OUT_EXPO } from "@/components/MotionPrimitives";
 
 export default function BookPage() {
-  const { items, subtotal, setDrawerOpen } = useOrder();
+  const { items, subtotal, setDrawerOpen, formatPrice } = useOrder();
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     date: "",
@@ -97,7 +97,7 @@ export default function BookPage() {
                       <ShoppingBag className="w-4 h-4 text-[#AD343E] shrink-0" />
                       <span>
                         <strong>{items.length} pre-selected dish(es)</strong>{" "}
-                        attached (Rs. {subtotal.toLocaleString()})
+                        attached ({formatPrice(subtotal)})
                       </span>
                     </div>
                     <button

@@ -27,6 +27,7 @@ export default function OrderDrawer() {
     removeItem,
     clearCart,
     subtotal,
+    formatPrice,
   } = useOrder();
 
   const handleProceed = () => {
@@ -116,7 +117,7 @@ export default function OrderDrawer() {
                         </div>
                       )}
                       <div className="text-xs text-[#414536] mt-1">
-                        Rs. {(item.price * item.quantity).toLocaleString()}
+                        {formatPrice(item.price * item.quantity)}
                       </div>
                     </div>
 
@@ -161,7 +162,7 @@ export default function OrderDrawer() {
                     Estimated Total
                   </span>
                   <span className="text-xl sm:text-2xl font-bold text-[#AD343E]">
-                    Rs. {subtotal.toLocaleString()}
+                    {formatPrice(subtotal)}
                   </span>
                 </div>
 

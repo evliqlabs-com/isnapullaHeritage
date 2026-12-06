@@ -13,6 +13,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  Globe,
 } from "lucide-react";
 import {
   ALL_MENU_ITEMS,
@@ -20,7 +21,11 @@ import {
   FigmaMenuGroup,
   MenuItem,
 } from "@/data/menuData";
-import { useOrder } from "@/context/OrderContext";
+import {
+  useOrder,
+  CURRENCIES,
+  CurrencyCode,
+} from "@/context/OrderContext";
 import { ScrollReveal, EASE_OUT_EXPO } from "@/components/MotionPrimitives";
 
 const ORDER_CHANNELS = [
@@ -57,7 +62,7 @@ function MenuContent() {
   const [cardPage, setCardPage] = useState(0);
 
   const prefersReduced = useReducedMotion();
-  const { addItem } = useOrder();
+  const { addItem, currency, setCurrency, formatPrice } = useOrder();
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -152,31 +157,84 @@ function MenuContent() {
                 View Menu Card
               </button>
             </div>
+
+            {/* Desktop Currency Converter Bar */}
+            <div className="hidden md:flex flex-col items-center gap-2 mt-5">
+              <div className="inline-flex items-center gap-1 p-1.5 rounded-full bg-[#F9F9F7] border border-[#DBDFD0]">
+                <span className="inline-flex items-center gap-1.5 pl-3 pr-2 text-xs font-semibold text-[#737865]">
+                  <Globe className="w-3.5 h-3.5 text-[#AD343E]" />
+                  Currency
+                </span>
+                {CURRENCIES.map((c) => {
+                  const active = currency === c.code;
+                  return (
+                    <button
+                      key={c.code}
+                      type="button"
+                      onClick={() => setCurrency(c.code)}
+                      title={c.label}
+                      className={`relative px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                        active
+                          ? "text-white"
+                          : "text-[#414536] hover:text-[#2C2F24]"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="desktopCurrencyPill"
+                          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                          className="absolute inset-0 rounded-full bg-[#2C2F24] shadow-xs -z-10"
+                        />
+                      )}
+                      {c.code}
+                    </button>
+                  );
+                })}
+              </div>
+              {currency !== "LKR" && (
+                <p className="text-[11px] text-[#737865]">
+                  Approximate {currency} conversion • Official billing settled in LKR
+                </p>
+              )}
+            </div>
           </div>
 
-          {/* MOBILE STICKY APP SEARCH + SWIPEABLE CATEGORY PILLS */}
+          {/* MOBILE STICKY APP SEARCH + CURRENCY SELECTOR + SWIPEABLE CATEGORY PILLS */}
           <div className="md:hidden sticky top-[60px] z-30 -mx-4 px-4 pt-2.5 pb-3 bg-white/95 backdrop-blur-xl border-b border-[#DBDFD0]/70 mb-5 space-y-2.5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 min-[380px]:gap-2">
               <div className="relative flex-1 min-w-0">
-                <Search className="w-4 h-4 text-[#737865] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#737865] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search Kottu, Biriyani, Mojito..."
-                  className="w-full h-[42px] rounded-full bg-[#F9F9F7] border border-[#DBDFD0] focus:border-[#AD343E] pl-10 pr-9 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
+                  placeholder="Search menu..."
+                  className="w-full h-[42px] rounded-full bg-[#F9F9F7] border border-[#DBDFD0] focus:border-[#AD343E] pl-9 pr-8 text-base text-[#2C2F24] placeholder-[#737865] focus:outline-none"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#737865]"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#737865]"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 )}
               </div>
+
+              <select
+                aria-label="Select currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="h-[42px] px-2.5 rounded-full bg-[#2C2F24] text-white text-xs font-bold border border-[#2C2F24] focus:outline-none shrink-0 cursor-pointer"
+              >
+                {CURRENCIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.code}
+                  </option>
+                ))}
+              </select>
 
               <button
                 type="button"
@@ -185,10 +243,10 @@ function MenuContent() {
                   setCardModalOpen(true);
                 }}
                 aria-label="View Printed Menu Card"
-                className="h-[42px] px-3.5 rounded-full bg-[#F9F9F7] border border-[#DBDFD0] text-xs font-bold text-[#2C2F24] inline-flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform"
+                className="h-[42px] px-3 rounded-full bg-[#F9F9F7] border border-[#DBDFD0] text-xs font-bold text-[#2C2F24] inline-flex items-center gap-1.5 shrink-0 active:scale-95 transition-transform"
               >
                 <FileImage className="w-4 h-4 text-[#AD343E]" />
-                <span>Card</span>
+                <span className="hidden min-[380px]:inline">Card</span>
               </button>
             </div>
 
@@ -331,7 +389,7 @@ function MenuContent() {
 
                         <div className="flex items-center justify-between gap-2 pt-0.5">
                           <span className="font-bold text-base text-[#AD343E]">
-                            Rs. {price.toLocaleString()}
+                            {formatPrice(price)}
                           </span>
 
                           <button
@@ -410,7 +468,7 @@ function MenuContent() {
                     <div className="p-6 text-center flex-1 flex flex-col justify-between">
                       <div>
                         <div className="font-bold text-[24px] leading-[30px] tracking-[-0.72px] text-[#AD343E] mb-2">
-                          Rs. {price.toLocaleString()}
+                          {formatPrice(price)}
                         </div>
                         <h3 className="font-bold text-[20px] leading-[26px] text-[#2C2F24] mb-2.5">
                           {item.name}
@@ -507,7 +565,9 @@ function MenuContent() {
                   >
                     {ch.title}
                   </span>
-                  <span className="text-xs text-[#737865] mt-0.5">{ch.sub}</span>
+                  <span className="text-xs text-[#737865] mt-0.5">
+                    {ch.title === "Set Menus" ? `From ${formatPrice(1190)}` : ch.sub}
+                  </span>
                 </div>
               ))}
             </ScrollReveal>
