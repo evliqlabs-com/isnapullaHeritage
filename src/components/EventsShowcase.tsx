@@ -1,11 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Users, UtensilsCrossed } from "lucide-react";
-import { ScrollReveal, EASE_OUT_EXPO } from "./MotionPrimitives";
+import {
+  ScrollReveal,
+  EASE_OUT_EXPO,
+  staggerContainerVariants,
+  fadeUpItemVariants,
+} from "./MotionPrimitives";
 
 const EVENT_PILLARS = [
   {
@@ -13,7 +18,8 @@ const EVENT_PILLARS = [
     num: "01",
     title: "Corporate & VIP Caterings",
     shortTitle: "Caterings",
-    capacity: "25 – 500+ Guests",
+    capacity: "25–500+ Guests",
+    mobileSub: "Buffets, set boxes & craft drinks",
     tagline: "Executive buffets & pot-fresh chafing spreads",
     description:
       "Turn corporate luncheons, launches, and VIP banquets into a culinary talking point with steaming chafing spreads, individual Set Menu boxes, and chilled tropical juice & mojito bars.",
@@ -31,7 +37,8 @@ const EVENT_PILLARS = [
     num: "02",
     title: "Birthdays & Milestones",
     shortTitle: "Birthdays",
-    capacity: "6 – 80 Guests",
+    capacity: "6–80 Guests",
+    mobileSub: "Sharing platters, mojitos & desserts",
     tagline: "Vibrant sharing platters, mocktails & molten desserts",
     description:
       "Celebrate around loaded Nasi Goreng & Biriyani Sawans, crispy whole Deep Fried Chicken, glowing Royal Blue & Scarlet Red Mojitos, and warm Chocolate Lava Cakes with ice cream.",
@@ -49,7 +56,8 @@ const EVENT_PILLARS = [
     num: "03",
     title: "Weddings & Nikah Feasts",
     shortTitle: "Weddings",
-    capacity: "50 – 600+ Guests",
+    capacity: "50–600+ Guests",
+    mobileSub: "Dum Biriyani & traditional sweets",
     tagline: "Grand Heritage Dum Biriyani Sawans & traditional sweets",
     description:
       "Anchor your wedding or Nikah banquet with fragrant saffron Dum Biriyani layered with spiced chicken or beef, Malay pickle, Maldive fish sambal, pineapple, and rich Kithul Watalappam.",
@@ -67,7 +75,8 @@ const EVENT_PILLARS = [
     num: "04",
     title: "Family Gatherings & Sawans",
     shortTitle: "Family Events",
-    capacity: "4 – 40 Guests",
+    capacity: "4–40 Guests",
+    mobileSub: "4 & 6 person Heritage Sawans",
     tagline: "4 & 6 person Sawans served piping hot at the table",
     description:
       "Bring the whole family together around steaming 4 or 6 person Heritage Sawans paired with glossy Devilled Prawns, slow-simmered Chicken Palandi, and flaky golden Ghee Parata.",
@@ -84,105 +93,139 @@ const EVENT_PILLARS = [
 
 export default function EventsShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const railRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
-
-  const selectMobilePillar = (idx: number) => {
-    setActiveIndex(idx);
-    const rail = railRef.current;
-    if (!rail) return;
-    const card = rail.children[idx] as HTMLElement | undefined;
-    if (card) {
-      rail.scrollTo({
-        left: card.offsetLeft - 16,
-        behavior: prefersReduced ? "auto" : "smooth",
-      });
-    }
-  };
-
-  const handleMobileScroll = () => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const center = rail.scrollLeft + rail.clientWidth / 2;
-    let closest = 0;
-    let minDist = Infinity;
-    for (let i = 0; i < rail.children.length; i++) {
-      const el = rail.children[i] as HTMLElement;
-      const elCenter = el.offsetLeft + el.offsetWidth / 2;
-      const dist = Math.abs(center - elCenter);
-      if (dist < minDist) {
-        minDist = dist;
-        closest = i;
-      }
-    }
-    if (closest !== activeIndex) setActiveIndex(closest);
-  };
 
   return (
     <section
-      className="py-16 sm:py-24 lg:py-[128px] bg-white relative overflow-hidden"
+      className="py-14 lg:py-[128px] bg-[#17120E] lg:bg-white relative overflow-hidden"
       data-node-id="0:1147"
     >
       <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-        {/* Top Editorial Header */}
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-12 lg:mb-14">
-          <div className="max-w-2xl">
-            <h2 className="font-display font-medium text-3xl min-[400px]:text-4xl sm:text-[50px] leading-[1.12] text-[#2C2F24]">
-              Signature hospitality for{" "}
-              <span className="italic text-[#AD343E]">every celebration.</span>
+        {/* MOBILE UI ONLY: Dark Luxury Stacked Event Rows */}
+        <div className="lg:hidden space-y-6">
+          <ScrollReveal className="space-y-3">
+            <div className="font-ui text-[10px] font-semibold tracking-[0.22em] uppercase text-[#dfc085]">
+              03 &nbsp;/&nbsp; GATHER TOGETHER
+            </div>
+            <h2 className="font-display font-normal text-[34px] min-[380px]:text-[38px] leading-[1.08] text-[#f6efe3]">
+              Made for
+              <br />
+              celebrations.
             </h2>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <p className="text-[#414536] text-sm sm:text-base max-w-xs leading-relaxed">
-              From intimate 4-person Sawan tables to 500-guest wedding banquets,
-              crafted hot from the pot.
+            <p className="text-sm leading-relaxed text-[#b8afa2]">
+              From intimate Sawan tables to full-service wedding banquets.
             </p>
-            <Link
-              href="/contact"
-              className="btn-figma-outline px-6 py-3.5 text-sm shrink-0 inline-flex items-center justify-center gap-2 w-full sm:w-fit"
-            >
-              Custom Quote
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
 
-        {/* Quick Selector Pills (synced with accordion on desktop & snap carousel on mobile) */}
-        <div className="flex sm:flex-wrap gap-2.5 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-6 sm:mb-8 no-scrollbar">
-          {EVENT_PILLARS.map((item, idx) => {
-            const active = activeIndex === idx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectMobilePillar(idx)}
-                className={`relative shrink-0 min-h-[42px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-colors cursor-pointer flex items-center gap-2 ${
-                  active
-                    ? "text-white"
-                    : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0] hover:border-[#2C2F24]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="eventsActivePill"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#2C2F24] shadow-md -z-10"
-                  />
-                )}
-                <span
-                  className={active ? "text-[#dfc085]" : "text-[#AD343E]"}
+          <motion.div
+            variants={staggerContainerVariants}
+            initial={prefersReduced ? "visible" : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.08 }}
+            className="space-y-3"
+          >
+            {EVENT_PILLARS.map((item) => (
+              <motion.div key={`mob-${item.id}`} variants={fadeUpItemVariants}>
+                <Link
+                  href={item.href}
+                  className="rounded-[16px] bg-[#221B15] border border-[#362C23] hover:border-[#dfc085]/50 p-3 flex items-center gap-3.5 active:scale-[0.99] transition-all"
                 >
-                  {item.num}
-                </span>
-                <span>{item.shortTitle}</span>
-              </button>
-            );
-          })}
+                  <div className="relative w-[76px] h-[68px] rounded-[10px] overflow-hidden shrink-0">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="font-ui text-[10px] font-semibold tracking-[0.18em] uppercase text-[#dfc085]">
+                      {item.capacity}
+                    </div>
+                    <h3 className="font-ui font-semibold text-[15px] leading-snug text-[#f6efe3] truncate">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#a59c90] truncate">
+                      {item.mobileSub}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#dfc085] shrink-0 mr-1" />
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+
+          <Link
+            href="/contact"
+            className="w-full rounded-full bg-[#e4c287] hover:bg-[#ecd09c] text-[#17120E] py-4 px-6 font-ui font-semibold text-sm inline-flex items-center justify-center gap-2 active:scale-[0.99] transition-all shadow-lg"
+          >
+            <span>Get a custom quote</span>
+            <ArrowUpRight className="w-4 h-4 shrink-0" />
+          </Link>
         </div>
 
-        {/* DESKTOP: Interactive Expanding Horizontal Accordion Showcase */}
-        <div className="hidden lg:flex h-[560px] gap-4">
+        {/* DESKTOP UI: Preserved Header, Selector Pills & Expanding Horizontal Accordion */}
+        <div className="hidden lg:block">
+          {/* Top Editorial Header */}
+          <ScrollReveal className="flex flex-row items-end justify-between gap-8 mb-14">
+            <div className="max-w-2xl">
+              <h2 className="font-display font-medium text-[50px] leading-[1.12] text-[#2C2F24]">
+                Signature hospitality for{" "}
+                <span className="italic text-[#AD343E]">every celebration.</span>
+              </h2>
+            </div>
+
+            <div className="flex flex-row items-center gap-4">
+              <p className="text-[#414536] text-base max-w-xs leading-relaxed">
+                From intimate 4-person Sawan tables to 500-guest wedding banquets,
+                crafted hot from the pot.
+              </p>
+              <Link
+                href="/contact"
+                className="btn-figma-outline px-6 py-3.5 text-sm shrink-0 inline-flex items-center justify-center gap-2 w-fit"
+              >
+                Custom Quote
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </ScrollReveal>
+
+          {/* Quick Selector Pills */}
+          <div className="flex flex-wrap gap-2.5 mb-8">
+            {EVENT_PILLARS.map((item, idx) => {
+              const active = activeIndex === idx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className={`relative min-h-[42px] px-5 py-2.5 rounded-full text-sm font-bold tracking-wide transition-colors cursor-pointer flex items-center gap-2 ${
+                    active
+                      ? "text-white"
+                      : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0] hover:border-[#2C2F24]"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="eventsActivePill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#2C2F24] shadow-md -z-10"
+                    />
+                  )}
+                  <span
+                    className={active ? "text-[#dfc085]" : "text-[#AD343E]"}
+                  >
+                    {item.num}
+                  </span>
+                  <span>{item.shortTitle}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Interactive Expanding Horizontal Accordion Showcase */}
+          <div className="flex h-[560px] gap-4">
           {EVENT_PILLARS.map((item, idx) => {
             const isActive = activeIndex === idx;
             return (
@@ -316,90 +359,6 @@ export default function EventsShowcase() {
               </div>
             );
           })}
-        </div>
-
-        {/* MOBILE & TABLET: Swipeable App-Style Story Carousel */}
-        <div className="lg:hidden">
-          <div
-            ref={railRef}
-            onScroll={handleMobileScroll}
-            className="mobile-snap-rail flex gap-3.5 overflow-x-auto -mx-4 px-4 pb-2"
-          >
-            {EVENT_PILLARS.map((item) => (
-              <div
-                key={item.id}
-                className="w-[84vw] max-w-[360px] sm:w-[400px] shrink-0 snap-center rounded-[22px] overflow-hidden bg-[#14110f] text-white border border-[#DBDFD0] shadow-lg flex flex-col"
-              >
-                <div className="relative h-[210px] sm:h-[260px]">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    sizes="380px"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#14110f] via-transparent to-black/30" />
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#AD343E] text-white text-[11px] font-bold tracking-widest">
-                      {item.num}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] font-medium text-[#f5ede0]">
-                      <Users className="w-3 h-3 text-[#dfc085] shrink-0" />
-                      {item.capacity}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#dfc085]">
-                      {item.tagline}
-                    </div>
-                    <h3 className="font-display font-semibold text-xl sm:text-2xl text-white leading-snug">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#e0d6c5]/85 leading-relaxed line-clamp-3">
-                      {item.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {item.highlights.map((chip) => (
-                        <span
-                          key={chip}
-                          className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-[#f6efe3]"
-                        >
-                          {chip}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <Link
-                    href={item.href}
-                    className="btn-figma-primary w-full justify-center px-5 py-3 text-xs uppercase tracking-[0.16em] inline-flex items-center gap-2 active:scale-[0.98]"
-                  >
-                    {item.ctaLabel}
-                    <ArrowUpRight className="w-4 h-4 shrink-0" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-center gap-1.5 mt-4">
-            {EVENT_PILLARS.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`View ${item.shortTitle}`}
-                onClick={() => selectMobilePillar(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  activeIndex === idx
-                    ? "w-6 bg-[#AD343E]"
-                    : "w-1.5 bg-[#DBDFD0]"
-                }`}
-              />
-            ))}
           </div>
         </div>
       </div>

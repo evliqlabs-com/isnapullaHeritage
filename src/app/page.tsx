@@ -11,7 +11,9 @@ import {
   Tag,
   ShoppingCart,
   ArrowUpRight,
+  Check,
 } from "lucide-react";
+import { useOrder } from "@/context/OrderContext";
 import CinematicHero from "@/components/cinematic-hero/CinematicHero";
 import EventsShowcase from "@/components/EventsShowcase";
 import {
@@ -73,6 +75,7 @@ const TESTIMONIALS = [
 
 export default function HomePage() {
   const prefersReduced = useReducedMotion();
+  const { setDrawerOpen } = useOrder();
 
   return (
     <main>
@@ -189,59 +192,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. ABOUT + OVERLAPPING VISIT CARD (App Card on Mobile, Editorial Overlap on Desktop) */}
-      <section className="py-12 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:1180">
+      {/* 3. ABOUT + OVERLAPPING VISIT CARD (Clean Editorial Layout on Mobile, Overlap Card on Desktop) */}
+      <section className="py-12 sm:py-24 lg:py-[120px] bg-[#F3EDE3] md:bg-[#F9F9F7]" data-node-id="0:1180">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           {/* MOBILE UI */}
           <ScrollReveal className="md:hidden space-y-5">
-            <div className="rounded-[22px] overflow-hidden bg-white border border-[#DBDFD0] shadow-sm">
-              <div className="relative h-[210px]">
-                <Image
-                  src="/figma/about-wrap.png"
-                  alt="Freshly prepared wraps and signature plates"
-                  fill
-                  sizes="100vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                <span className="absolute bottom-3.5 left-4 px-3 py-1 rounded-full bg-[#AD343E] text-white text-[11px] font-bold uppercase tracking-wider">
-                  Dharga Town • Main Street
-                </span>
-              </div>
+            <h2 className="font-display font-normal text-[32px] min-[380px]:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#1A1612]">
+              From our pot
+              <br />
+              to your table.
+            </h2>
 
-              <div className="p-5 space-y-3">
-                <h2 className="font-display font-semibold text-2xl leading-tight text-[#2C2F24]">
-                  We craft bold pot flavours for your crew.
-                </h2>
-                <p className="text-sm leading-relaxed text-[#414536]">
-                  Roaring woks, sizzling Kottu griddles, and aromatic 4 &amp; 6
-                  person Dum Biriyani Sawans — prepared hot to order.
-                </p>
-              </div>
+            <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden shadow-xs">
+              <Image
+                src="/figma/about-wrap.png"
+                alt="Freshly prepared wraps and signature plates"
+                fill
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
 
-              {/* Compact Charcoal Visit Bar */}
-              <div className="bg-[#474747] text-white p-4 space-y-3">
-                <div className="flex items-center gap-2.5 text-xs text-[#F9F9F7]">
-                  <MapPin className="w-4 h-4 text-[#dfc085] shrink-0" />
-                  <span>75B Main Street, Dharga Town 12090</span>
-                </div>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <a
-                    href="tel:+94777262090"
-                    className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold flex items-center justify-center gap-1.5"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#dfc085]" />
-                    Call Now
-                  </a>
-                  <Link
-                    href="/about"
-                    className="py-2.5 px-3 rounded-xl bg-[#AD343E] text-xs font-bold flex items-center justify-center gap-1.5"
-                  >
-                    Our Story
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
+            <p className="text-[15px] leading-[1.6] text-[#574D42]">
+              Roaring woks, sizzling Kottu griddles, and aromatic 4 &amp; 6
+              person Dum Biriyani Sawans, prepared hot to order.
+            </p>
+
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <Link
+                href="/about"
+                className="rounded-full bg-[#19140F] text-white py-3.5 px-4 text-sm font-ui font-semibold inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform"
+              >
+                <span>Our story</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </Link>
+              <a
+                href="tel:+94777262090"
+                className="rounded-full bg-[#EFE7DB]/70 border border-[#CFC3B2] text-[#19140F] py-3.5 px-4 text-sm font-ui font-semibold inline-flex items-center justify-center active:scale-[0.98] transition-transform"
+              >
+                Call now
+              </a>
             </div>
           </ScrollReveal>
 
@@ -317,63 +307,70 @@ export default function HomePage() {
       {/* 4. INTERACTIVE EVENTS & CATERING SHOWCASE (Figma Node 0:1147) */}
       <EventsShowcase />
 
-      {/* 5. POT-FRESH COLLAGE (Swipeable Kitchen Strip on Mobile, Collage on Desktop) */}
-      <section className="py-12 sm:py-24 lg:py-[120px] bg-[#F9F9F7]" data-node-id="0:1119">
+      {/* 5. POT-FRESH COLLAGE (3-Column Mini Showcase on Mobile, Collage on Desktop) */}
+      <section className="py-12 sm:py-24 lg:py-[120px] bg-[#F3EDE3] md:bg-[#F9F9F7]" data-node-id="0:1119">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
-          {/* MOBILE UI */}
+          {/* MOBILE UI ONLY */}
           <ScrollReveal className="md:hidden space-y-5">
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#AD343E] block">
-                Hot From The Pot
-              </span>
-              <h2 className="font-display font-semibold text-[28px] leading-tight text-[#2C2F24]">
-                Pot-Fresh Takeaway &amp; Catering
+            <div className="space-y-2.5">
+              <h2 className="font-display font-normal text-[32px] min-[380px]:text-[36px] leading-[1.12] tracking-[-0.02em] text-[#1A1612]">
+                Pot-fresh takeaway
+                <br />
+                &amp; catering
               </h2>
-              <p className="text-sm text-[#414536] leading-relaxed">
-                From Set Menus at Rs. 1,190 to 6-person Dum Biriyani Sawans, packed piping hot.
+              <p className="text-[15px] leading-[1.55] text-[#574D42]">
+                From Set Menus at Rs. 1,190 to 6-person Dum Biriyani Sawans,
+                packed piping hot.
               </p>
             </div>
 
-            <div className="mobile-snap-rail flex gap-3 overflow-x-auto -mx-4 px-4 pb-1">
+            <div className="grid grid-cols-3 gap-2.5">
               {[
-                { src: "/figma/chef-cooking.png", alt: "Chef plating fresh dish", tag: "Freshly Plated" },
-                { src: "/figma/delivery-curry.png", alt: "Hot pot curry", tag: "Slow-Simmered" },
-                { src: "/figma/delivery-grill.png", alt: "Sizzling platter", tag: "High-Heat Wok" },
+                { src: "/figma/chef-cooking.png", alt: "Chef plating fresh dish", tag: "Freshly plated" },
+                { src: "/figma/delivery-curry.png", alt: "Hot pot curry", tag: "Slow-simmered" },
+                { src: "/figma/delivery-grill.png", alt: "Sizzling platter", tag: "High-heat wok" },
               ].map((img) => (
-                <div
-                  key={img.src}
-                  className="relative w-[68vw] max-w-[260px] h-[190px] shrink-0 snap-center rounded-[18px] overflow-hidden border border-[#DBDFD0]"
-                >
-                  <Image src={img.src} alt={img.alt} fill sizes="260px" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                  <span className="absolute bottom-3 left-3 text-xs font-bold text-white">
+                <div key={img.src} className="space-y-1.5">
+                  <div className="relative aspect-square rounded-[12px] overflow-hidden shadow-2xs">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="text-[11px] font-medium text-[#706253] leading-tight">
                     {img.tag}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="space-y-2.5 pt-1">
+              {[
+                "Prepared fresh to order",
+                "Best Sawan & Set Menu value",
+                "Pre-order tray & catering available",
+              ].map((feat) => (
+                <div key={feat} className="flex items-center gap-2.5">
+                  <Check className="w-4 h-4 text-[#1A1612] shrink-0" />
+                  <span className="font-ui font-medium text-sm text-[#1A1612]">
+                    {feat}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5">
-              {[
-                { icon: Clock, text: "Prepared fresh & fast to order" },
-                { icon: Tag, text: "Best Sawan & Set Menu value" },
-                { icon: ShoppingCart, text: "Pre-order Tray & Catering ready" },
-              ].map((feat) => {
-                const Icon = feat.icon;
-                return (
-                  <div
-                    key={feat.text}
-                    className="flex items-center gap-3.5 p-3 rounded-[14px] bg-white border border-[#DBDFD0]"
-                  >
-                    <div className="w-8 h-8 rounded-full bg-[#AD343E] text-white flex items-center justify-center shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <span className="font-medium text-sm text-[#2C2F24]">
-                      {feat.text}
-                    </span>
-                  </div>
-                );
-              })}
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="rounded-full border border-[#CFC3B2] bg-[#EFE7DB]/60 hover:bg-[#EFE7DB] text-[#19140F] py-3.5 px-7 font-ui font-semibold text-sm inline-flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all cursor-pointer"
+              >
+                <span>Open order tray</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </button>
             </div>
           </ScrollReveal>
 

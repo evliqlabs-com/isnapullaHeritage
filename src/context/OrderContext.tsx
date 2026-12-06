@@ -25,6 +25,7 @@ export interface CartItem {
   key: string;
   name: string;
   variantLabel?: string;
+  image?: string;
   price: number; // Base price in LKR
   quantity: number;
 }

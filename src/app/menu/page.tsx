@@ -88,6 +88,7 @@ function MenuContent() {
       key,
       name: item.name,
       variantLabel: activeVariant?.label,
+      image: item.image,
       price,
     });
 

@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, ShoppingBag, MapPin, ExternalLink } from "lucide-react";
+import {
+  CheckCircle2,
+  ShoppingBag,
+  MapPin,
+  ExternalLink,
+  ArrowUpRight,
+} from "lucide-react";
 import { useOrder } from "@/context/OrderContext";
 import { EASE_OUT_EXPO } from "@/components/MotionPrimitives";
 
@@ -279,11 +285,27 @@ export default function BookPage() {
               </form>
             )}
           </motion.div>
+
+          {/* Large Gathering WhatsApp Catering Block */}
+          <div className="mt-6 sm:mt-8 space-y-4">
+            <p className="text-sm sm:text-base text-[#574D42] text-left sm:text-center leading-relaxed">
+              Planning a larger gathering? Ask about catering for 25+ guests.
+            </p>
+            <a
+              href="https://wa.me/94777262090?text=Hello%20Isnapulla%20Heritage!%20I%27d%20like%20to%20inquire%20about%20catering%20for%2025%2B%20guests."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-fit sm:mx-auto sm:px-10 rounded-full border border-[#CFC3B2] bg-[#F3EDE3]/60 hover:bg-[#EFE7DB] text-[#19140F] py-3.5 px-6 font-ui font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors active:scale-[0.99]"
+            >
+              <span>Inquire on WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </a>
+          </div>
         </div>
 
         {/* Map Backdrop Band Beneath Card (Figma Node 0:603) */}
         <div
-          className="relative py-10 px-4 sm:py-0 sm:px-0 sm:h-[560px] mt-8 sm:-mt-32 z-10 overflow-hidden bg-[#E8ECE2] border-t border-[#DBDFD0] flex items-center sm:items-end justify-center sm:pb-12"
+          className="relative py-10 px-4 sm:py-16 mt-10 sm:mt-14 z-10 overflow-hidden bg-[#E8ECE2] border-t border-[#DBDFD0] flex items-center justify-center"
           data-node-id="0:603"
           style={{
             backgroundImage:
