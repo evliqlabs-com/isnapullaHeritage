@@ -16,17 +16,27 @@ import {
   Globe,
 } from "lucide-react";
 import {
-  ALL_MENU_ITEMS,
   FIGMA_MENU_TABS,
   FigmaMenuGroup,
   MenuItem,
 } from "@/data/menuData";
+import { useCatalog } from "@/context/CatalogContext";
 import {
   useOrder,
   CURRENCIES,
   CurrencyCode,
 } from "@/context/OrderContext";
+import OfferBanner from "@/components/OfferBanner";
+import SmartImage from "@/components/SmartImage";
 import { ScrollReveal, EASE_OUT_EXPO } from "@/components/MotionPrimitives";
+
+function chunkItems<T>(list: T[], size: number): T[][] {
+  const result: T[][] = [];
+  for (let i = 0; i < list.length; i += size) {
+    result.push(list.slice(i, i + size));
+  }
+  return result;
+}
 
 const ORDER_CHANNELS = [
   { title: "Dine-In", sub: "Contemporary Seating", accent: "#2C2F24" },
@@ -63,10 +73,33 @@ function MenuContent() {
 
   const prefersReduced = useReducedMotion();
   const { addItem, currency, setCurrency, formatPrice } = useOrder();
+  const { products, offers } = useCatalog();
+
+  const activeOffers = useMemo(() => offers.filter((o) => o.active), [offers]);
+
+  const topBanner = useMemo(
+    () =>
+      activeOffers.find(
+        (o) => o.placement === "all" || o.placement === "menu-top"
+      ) ?? null,
+    [activeOffers]
+  );
+
+  const inlineOffers = useMemo(() => {
+    const eligible = activeOffers.filter(
+      (o) => o.placement === "all" || o.placement === "menu-inline"
+    );
+    if (eligible.length <= 1) return eligible;
+    const topIdx = topBanner
+      ? eligible.findIndex((o) => o.id === topBanner.id)
+      : -1;
+    if (topIdx === -1) return eligible;
+    return [...eligible.slice(topIdx + 1), ...eligible.slice(0, topIdx + 1)];
+  }, [activeOffers, topBanner]);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ALL_MENU_ITEMS.filter((item) => {
+    return products.filter((item) => {
       if (selectedTab !== "all" && item.group !== selectedTab) return false;
       if (!q) return true;
       return (
@@ -76,7 +109,11 @@ function MenuContent() {
         (item.variants?.some((v) => v.label.toLowerCase().includes(q)) ?? false)
       );
     });
-  }, [selectedTab, query]);
+  }, [products, selectedTab, query]);
+
+  const mobileChunks = useMemo(() => chunkItems(filteredItems, 4), [filteredItems]);
+  const tabletChunks = useMemo(() => chunkItems(filteredItems, 8), [filteredItems]);
+  const desktopChunks = useMemo(() => chunkItems(filteredItems, 16), [filteredItems]);
 
   const handleAdd = (item: MenuItem) => {
     const vIdx = variantMap[item.id] ?? 0;
@@ -98,13 +135,220 @@ function MenuContent() {
     }, 1000);
   };
 
+  const handleSelectBannerTab = (tab: "all" | FigmaMenuGroup) => {
+    setSelectedTab(tab);
+    window.scrollTo({ top: 120, behavior: prefersReduced ? "auto" : "smooth" });
+  };
+
+  const renderMobileCard = (item: MenuItem) => {
+    const vIdx = variantMap[item.id] ?? 0;
+    const activeVariant = item.variants?.[vIdx];
+    const price = activeVariant ? activeVariant.price : item.price ?? 0;
+    const itemKey = activeVariant ? `${item.id}:${activeVariant.label}` : item.id;
+    const isAdded = addedKey === itemKey;
+
+    return (
+      <motion.div
+        layout={!prefersReduced}
+        key={`mob-${item.id}`}
+        initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="rounded-[18px] border border-[#DBDFD0] bg-white p-3 flex gap-3.5 items-stretch shadow-[0_2px_12px_rgba(44,47,36,0.04)]"
+      >
+        <div className="relative w-24 min-[380px]:w-28 rounded-[14px] overflow-hidden bg-[#F9F9F7] shrink-0 self-stretch min-h-[104px]">
+          <SmartImage
+            src={item.image}
+            alt={item.name}
+            fill
+            sizes="112px"
+            className="object-cover"
+          />
+          {item.badge && (
+            <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#AD343E] text-white text-[9px] font-bold">
+              {item.badge}
+            </span>
+          )}
+        </div>
+
+        <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
+          <div>
+            <div className="flex items-start justify-between gap-1.5">
+              <h3 className="font-ui font-bold text-[15px] leading-snug text-[#2C2F24]">
+                {item.name}
+              </h3>
+              {item.spicy && (
+                <Flame className="w-3.5 h-3.5 text-[#AD343E] fill-current shrink-0 mt-0.5" />
+              )}
+            </div>
+            <p className="text-xs text-[#737865] line-clamp-2 mt-0.5 leading-relaxed">
+              {item.description}
+            </p>
+          </div>
+
+          {item.variants && item.variants.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {item.variants.map((v, idx) => (
+                <button
+                  key={v.label}
+                  type="button"
+                  onClick={() =>
+                    setVariantMap((prev) => ({
+                      ...prev,
+                      [item.id]: idx,
+                    }))
+                  }
+                  className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
+                    vIdx === idx
+                      ? "bg-[#2C2F24] text-white"
+                      : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0]"
+                  }`}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-2 pt-0.5">
+            <span className="font-ui tabular-nums font-bold text-base text-[#AD343E]">
+              {formatPrice(price)}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => handleAdd(item)}
+              className={`h-8 px-3.5 rounded-full text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer ${
+                isAdded ? "bg-emerald-600 text-white" : "bg-[#2C2F24] text-white"
+              }`}
+            >
+              {isAdded ? (
+                <>
+                  <Check className="w-3 h-3" />
+                  Added
+                </>
+              ) : (
+                <>
+                  <Plus className="w-3 h-3" />
+                  Add
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
+
+  const renderDesktopCard = (item: MenuItem) => {
+    const vIdx = variantMap[item.id] ?? 0;
+    const activeVariant = item.variants?.[vIdx];
+    const price = activeVariant ? activeVariant.price : item.price ?? 0;
+    const itemKey = activeVariant ? `${item.id}:${activeVariant.label}` : item.id;
+    const isAdded = addedKey === itemKey;
+
+    return (
+      <motion.div
+        layout={!prefersReduced}
+        key={item.id}
+        initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+        className="rounded-[12px] border-[1.5px] border-[#DBDFD0] bg-white overflow-hidden flex flex-col hover:border-[#AD343E] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] transition-all group"
+      >
+        <div className="relative h-[230px] overflow-hidden bg-[#F9F9F7]">
+          <SmartImage
+            src={item.image}
+            alt={item.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          {item.badge && (
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#AD343E] text-white text-xs font-bold shadow-xs">
+              {item.badge}
+            </span>
+          )}
+          {item.spicy && (
+            <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#AD343E] text-xs font-bold inline-flex items-center gap-1">
+              <Flame className="w-3 h-3 fill-current" />
+              Spicy
+            </span>
+          )}
+        </div>
+
+        <div className="p-6 text-center flex-1 flex flex-col justify-between">
+          <div>
+            <div className="font-ui tabular-nums font-bold text-[23px] leading-[30px] tracking-[-0.02em] text-[#AD343E] mb-2">
+              {formatPrice(price)}
+            </div>
+            <h3 className="font-ui font-bold text-[19px] leading-[26px] text-[#2C2F24] mb-2.5">
+              {item.name}
+            </h3>
+            <p className="text-[#414536] text-sm leading-5 mb-4">
+              {item.description}
+            </p>
+          </div>
+
+          <div className="space-y-3 pt-2">
+            {item.variants && item.variants.length > 0 && (
+              <div className="flex flex-wrap justify-center gap-1.5">
+                {item.variants.map((v, idx) => (
+                  <button
+                    key={v.label}
+                    type="button"
+                    onClick={() =>
+                      setVariantMap((prev) => ({
+                        ...prev,
+                        [item.id]: idx,
+                      }))
+                    }
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                      vIdx === idx
+                        ? "bg-[#2C2F24] text-white"
+                        : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0] hover:border-[#2C2F24]"
+                    }`}
+                  >
+                    {v.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => handleAdd(item)}
+              className={`w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                isAdded
+                  ? "bg-emerald-600 text-white"
+                  : "bg-[#F9F9F7] hover:bg-[#AD343E] text-[#2C2F24] hover:text-white border border-[#DBDFD0] hover:border-[#AD343E]"
+              }`}
+            >
+              {isAdded ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  Added to Tray
+                </>
+              ) : (
+                <>
+                  <Plus className="w-3.5 h-3.5" />
+                  Add to Tray
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
+
   return (
     <>
       {/* TOP MENU SECTION (Figma Node 0:709) */}
       <section className="pt-8 sm:pt-20 pb-16 sm:pb-24 bg-white" data-node-id="0:709">
         <div className="max-w-[1296px] mx-auto px-4 sm:px-6">
           {/* Heading */}
-          <div className="text-left md:text-center max-w-[620px] md:mx-auto mb-5 md:mb-12">
+          <div className="text-left md:text-center max-w-[620px] md:mx-auto mb-5 md:mb-10">
             <motion.h1
               initial={prefersReduced ? false : { opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -280,7 +524,7 @@ function MenuContent() {
           </div>
 
           {/* Desktop Figma Pill Tabs (Node 0:790) */}
-          <div className="hidden md:flex flex-wrap items-center justify-center gap-3 mb-14">
+          <div className="hidden md:flex flex-wrap items-center justify-center gap-3 mb-10">
             {FIGMA_MENU_TABS.map((tab) => {
               const active = selectedTab === tab.id;
               return (
@@ -300,6 +544,16 @@ function MenuContent() {
             })}
           </div>
 
+          {/* Top Menu Offer Banner (Mobile & Desktop) */}
+          {topBanner && (
+            <OfferBanner
+              offer={topBanner}
+              variant="top"
+              currentTab={selectedTab}
+              onSelectTab={handleSelectBannerTab}
+            />
+          )}
+
           {/* Dish Items */}
           {filteredItems.length === 0 ? (
             <div className="text-center py-16 sm:py-20 rounded-[16px] bg-[#F9F9F7] border border-[#DBDFD0]">
@@ -312,224 +566,62 @@ function MenuContent() {
             </div>
           ) : (
             <>
-              {/* MOBILE UI: Compact Horizontal App Dish Rows */}
+              {/* MOBILE UI: Compact Horizontal Dish Rows + Cute Banner after every 4 rows */}
               <div className="md:hidden space-y-3">
-                {filteredItems.map((item) => {
-                  const vIdx = variantMap[item.id] ?? 0;
-                  const activeVariant = item.variants?.[vIdx];
-                  const price = activeVariant
-                    ? activeVariant.price
-                    : item.price ?? 0;
-                  const itemKey = activeVariant
-                    ? `${item.id}:${activeVariant.label}`
-                    : item.id;
-                  const isAdded = addedKey === itemKey;
-
-                  return (
-                    <motion.div
-                      layout={!prefersReduced}
-                      key={`mob-${item.id}`}
-                      initial={prefersReduced ? false : { opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="rounded-[18px] border border-[#DBDFD0] bg-white p-3 flex gap-3.5 items-stretch shadow-[0_2px_12px_rgba(44,47,36,0.04)]"
-                    >
-                      <div className="relative w-24 min-[380px]:w-28 rounded-[14px] overflow-hidden bg-[#F9F9F7] shrink-0 self-stretch min-h-[104px]">
-                        <Image
-                          src={item.image}
-                          alt={item.name}
-                          fill
-                          sizes="112px"
-                          className="object-cover"
+                {mobileChunks.map((chunk, chunkIdx) => (
+                  <div key={`mob-chunk-${chunkIdx}`} className="space-y-3">
+                    {chunk.map((item) => renderMobileCard(item))}
+                    {chunkIdx < mobileChunks.length - 1 &&
+                      inlineOffers.length > 0 && (
+                        <OfferBanner
+                          offer={inlineOffers[chunkIdx % inlineOffers.length]}
+                          variant="inline"
+                          currentTab={selectedTab}
+                          onSelectTab={handleSelectBannerTab}
                         />
-                        {item.badge && (
-                          <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-[#AD343E] text-white text-[9px] font-bold">
-                            {item.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex-1 min-w-0 flex flex-col justify-between gap-2">
-                        <div>
-                          <div className="flex items-start justify-between gap-1.5">
-                            <h3 className="font-ui font-bold text-[15px] leading-snug text-[#2C2F24]">
-                              {item.name}
-                            </h3>
-                            {item.spicy && (
-                              <Flame className="w-3.5 h-3.5 text-[#AD343E] fill-current shrink-0 mt-0.5" />
-                            )}
-                          </div>
-                          <p className="text-xs text-[#737865] line-clamp-2 mt-0.5 leading-relaxed">
-                            {item.description}
-                          </p>
-                        </div>
-
-                        {item.variants && item.variants.length > 0 && (
-                          <div className="flex flex-wrap gap-1">
-                            {item.variants.map((v, idx) => (
-                              <button
-                                key={v.label}
-                                type="button"
-                                onClick={() =>
-                                  setVariantMap((prev) => ({
-                                    ...prev,
-                                    [item.id]: idx,
-                                  }))
-                                }
-                                className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
-                                  vIdx === idx
-                                    ? "bg-[#2C2F24] text-white"
-                                    : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0]"
-                                }`}
-                              >
-                                {v.label}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-
-                        <div className="flex items-center justify-between gap-2 pt-0.5">
-                          <span className="font-ui tabular-nums font-bold text-base text-[#AD343E]">
-                            {formatPrice(price)}
-                          </span>
-
-                          <button
-                            type="button"
-                            onClick={() => handleAdd(item)}
-                            className={`h-8 px-3.5 rounded-full text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-all active:scale-95 cursor-pointer ${
-                              isAdded
-                                ? "bg-emerald-600 text-white"
-                                : "bg-[#2C2F24] text-white"
-                            }`}
-                          >
-                            {isAdded ? (
-                              <>
-                                <Check className="w-3 h-3" />
-                                Added
-                              </>
-                            ) : (
-                              <>
-                                <Plus className="w-3 h-3" />
-                                Add
-                              </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
+                      )}
+                  </div>
+                ))}
               </div>
 
-              {/* DESKTOP & TABLET UI: Original 4-Column Dish Cards Grid */}
-              <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {filteredItems.map((item) => {
-                const vIdx = variantMap[item.id] ?? 0;
-                const activeVariant = item.variants?.[vIdx];
-                const price = activeVariant
-                  ? activeVariant.price
-                  : item.price ?? 0;
-                const itemKey = activeVariant
-                  ? `${item.id}:${activeVariant.label}`
-                  : item.id;
-                const isAdded = addedKey === itemKey;
-
-                return (
-                  <motion.div
-                    layout={!prefersReduced}
-                    key={item.id}
-                    initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                    className="rounded-[12px] border-[1.5px] border-[#DBDFD0] bg-white overflow-hidden flex flex-col hover:border-[#AD343E] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] transition-all group"
-                  >
-                    {/* Top 230px Photo */}
-                    <div className="relative h-[230px] overflow-hidden bg-[#F9F9F7]">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      {item.badge && (
-                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#AD343E] text-white text-xs font-bold shadow-xs">
-                          {item.badge}
-                        </span>
-                      )}
-                      {item.spicy && (
-                        <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#AD343E] text-xs font-bold inline-flex items-center gap-1">
-                          <Flame className="w-3 h-3 fill-current" />
-                          Spicy
-                        </span>
-                      )}
+              {/* TABLET UI (2 Columns): Banner after every 4 rows (8 dishes) */}
+              <div className="hidden md:block lg:hidden">
+                {tabletChunks.map((chunk, chunkIdx) => (
+                  <div key={`tab-chunk-${chunkIdx}`}>
+                    <div className="grid grid-cols-2 gap-6">
+                      {chunk.map((item) => renderDesktopCard(item))}
                     </div>
+                    {chunkIdx < tabletChunks.length - 1 &&
+                      inlineOffers.length > 0 && (
+                        <OfferBanner
+                          offer={inlineOffers[chunkIdx % inlineOffers.length]}
+                          variant="inline"
+                          currentTab={selectedTab}
+                          onSelectTab={handleSelectBannerTab}
+                        />
+                      )}
+                  </div>
+                ))}
+              </div>
 
-                    {/* Centered Price, Title, Description & Variant Controls */}
-                    <div className="p-6 text-center flex-1 flex flex-col justify-between">
-                      <div>
-                        <div className="font-ui tabular-nums font-bold text-[23px] leading-[30px] tracking-[-0.02em] text-[#AD343E] mb-2">
-                          {formatPrice(price)}
-                        </div>
-                        <h3 className="font-ui font-bold text-[19px] leading-[26px] text-[#2C2F24] mb-2.5">
-                          {item.name}
-                        </h3>
-                        <p className="text-[#414536] text-sm leading-5 mb-4">
-                          {item.description}
-                        </p>
-                      </div>
-
-                      <div className="space-y-3 pt-2">
-                        {item.variants && item.variants.length > 0 && (
-                          <div className="flex flex-wrap justify-center gap-1.5">
-                            {item.variants.map((v, idx) => (
-                              <button
-                                key={v.label}
-                                type="button"
-                                onClick={() =>
-                                  setVariantMap((prev) => ({
-                                    ...prev,
-                                    [item.id]: idx,
-                                  }))
-                                }
-                                className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
-                                  vIdx === idx
-                                    ? "bg-[#2C2F24] text-white"
-                                    : "bg-[#F9F9F7] text-[#414536] border border-[#DBDFD0] hover:border-[#2C2F24]"
-                                }`}
-                              >
-                                {v.label}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-
-                        <button
-                          type="button"
-                          onClick={() => handleAdd(item)}
-                          className={`w-full py-2.5 px-4 rounded-full text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                            isAdded
-                              ? "bg-emerald-600 text-white"
-                              : "bg-[#F9F9F7] hover:bg-[#AD343E] text-[#2C2F24] hover:text-white border border-[#DBDFD0] hover:border-[#AD343E]"
-                          }`}
-                        >
-                          {isAdded ? (
-                            <>
-                              <Check className="w-3.5 h-3.5" />
-                              Added to Tray
-                            </>
-                          ) : (
-                            <>
-                              <Plus className="w-3.5 h-3.5" />
-                              Add to Tray
-                            </>
-                          )}
-                        </button>
-                      </div>
+              {/* DESKTOP UI (4 Columns): Banner after every 4 rows (16 dishes) */}
+              <div className="hidden lg:block">
+                {desktopChunks.map((chunk, chunkIdx) => (
+                  <div key={`desk-chunk-${chunkIdx}`}>
+                    <div className="grid grid-cols-4 gap-6">
+                      {chunk.map((item) => renderDesktopCard(item))}
                     </div>
-                  </motion.div>
-                );
-              })}
+                    {chunkIdx < desktopChunks.length - 1 &&
+                      inlineOffers.length > 0 && (
+                        <OfferBanner
+                          offer={inlineOffers[chunkIdx % inlineOffers.length]}
+                          variant="inline"
+                          currentTab={selectedTab}
+                          onSelectTab={handleSelectBannerTab}
+                        />
+                      )}
+                  </div>
+                ))}
               </div>
             </>
           )}
@@ -636,7 +728,9 @@ function MenuContent() {
                 <button
                   type="button"
                   onClick={() =>
-                    setCardPage((p) => (p + MENU_CARD_PAGES.length - 1) % MENU_CARD_PAGES.length)
+                    setCardPage(
+                      (p) => (p + MENU_CARD_PAGES.length - 1) % MENU_CARD_PAGES.length
+                    )
                   }
                   aria-label="Previous page"
                   className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-[#AD343E] text-white items-center justify-center cursor-pointer transition-colors"

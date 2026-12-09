@@ -12,12 +12,13 @@ const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Menu", href: "/menu" },
-  { label: "Pages", href: "/pages" },
+  { label: "Offers & Promos", href: "/offers" },
   { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [homeRevealed, setHomeRevealed] = useState(false);
@@ -47,6 +48,8 @@ export default function Header() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
+
+  if (isAdmin) return null;
 
   const isGlassy = isHome && !homeRevealed;
 

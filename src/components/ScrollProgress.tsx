@@ -1,8 +1,10 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { motion, useScroll, useSpring, useReducedMotion } from "framer-motion";
 
 export default function ScrollProgress() {
+  const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -11,7 +13,7 @@ export default function ScrollProgress() {
     restDelta: 0.001,
   });
 
-  if (prefersReduced) return null;
+  if (prefersReduced || pathname?.startsWith("/admin")) return null;
 
   return (
     <motion.div

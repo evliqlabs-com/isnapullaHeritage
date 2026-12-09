@@ -9,6 +9,7 @@ import { useOrder } from "@/context/OrderContext";
 
 export default function MobileBottomBar() {
   const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
   const isHome = pathname === "/";
   const [homeRevealed, setHomeRevealed] = useState(false);
   const { totalCount, setDrawerOpen, drawerOpen } = useOrder();
@@ -31,6 +32,8 @@ export default function MobileBottomBar() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
+
+  if (isAdmin) return null;
 
   const hiddenOnHeroStart = isHome && !homeRevealed;
 

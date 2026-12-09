@@ -3,15 +3,19 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const emptySubscribe = () => () => {};
 
 export default function Footer() {
+  const pathname = usePathname();
   const year = useSyncExternalStore(
     emptySubscribe,
     () => new Date().getFullYear(),
     () => 2026
   );
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <footer className="bg-[#474747] text-white pt-12 sm:pt-20 pb-28 md:pb-12">
@@ -107,7 +111,7 @@ export default function Footer() {
                 { label: "About", href: "/about" },
                 { label: "Menu", href: "/menu" },
                 { label: "Book A Table", href: "/book" },
-                { label: "Highlights", href: "/pages" },
+                { label: "Offers & Promos", href: "/offers" },
                 { label: "Contact", href: "/contact" },
               ].map((l) => (
                 <li key={l.href}>

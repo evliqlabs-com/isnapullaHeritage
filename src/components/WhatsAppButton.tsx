@@ -9,6 +9,7 @@ const WHATSAPP_URL =
 
 export default function WhatsAppButton() {
   const pathname = usePathname();
+  const isAdmin = pathname?.startsWith("/admin");
   const isHome = pathname === "/";
   const [homeRevealed, setHomeRevealed] = useState(false);
   const prefersReduced = useReducedMotion();
@@ -31,6 +32,8 @@ export default function WhatsAppButton() {
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, [isHome]);
+
+  if (isAdmin) return null;
 
   const visible = !isHome || homeRevealed;
 
