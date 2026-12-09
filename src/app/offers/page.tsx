@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCatalog } from "@/context/CatalogContext";
 import SmartImage from "@/components/SmartImage";
+import { OffersPageSkeleton } from "@/components/LoadingSkeletons";
 import {
   EASE_OUT_EXPO,
   staggerContainerVariants,
@@ -21,7 +22,7 @@ import {
 } from "@/components/MotionPrimitives";
 
 export default function OffersPage() {
-  const { offers } = useCatalog();
+  const { offers, hydrated } = useCatalog();
   const prefersReduced = useReducedMotion();
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
@@ -72,7 +73,9 @@ export default function OffersPage() {
           </motion.p>
         </div>
 
-        {activeOffers.length === 0 ? (
+        {!hydrated ? (
+          <OffersPageSkeleton />
+        ) : activeOffers.length === 0 ? (
           <div className="rounded-[20px] bg-white border border-[#DBDFD0] p-12 text-center max-w-xl mx-auto">
             <Sparkles className="w-10 h-10 text-[#AD343E] mx-auto mb-3" />
             <h2 className="font-display font-semibold text-2xl text-[#2C2F24] mb-2">

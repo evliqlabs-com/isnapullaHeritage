@@ -28,6 +28,10 @@ import {
 } from "@/context/OrderContext";
 import OfferBanner from "@/components/OfferBanner";
 import SmartImage from "@/components/SmartImage";
+import {
+  MenuPageSkeleton,
+  MenuGridSkeleton,
+} from "@/components/LoadingSkeletons";
 import { ScrollReveal, EASE_OUT_EXPO } from "@/components/MotionPrimitives";
 
 function chunkItems<T>(list: T[], size: number): T[][] {
@@ -73,7 +77,7 @@ function MenuContent() {
 
   const prefersReduced = useReducedMotion();
   const { addItem, currency, setCurrency, formatPrice } = useOrder();
-  const { products, offers } = useCatalog();
+  const { products, offers, hydrated } = useCatalog();
 
   const activeOffers = useMemo(() => offers.filter((o) => o.active), [offers]);
 
@@ -555,7 +559,9 @@ function MenuContent() {
           )}
 
           {/* Dish Items */}
-          {filteredItems.length === 0 ? (
+          {!hydrated ? (
+            <MenuGridSkeleton />
+          ) : filteredItems.length === 0 ? (
             <div className="text-center py-16 sm:py-20 rounded-[16px] bg-[#F9F9F7] border border-[#DBDFD0]">
               <p className="font-display font-semibold text-2xl text-[#2C2F24] mb-2">
                 No dishes found
@@ -783,13 +789,7 @@ function MenuContent() {
 export default function MenuPage() {
   return (
     <main>
-      <Suspense
-        fallback={
-          <div className="py-32 text-center font-display font-semibold text-2xl text-[#2C2F24]">
-            Loading Menu...
-          </div>
-        }
-      >
+      <Suspense fallback={<MenuPageSkeleton />}>
         <MenuContent />
       </Suspense>
     </main>

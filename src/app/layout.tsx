@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Lora, Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import "./globals.css";
 import { CatalogProvider } from "@/context/CatalogContext";
 import { OrderProvider } from "@/context/OrderContext";
@@ -9,6 +10,7 @@ import MobileBottomBar from "@/components/MobileBottomBar";
 import OrderDrawer from "@/components/OrderDrawer";
 import ScrollProgress from "@/components/ScrollProgress";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import InitialPageLoader from "@/components/InitialPageLoader";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -60,17 +62,20 @@ export default function RootLayout({
       className={`${lora.variable} ${plusJakarta.variable} ${inter.variable} scroll-smooth`}
     >
       <body className="antialiased bg-white text-[#2C2F24] selection:bg-[#AD343E] selection:text-white">
-        <CatalogProvider>
-          <OrderProvider>
-            <ScrollProgress />
-            <Header />
-            <div className="min-h-screen min-w-0">{children}</div>
-            <Footer />
-            <MobileBottomBar />
-            <OrderDrawer />
-            <WhatsAppButton />
-          </OrderProvider>
-        </CatalogProvider>
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+          <CatalogProvider>
+            <OrderProvider>
+              <InitialPageLoader />
+              <ScrollProgress />
+              <Header />
+              <div className="min-h-screen min-w-0">{children}</div>
+              <Footer />
+              <MobileBottomBar />
+              <OrderDrawer />
+              <WhatsAppButton />
+            </OrderProvider>
+          </CatalogProvider>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );
