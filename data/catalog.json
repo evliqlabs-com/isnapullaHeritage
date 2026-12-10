@@ -1,0 +1,946 @@
+{
+  "products": [
+    {
+      "id": "sawan-dum-biriyani-chicken",
+      "name": "Dum Biriyani Chicken Sawan",
+      "description": "Served with Malay Pickle, Maldive Fish Sambal, Pineapple & Boiled Egg.",
+      "image": "/images/menu-sawan.jpg",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "badge": "Signature",
+      "popular": true,
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 4250
+        },
+        {
+          "label": "6 Person",
+          "price": 6250
+        }
+      ]
+    },
+    {
+      "id": "sawan-dum-biriyani-beef",
+      "name": "Dum Biriyani Beef Sawan",
+      "description": "Grand 6-person pot biriyani with Malay Pickle, Maldive Fish Sambal, Pineapple & Boiled Egg.",
+      "image": "/images/menu-sawan.jpg",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "badge": "6 Person Feast",
+      "variants": [
+        {
+          "label": "6 Person",
+          "price": 7250
+        }
+      ]
+    },
+    {
+      "id": "sawan-nasigoreng-mix",
+      "name": "Nasi Goreng Mix Sawan",
+      "description": "Wok-seared Indonesian-style spiced rice platter loaded with mixed meats & seafood.",
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=85&auto=format&fit=crop",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "popular": true,
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 4000
+        },
+        {
+          "label": "6 Person",
+          "price": 5600
+        }
+      ]
+    },
+    {
+      "id": "sawan-nasigoreng-chicken",
+      "name": "Nasi Goreng Chicken Sawan",
+      "description": "Sharing platter of aromatic chicken Nasi Goreng prepared for family & group dining.",
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=85&auto=format&fit=crop",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 3400
+        },
+        {
+          "label": "6 Person",
+          "price": 5000
+        }
+      ]
+    },
+    {
+      "id": "sawan-nasigoreng-beef",
+      "name": "Nasi Goreng Beef Sawan",
+      "description": "Rich wok-tossed beef Nasi Goreng sharing platter seasoned with signature spices.",
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=85&auto=format&fit=crop",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 3700
+        },
+        {
+          "label": "6 Person",
+          "price": 5300
+        }
+      ]
+    },
+    {
+      "id": "sawan-chicken-fried-rice",
+      "name": "Chicken Fried Rice Sawan",
+      "description": "Generous Chinese-range chicken fried rice platter built for 4 or 6 guests.",
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85&auto=format&fit=crop",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 2900
+        },
+        {
+          "label": "6 Person",
+          "price": 4200
+        }
+      ]
+    },
+    {
+      "id": "sawan-beef-fried-rice",
+      "name": "Beef Fried Rice Sawan",
+      "description": "Fragrant wok-fried rice with tender seasoned beef strips for 4 or 6 guests.",
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85&auto=format&fit=crop",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 3200
+        },
+        {
+          "label": "6 Person",
+          "price": 4500
+        }
+      ]
+    },
+    {
+      "id": "sawan-mix-fried-rice",
+      "name": "Mix Fried Rice Sawan",
+      "description": "All-in sharing fried rice platter combining chicken, beef, seafood & egg.",
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=85&auto=format&fit=crop",
+      "group": "sawan",
+      "categoryLabel": "Heritage Sawan",
+      "variants": [
+        {
+          "label": "4 Person",
+          "price": 3500
+        },
+        {
+          "label": "6 Person",
+          "price": 4800
+        }
+      ]
+    },
+    {
+      "id": "cfr-heritage-special",
+      "name": "Heritage Special Rice",
+      "description": "Chicken, Prawns, Cuttle Fish, Fish, Sausages, Crab, Bullseye & Vegetable Chopsuey (Serves 2).",
+      "image": "/images/hero-feast.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Chinese Range Fried Rice",
+      "badge": "Serves 2",
+      "popular": true,
+      "price": 2950
+    },
+    {
+      "id": "cfr-nasigoreng",
+      "name": "Nasigoreng",
+      "description": "Fragrant wok-fried rice tossed in house chili-shrimp paste with sunny egg.",
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=85&auto=format&fit=crop",
+      "group": "rice-kottu",
+      "categoryLabel": "Chinese Range Fried Rice",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 980
+        },
+        {
+          "label": "Beef",
+          "price": 1080
+        },
+        {
+          "label": "Mix",
+          "price": 1180
+        }
+      ]
+    },
+    {
+      "id": "cfr-thai-rice",
+      "name": "Thai Rice (Sea Food)",
+      "description": "Aromatic Thai-style seafood fried rice infused with lemongrass, basil & garlic.",
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=85&auto=format&fit=crop",
+      "group": "rice-kottu",
+      "categoryLabel": "Chinese Range Fried Rice",
+      "price": 1280
+    },
+    {
+      "id": "cfr-dragon-rice",
+      "name": "Dragon Rice",
+      "description": "Fiery wok-seared rice loaded with Chicken, Beef & Prawns in smoky chili oil.",
+      "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=85&auto=format&fit=crop",
+      "group": "rice-kottu",
+      "categoryLabel": "Chinese Range Fried Rice",
+      "spicy": true,
+      "price": 1230
+    },
+    {
+      "id": "cfr-hot-garlic-prawns",
+      "name": "Hot Garlic Prawns Rice",
+      "description": "Juicy prawns tossed in roasted garlic chili butter over fluffy fried rice.",
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=800&q=85&auto=format&fit=crop",
+      "group": "rice-kottu",
+      "categoryLabel": "Chinese Range Fried Rice",
+      "spicy": true,
+      "price": 1200
+    },
+    {
+      "id": "set-menu",
+      "name": "Heritage Set Menu",
+      "description": "Complete meal with Fried Rice, Vegetable Chopsuey & Devilled Meat Piece.",
+      "image": "/images/hero-feast.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Set Menu",
+      "badge": "Value Combo",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 1190
+        },
+        {
+          "label": "Beef",
+          "price": 1290
+        }
+      ]
+    },
+    {
+      "id": "chopsuey-rice",
+      "name": "Chopsuey Rice",
+      "description": "Steaming rice topped with glossy stir-fried garden vegetables & savoury glaze.",
+      "image": "https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=85&auto=format&fit=crop",
+      "group": "rice-kottu",
+      "categoryLabel": "Chopsuey Rice",
+      "variants": [
+        {
+          "label": "Vegetable",
+          "price": 800
+        },
+        {
+          "label": "Chicken",
+          "price": 1090
+        },
+        {
+          "label": "Beef",
+          "price": 1190
+        }
+      ]
+    },
+    {
+      "id": "kottu-chicken",
+      "name": "Chicken Kottu",
+      "description": "Chopped rotti or string hoppers stir-fried on iron griddle with spiced chicken & gravy.",
+      "image": "/images/menu-kottu.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Kottu",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Regular",
+          "price": 780
+        },
+        {
+          "label": "2 Person",
+          "price": 1080
+        }
+      ]
+    },
+    {
+      "id": "kottu-beef",
+      "name": "Beef Kottu",
+      "description": "Griddle-chopped rotti or string hoppers tossed with tender spiced beef, egg & leeks.",
+      "image": "/images/menu-kottu.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Kottu",
+      "variants": [
+        {
+          "label": "Regular",
+          "price": 880
+        },
+        {
+          "label": "2 Person",
+          "price": 1180
+        }
+      ]
+    },
+    {
+      "id": "kottu-mix",
+      "name": "Mix Kottu",
+      "description": "Loaded house Kottu combining chicken, beef, seafood, egg & curry gravy.",
+      "image": "/images/menu-kottu.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Kottu",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Regular",
+          "price": 980
+        },
+        {
+          "label": "2 Person",
+          "price": 1280
+        }
+      ]
+    },
+    {
+      "id": "kottu-seafood",
+      "name": "Sea Food Kottu",
+      "description": "Prawns, cuttlefish & fish tossed into sizzling chopped rotti with curry leaves.",
+      "image": "/images/menu-kottu.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Kottu",
+      "variants": [
+        {
+          "label": "Regular",
+          "price": 1080
+        },
+        {
+          "label": "2 Person",
+          "price": 1380
+        }
+      ]
+    },
+    {
+      "id": "kottu-egg-veg",
+      "name": "Egg / Vegetable Kottu",
+      "description": "Light, flavour-packed chopped rotti or string hoppers with fresh vegetables or egg.",
+      "image": "/images/menu-kottu.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Kottu",
+      "variants": [
+        {
+          "label": "Veg Regular",
+          "price": 600
+        },
+        {
+          "label": "Veg (2P)",
+          "price": 730
+        },
+        {
+          "label": "Egg Regular",
+          "price": 650
+        },
+        {
+          "label": "Egg (2P)",
+          "price": 830
+        }
+      ]
+    },
+    {
+      "id": "parata-ghee",
+      "name": "Ghee Parata",
+      "description": "Flaky, golden multi-layered flatbread pan-seared with aromatic pure ghee.",
+      "image": "/images/menu-masala.jpg",
+      "group": "rice-kottu",
+      "categoryLabel": "Parata",
+      "price": 150
+    },
+    {
+      "id": "mk-chicken-palandi",
+      "name": "Chicken Palandi",
+      "description": "Slow-cooked pot chicken curry infused with roasted Sri Lankan spices & herbs.",
+      "image": "/images/menu-masala.jpg",
+      "group": "curries-devil",
+      "categoryLabel": "Masala & Kurma",
+      "popular": true,
+      "price": 1100
+    },
+    {
+      "id": "mk-masala-series",
+      "name": "Rich Masala Curry",
+      "description": "Thick, aromatic tomato-onion masala gravy simmered with your choice of protein.",
+      "image": "/images/menu-masala.jpg",
+      "group": "curries-devil",
+      "categoryLabel": "Masala & Kurma",
+      "spicy": true,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 1100
+        },
+        {
+          "label": "Beef",
+          "price": 1100
+        },
+        {
+          "label": "Fish",
+          "price": 1100
+        },
+        {
+          "label": "Mix Veg",
+          "price": 800
+        }
+      ]
+    },
+    {
+      "id": "mk-kurma-series",
+      "name": "Creamy Heritage Kurma",
+      "description": "Velvety coconut-cashew white spice gravy gently simmered in the pot.",
+      "image": "/images/menu-masala.jpg",
+      "group": "curries-devil",
+      "categoryLabel": "Masala & Kurma",
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 1100
+        },
+        {
+          "label": "Beef",
+          "price": 1100
+        },
+        {
+          "label": "Fish",
+          "price": 1100
+        },
+        {
+          "label": "Mix Veg",
+          "price": 800
+        }
+      ]
+    },
+    {
+      "id": "devil-chicken-prawns",
+      "name": "Devilled Specialties",
+      "description": "Glossy sweet-heat red chili glaze tossed with thick onion rings, capsicum & curry leaves.",
+      "image": "/images/menu-devil.jpg",
+      "group": "curries-devil",
+      "categoryLabel": "Devil",
+      "spicy": true,
+      "popular": true,
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 1100
+        },
+        {
+          "label": "Prawns",
+          "price": 1100
+        },
+        {
+          "label": "Beef",
+          "price": 1100
+        },
+        {
+          "label": "Fish",
+          "price": 1100
+        },
+        {
+          "label": "Cuttle Fish",
+          "price": 1100
+        }
+      ]
+    },
+    {
+      "id": "pepper-fry",
+      "name": "Black Pepper Fry",
+      "description": "Crushed black peppercorn, garlic & curry leaf dry-fry bursting with bold heat.",
+      "image": "/images/menu-devil.jpg",
+      "group": "curries-devil",
+      "categoryLabel": "Devil",
+      "spicy": true,
+      "variants": [
+        {
+          "label": "Pepper Chicken",
+          "price": 1100
+        },
+        {
+          "label": "Pepper Beef",
+          "price": 1100
+        }
+      ]
+    },
+    {
+      "id": "deep-fried-chicken",
+      "name": "Deep Fried Crispy Chicken",
+      "description": "Golden, shatteringly crisp spice-marinated fried chicken — whole bird or quarter cut.",
+      "image": "https://images.unsplash.com/photo-1562967914-608f82629710?w=800&q=85&auto=format&fit=crop",
+      "group": "curries-devil",
+      "categoryLabel": "Deep Fried Chicken",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Full Bird",
+          "price": 2950
+        },
+        {
+          "label": "Quarter Chest",
+          "price": 850
+        },
+        {
+          "label": "Quarter Leg",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "id": "pasta-shower",
+      "name": "Cream & Shower Pasta",
+      "description": "Velvety cheese sauce enveloping al-dente pasta topped with herbs & grilled meat.",
+      "image": "/images/menu-pasta.jpg",
+      "group": "pasta-omelette",
+      "categoryLabel": "Pasta",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Cream Cheese",
+          "price": 800
+        },
+        {
+          "label": "Chicken Shower",
+          "price": 980
+        },
+        {
+          "label": "Beef Shower",
+          "price": 1080
+        }
+      ]
+    },
+    {
+      "id": "macaroni",
+      "name": "Spiced Heritage Macaroni",
+      "description": "Wok-tossed savoury macaroni in rich tomato-cheese masala sauce.",
+      "image": "/images/menu-pasta.jpg",
+      "group": "pasta-omelette",
+      "categoryLabel": "Macaroni",
+      "variants": [
+        {
+          "label": "Chicken",
+          "price": 830
+        },
+        {
+          "label": "Beef",
+          "price": 930
+        }
+      ]
+    },
+    {
+      "id": "omelettes",
+      "name": "Fluffy Pan Omelettes",
+      "description": "Farm-fresh eggs folded with melted cheese, green chilies, onions or spiced chicken.",
+      "image": "/images/menu-omelette.jpg",
+      "group": "pasta-omelette",
+      "categoryLabel": "Omelette",
+      "variants": [
+        {
+          "label": "Chicken & Cheese",
+          "price": 750
+        },
+        {
+          "label": "Chicken",
+          "price": 700
+        },
+        {
+          "label": "Cheese",
+          "price": 600
+        },
+        {
+          "label": "Masala",
+          "price": 500
+        },
+        {
+          "label": "Bulls Eye",
+          "price": 120
+        }
+      ]
+    },
+    {
+      "id": "mojito-signature",
+      "name": "Signature Craft Mojitos",
+      "description": "Refreshing muddled lime & fresh mint mocktails over crushed ice.",
+      "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=800&q=85&auto=format&fit=crop",
+      "group": "drinks",
+      "categoryLabel": "Mojito",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Royal Blue / Scarlet Red / Asthatic Black",
+          "price": 650
+        },
+        {
+          "label": "Emerald Apple / Peach Mint",
+          "price": 680
+        },
+        {
+          "label": "Classic Virgin",
+          "price": 500
+        }
+      ]
+    },
+    {
+      "id": "fresh-juices-classic",
+      "name": "Fresh Tropical Juices",
+      "description": "100% freshly pressed seasonal island fruits chilled to order.",
+      "image": "https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=800&q=85&auto=format&fit=crop",
+      "group": "drinks",
+      "categoryLabel": "Fresh Juice",
+      "variants": [
+        {
+          "label": "Apple",
+          "price": 650
+        },
+        {
+          "label": "Orange / Mango / Avocado / Pineapple",
+          "price": 500
+        },
+        {
+          "label": "Papaya with Grapes",
+          "price": 500
+        },
+        {
+          "label": "Papaya / Watermelon / Lime",
+          "price": 400
+        },
+        {
+          "label": "Lime with Mint",
+          "price": 400
+        }
+      ]
+    },
+    {
+      "id": "beverages-hot-cold",
+      "name": "Beverages & Cardamom Tea",
+      "description": "Chilled sodas with fresh lime or aromatic hot Nescafe & spiced Cardamom Tea.",
+      "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=800&q=85&auto=format&fit=crop",
+      "group": "drinks",
+      "categoryLabel": "Beverages",
+      "variants": [
+        {
+          "label": "Heritage Special Cola w/ Lime",
+          "price": 200
+        },
+        {
+          "label": "Nescafe / Cardamom Tea",
+          "price": 140
+        },
+        {
+          "label": "Kik Cola / Lemonade / EGB",
+          "price": 120
+        }
+      ]
+    },
+    {
+      "id": "des-watalappam",
+      "name": "Kithul Watalappam",
+      "description": "Traditional steamed coconut-jaggery custard spiced with cardamom & roasted cashews.",
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=85&auto=format&fit=crop",
+      "group": "desserts",
+      "categoryLabel": "Desserts",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Small",
+          "price": 250
+        },
+        {
+          "label": "Large",
+          "price": 950
+        }
+      ]
+    },
+    {
+      "id": "des-lava-cake",
+      "name": "Chocolate Lava Cake w/ Ice Cream",
+      "description": "Warm molten dark chocolate cake paired with a scoop of creamy vanilla ice cream.",
+      "image": "https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=800&q=85&auto=format&fit=crop",
+      "group": "desserts",
+      "categoryLabel": "Desserts",
+      "popular": true,
+      "price": 390
+    },
+    {
+      "id": "des-specials",
+      "name": "Heritage Desserts & Fruit Salad",
+      "description": "Chilled tropical fruit salad, signature sundaes & twin-scoop ice cream treats.",
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=85&auto=format&fit=crop",
+      "group": "desserts",
+      "categoryLabel": "Desserts",
+      "variants": [
+        {
+          "label": "Heritage Special Dessert",
+          "price": 750
+        },
+        {
+          "label": "Fresh Fruit Salad",
+          "price": 650
+        },
+        {
+          "label": "Heritage Special Ice Cream",
+          "price": 600
+        },
+        {
+          "label": "Twin Treat Ice Cream",
+          "price": 300
+        }
+      ]
+    },
+    {
+      "id": "shakes-faluda",
+      "name": "Thick Shakes, Lassi & Faluda",
+      "description": "Creamy spun milkshakes, probiotic yogurt lassis & rose-syrup Faluda.",
+      "image": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800&q=85&auto=format&fit=crop",
+      "group": "desserts",
+      "categoryLabel": "Shakes",
+      "popular": true,
+      "variants": [
+        {
+          "label": "Chocolate / Strawberry / Mango Shake",
+          "price": 700
+        },
+        {
+          "label": "Vanilla Shake",
+          "price": 600
+        },
+        {
+          "label": "Mango Lassi",
+          "price": 550
+        },
+        {
+          "label": "Faluda",
+          "price": 500
+        },
+        {
+          "label": "Sweet / Salt Lassi",
+          "price": 450
+        },
+        {
+          "label": "Shakes Bottle (200ml)",
+          "price": 250
+        }
+      ]
+    },
+    {
+      "id": "extras-addons",
+      "name": "Sides & Extras",
+      "description": "Customize your meal with extra proteins, dips, cheese, or vegetable chopsuey.",
+      "image": "/images/menu-omelette.jpg",
+      "group": "desserts",
+      "categoryLabel": "Extras",
+      "variants": [
+        {
+          "label": "Veg Chopsuey",
+          "price": 500
+        },
+        {
+          "label": "Boiled Vegetable",
+          "price": 400
+        },
+        {
+          "label": "Extra Meat / Seafood",
+          "price": 300
+        },
+        {
+          "label": "Mayonnaise",
+          "price": 200
+        },
+        {
+          "label": "Boiled Egg / Cheese",
+          "price": 120
+        },
+        {
+          "label": "Chilli Paste / Egg",
+          "price": 100
+        },
+        {
+          "label": "Ketchup",
+          "price": 20
+        }
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer-sawan-bonus",
+      "title": "6-Person Heritage Sawan Feast Bonus",
+      "subtitle": "Complimentary 1.5L soft drink & extra Kithul Watalappam with every 6-person Dum Biriyani Sawan pre-order.",
+      "badge": "FREE EXTRAS",
+      "discountText": "Free 1.5L Drink + Dessert",
+      "code": "SAWAN6",
+      "validUntil": "Daily • Dine-In & Takeaway",
+      "placement": "all",
+      "targetTab": "sawan",
+      "ctaLabel": "Explore Sawans",
+      "image": "/images/menu-sawan.jpg",
+      "accentTheme": "espresso",
+      "active": true
+    },
+    {
+      "id": "offer-mojito-budget-pack",
+      "title": "4-Glass Mojito & Fresh Juice Budget Pack",
+      "subtitle": "Share 4 freshly squeezed juices, milkshakes, or Royal Blue & Scarlet Red Mojitos at special table pricing.",
+      "badge": "FROM Rs. 1,500",
+      "discountText": "4 Glasses Bundle",
+      "code": "SIP4",
+      "validUntil": "Dine-In Special • All Day",
+      "placement": "all",
+      "targetTab": "drinks",
+      "ctaLabel": "See Drinks Pack",
+      "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=800&q=85&auto=format&fit=crop",
+      "accentTheme": "amber",
+      "active": true
+    },
+    {
+      "id": "offer-kottu-devil-combo",
+      "title": "Sizzling Kottu & Devilled Wok Pairing",
+      "subtitle": "Order any 2-person Kottu or Nasi Goreng alongside a Devilled Seafood plate and receive complimentary chilli paste.",
+      "badge": "CHEF'S COMBO",
+      "discountText": "Free Extra Gravy & Chilli",
+      "code": "WOKHOT",
+      "validUntil": "Evenings 5pm – 11pm",
+      "placement": "all",
+      "targetTab": "rice-kottu",
+      "ctaLabel": "Browse Rice & Kottu",
+      "image": "/images/menu-kottu.jpg",
+      "accentTheme": "crimson",
+      "active": true
+    },
+    {
+      "id": "offer-catering-25",
+      "title": "25+ Guests Wedding & Event Catering Deal",
+      "subtitle": "Book full chafing buffets or family Sawan trays for celebrations and get complimentary chafing & service setup.",
+      "badge": "10% EVENT VALUE",
+      "discountText": "Complimentary Buffet Setup",
+      "code": "FEAST25",
+      "validUntil": "Advance Bookings • Dharga Town & Beyond",
+      "placement": "all",
+      "targetTab": "curries-devil",
+      "ctaLabel": "Plan Catering",
+      "image": "/images/events/catering.jpg",
+      "accentTheme": "espresso",
+      "active": true
+    }
+  ],
+  "vacancies": [
+    {
+      "id": "vacancy-copy-8322",
+      "title": "Senior Chef",
+      "department": "Kitchen & Culinary",
+      "employmentType": "Full-Time",
+      "location": "Dharga Town",
+      "shiftSchedule": "11.00 AM - 11.00 PM",
+      "description": "these are what you will do as a chef. it is explained here.",
+      "requirements": [
+        "2+ year of experience in hotel management",
+        "wok chef"
+      ],
+      "image": "/api/uploads/dish-1796920938158-2litm.png",
+      "closingDate": "Open Until filled",
+      "applyPhone": "+94 77 726 2090",
+      "active": true,
+      "createdAt": "2026-12-10T16:43:38.322Z"
+    },
+    {
+      "id": "vacancy-copy-8081",
+      "title": "Senior Chef",
+      "department": "Kitchen & Culinary",
+      "employmentType": "Full-Time",
+      "location": "Dharga Town",
+      "shiftSchedule": "11.00 AM - 11.00 PM",
+      "description": "these are what you will do as a chef. it is explained here.",
+      "requirements": [
+        "2+ year of experience in hotel management",
+        "wok chef"
+      ],
+      "image": "/api/uploads/dish-1796920938158-2litm.png",
+      "closingDate": "Open Until filled",
+      "applyPhone": "+94 77 726 2090",
+      "active": true,
+      "createdAt": "2026-12-10T16:43:38.081Z"
+    },
+    {
+      "id": "vacancy-copy-7858",
+      "title": "Senior Chef (Copy) (Copy) (Copy)",
+      "department": "Kitchen & Culinary",
+      "employmentType": "Full-Time",
+      "location": "Dharga Town",
+      "shiftSchedule": "11.00 AM - 11.00 PM",
+      "description": "these are what you will do as a chef. it is explained here.",
+      "requirements": [
+        "2+ year of experience in hotel management",
+        "wok chef"
+      ],
+      "image": "/api/uploads/dish-1796920938158-2litm.png",
+      "closingDate": "Open Until filled",
+      "applyPhone": "+94 77 726 2090",
+      "active": true,
+      "createdAt": "2026-12-10T16:43:37.858Z"
+    },
+    {
+      "id": "vacancy-copy-7457",
+      "title": "Senior Chef (Copy) (Copy)",
+      "department": "Kitchen & Culinary",
+      "employmentType": "Full-Time",
+      "location": "Dharga Town",
+      "shiftSchedule": "11.00 AM - 11.00 PM",
+      "description": "these are what you will do as a chef. it is explained here.",
+      "requirements": [
+        "2+ year of experience in hotel management",
+        "wok chef"
+      ],
+      "image": "/api/uploads/dish-1796920938158-2litm.png",
+      "closingDate": "Open Until filled",
+      "applyPhone": "+94 77 726 2090",
+      "active": true,
+      "createdAt": "2026-12-10T16:43:37.457Z"
+    },
+    {
+      "id": "vacancy-copy-6967",
+      "title": "Senior Chef (Copy)",
+      "department": "Kitchen & Culinary",
+      "employmentType": "Full-Time",
+      "location": "Dharga Town",
+      "shiftSchedule": "11.00 AM - 11.00 PM",
+      "description": "these are what you will do as a chef. it is explained here.",
+      "requirements": [
+        "2+ year of experience in hotel management",
+        "wok chef"
+      ],
+      "image": "/api/uploads/dish-1796920938158-2litm.png",
+      "closingDate": "Open Until filled",
+      "applyPhone": "+94 77 726 2090",
+      "active": true,
+      "createdAt": "2026-12-10T16:43:36.967Z"
+    },
+    {
+      "id": "vacancy-senior-chef-1806",
+      "title": "Senior Chef",
+      "department": "Kitchen & Culinary",
+      "employmentType": "Full-Time",
+      "location": "Dharga Town",
+      "shiftSchedule": "11.00 AM - 11.00 PM",
+      "description": "these are what you will do as a chef. it is explained here.",
+      "requirements": [
+        "2+ year of experience in hotel management",
+        "wok chef"
+      ],
+      "image": "/api/uploads/dish-1796920938158-2litm.png",
+      "closingDate": "Open Until filled",
+      "applyPhone": "+94 77 726 2090",
+      "active": true,
+      "createdAt": "2026-12-10T16:42:21.806Z"
+    }
+  ],
+  "updatedAt": "2026-12-10T16:44:11.729Z"
+}
