@@ -24,13 +24,13 @@ export default function Footer() {
           {/* Col 1: Brand + Social */}
           <div className="col-span-2 lg:col-span-6 space-y-5 sm:space-y-6">
             <Link href="/" className="flex items-center gap-3 w-fit">
-              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#AD343E] shrink-0">
+              <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-[#c9a66b]/45 shrink-0">
                 <Image
-                  src="/logo.jpg"
+                  src="/logo.png"
                   alt="Isnapulla Heritage"
                   fill
                   sizes="48px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
               <div>

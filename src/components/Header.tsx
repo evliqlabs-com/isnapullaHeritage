@@ -157,16 +157,16 @@ export default function Header() {
             className="flex items-center gap-3 group min-w-0"
           >
             <div
-              className={`relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-0 md:border-2 shadow-xs transition-all duration-300 group-hover:scale-105 shrink-0 ${
-                isGlassy ? "md:border-[#c9a66b]" : "md:border-[#AD343E]"
+              className={`relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-0 md:border shadow-xs transition-all duration-300 group-hover:scale-105 shrink-0 ${
+                isGlassy ? "md:border-[#c9a66b]/50" : "md:border-[#2C2F24]/15"
               }`}
             >
               <Image
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Isnapulla Heritage Logo"
                 fill
                 sizes="48px"
-                className="object-cover"
+                className="object-contain"
                 priority
               />
             </div>

@@ -104,9 +104,6 @@ export default function EventsShowcase() {
         {/* MOBILE UI ONLY: Dark Luxury Stacked Event Rows */}
         <div className="lg:hidden space-y-6">
           <ScrollReveal className="space-y-3">
-            <div className="font-ui text-[10px] font-semibold tracking-[0.22em] uppercase text-[#dfc085]">
-              03 &nbsp;/&nbsp; GATHER TOGETHER
-            </div>
             <h2 className="font-display font-normal text-[34px] min-[380px]:text-[38px] leading-[1.08] text-[#f6efe3]">
               Made for
               <br />

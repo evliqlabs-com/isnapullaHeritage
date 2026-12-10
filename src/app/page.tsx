@@ -16,6 +16,7 @@ import {
 import { useOrder } from "@/context/OrderContext";
 import CinematicHero from "@/components/cinematic-hero/CinematicHero";
 import EventsShowcase from "@/components/EventsShowcase";
+import VacanciesSection from "@/components/VacanciesSection";
 import {
   ScrollReveal,
   staggerContainerVariants,
@@ -205,8 +206,8 @@ export default function HomePage() {
 
             <div className="relative aspect-[16/10] w-full rounded-[20px] overflow-hidden shadow-xs">
               <Image
-                src="/figma/about-wrap.png"
-                alt="Freshly prepared wraps and signature plates"
+                src="/images/restaurant-dining.jpg"
+                alt="Isnapulla Heritage Family Restaurant dining room in Dharga Town"
                 fill
                 sizes="100vw"
                 className="object-cover"
@@ -240,8 +241,8 @@ export default function HomePage() {
             <ScrollReveal direction="left" className="lg:col-span-6 relative pb-12 sm:pb-16">
               <div className="relative h-[300px] min-[400px]:h-[360px] sm:h-[566px] w-full sm:w-[90%] rounded-[12px] overflow-hidden">
                 <Image
-                  src="/figma/about-wrap.png"
-                  alt="Freshly prepared wraps and signature plates"
+                  src="/images/restaurant-dining.jpg"
+                  alt="Isnapulla Heritage Family Restaurant dining room in Dharga Town"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
@@ -445,6 +446,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* DYNAMIC VACANCY ADVERTISEMENTS (Shown above Testimonials when admin posts vacancies) */}
+      <VacanciesSection />
 
       {/* 6. WHAT OUR CUSTOMERS SAY (Horizontal Snap Cards on Mobile, 3-Col Grid on Desktop) */}
       <section className="py-12 sm:py-24 lg:py-[120px] bg-white" data-node-id="0:1076">

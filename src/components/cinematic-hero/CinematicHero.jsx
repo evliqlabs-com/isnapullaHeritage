@@ -336,14 +336,14 @@ export default function CinematicHero() {
           className="absolute inset-x-0 bottom-8 sm:bottom-14 z-[10] px-4 sm:px-6 text-center pointer-events-none"
         >
           <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border-2 border-[#c9a66b] shadow-[0_8px_30px_rgba(0,0,0,0.85)] mb-3 sm:mb-4">
+            <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden border border-[#c9a66b]/60 shadow-[0_8px_30px_rgba(0,0,0,0.85)] mb-3 sm:mb-4">
               <Image
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Isnapulla Heritage Logo"
                 fill
                 priority
                 sizes="80px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <span className="block w-12 sm:w-14 h-px bg-gradient-to-r from-transparent via-[#c9a66b] to-transparent mb-3 sm:mb-3.5" />

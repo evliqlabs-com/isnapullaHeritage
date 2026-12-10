@@ -20,6 +20,10 @@ import {
   Eye,
   EyeOff,
   Sparkles,
+  Briefcase,
+  MapPin,
+  Phone,
+  Calendar,
 } from "lucide-react";
 import {
   FIGMA_MENU_TABS,
@@ -28,6 +32,12 @@ import {
   MenuVariant,
 } from "@/data/menuData";
 import { OfferPlacement, OfferPromo, OfferTheme } from "@/data/offersData";
+import {
+  EMPLOYMENT_TYPES,
+  EmploymentType,
+  VACANCY_DEPARTMENTS,
+  VacancyAd,
+} from "@/data/vacanciesData";
 import { useCatalog } from "@/context/CatalogContext";
 import SmartImage from "@/components/SmartImage";
 import OfferBanner from "@/components/OfferBanner";
@@ -110,10 +120,41 @@ const emptyOfferDraft = (): OfferPromo => ({
   active: true,
 });
 
+const emptyVacancyDraft = (): {
+  id: string;
+  title: string;
+  department: string;
+  employmentType: EmploymentType;
+  location: string;
+  salaryRange: string;
+  shiftSchedule: string;
+  description: string;
+  requirementsText: string;
+  image: string;
+  closingDate: string;
+  applyPhone: string;
+  active: boolean;
+} => ({
+  id: "",
+  title: "",
+  department: VACANCY_DEPARTMENTS[0],
+  employmentType: "Full-Time",
+  location: "Dharga Town",
+  salaryRange: "",
+  shiftSchedule: "",
+  description: "",
+  requirementsText: "",
+  image: "",
+  closingDate: "",
+  applyPhone: "+94 77 726 2090",
+  active: true,
+});
+
 export default function AdminPortalPage() {
   const {
     products,
     offers,
+    vacancies,
     saving,
     addProduct,
     updateProduct,
@@ -122,10 +163,16 @@ export default function AdminPortalPage() {
     updateOffer,
     deleteOffer,
     toggleOfferActive,
+    addVacancy,
+    updateVacancy,
+    deleteVacancy,
+    toggleVacancyActive,
     resetCatalog,
   } = useCatalog();
 
-  const [activeTab, setActiveTab] = useState<"products" | "offers">("products");
+  const [activeTab, setActiveTab] = useState<
+    "products" | "offers" | "vacancies"
+  >("products");
   const [search, setSearch] = useState("");
   const [groupFilter, setGroupFilter] = useState<"all" | FigmaMenuGroup>("all");
   const [toast, setToast] = useState<string | null>(null);
@@ -142,9 +189,15 @@ export default function AdminPortalPage() {
   const [offerDraft, setOfferDraft] = useState<OfferPromo>(emptyOfferDraft);
   const [uploadingOfferImg, setUploadingOfferImg] = useState(false);
 
+  // Vacancy modal state
+  const [vacancyModalOpen, setVacancyModalOpen] = useState(false);
+  const [editingVacancyId, setEditingVacancyId] = useState<string | null>(null);
+  const [vacancyDraft, setVacancyDraft] = useState(emptyVacancyDraft);
+  const [uploadingVacancyImg, setUploadingVacancyImg] = useState(false);
+
   // Confirm delete / reset state
   const [confirmDelete, setConfirmDelete] = useState<{
-    kind: "product" | "offer" | "reset";
+    kind: "product" | "offer" | "vacancy" | "reset";
     id?: string;
     label: string;
   } | null>(null);
@@ -172,6 +225,11 @@ export default function AdminPortalPage() {
   const activeOfferCount = useMemo(
     () => offers.filter((o) => o.active).length,
     [offers]
+  );
+
+  const activeVacancyCount = useMemo(
+    () => vacancies.filter((v) => v.active).length,
+    [vacancies]
   );
 
   const spicyCount = useMemo(
@@ -353,6 +411,96 @@ export default function AdminPortalPage() {
     setOfferModalOpen(false);
   };
 
+  const openAddVacancy = () => {
+    setEditingVacancyId(null);
+    setVacancyDraft(emptyVacancyDraft());
+    setVacancyModalOpen(true);
+  };
+
+  const openEditVacancy = (vacancy: VacancyAd) => {
+    setEditingVacancyId(vacancy.id);
+    setVacancyDraft({
+      id: vacancy.id,
+      title: vacancy.title,
+      department: vacancy.department,
+      employmentType: vacancy.employmentType,
+      location: vacancy.location,
+      salaryRange: vacancy.salaryRange || "",
+      shiftSchedule: vacancy.shiftSchedule || "",
+      description: vacancy.description,
+      requirementsText: vacancy.requirements.join("\n"),
+      image: vacancy.image || "",
+      closingDate: vacancy.closingDate || "",
+      applyPhone: vacancy.applyPhone || "+94 77 726 2090",
+      active: vacancy.active,
+    });
+    setVacancyModalOpen(true);
+  };
+
+  const handleDuplicateVacancy = async (vacancy: VacancyAd) => {
+    const clone: VacancyAd = {
+      ...vacancy,
+      id: `vacancy-copy-${Date.now().toString().slice(-4)}`,
+      title: `${vacancy.title} (Copy)`,
+      createdAt: new Date().toISOString(),
+    };
+    await addVacancy(clone);
+    showToast(`Duplicated vacancy "${vacancy.title}"`);
+  };
+
+  const handleSaveVacancy = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!vacancyDraft.title.trim()) return;
+
+    const slug = vacancyDraft.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    const existing = editingVacancyId
+      ? vacancies.find((v) => v.id === editingVacancyId)
+      : undefined;
+
+    const parsedRequirements = vacancyDraft.requirementsText
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+
+    const payload: VacancyAd = {
+      id:
+        editingVacancyId ||
+        `vacancy-${slug || "role"}-${Date.now().toString().slice(-4)}`,
+      title: vacancyDraft.title.trim(),
+      department: vacancyDraft.department.trim() || VACANCY_DEPARTMENTS[0],
+      employmentType: vacancyDraft.employmentType,
+      location: vacancyDraft.location.trim() || "Dharga Town",
+      salaryRange: vacancyDraft.salaryRange.trim() || undefined,
+      shiftSchedule: vacancyDraft.shiftSchedule.trim() || undefined,
+      description:
+        vacancyDraft.description.trim() ||
+        "Join the hospitality team at Isnapulla Heritage Family Restaurant.",
+      requirements: parsedRequirements,
+      image: vacancyDraft.image.trim() || undefined,
+      closingDate: vacancyDraft.closingDate.trim() || undefined,
+      applyPhone: vacancyDraft.applyPhone.trim() || "+94 77 726 2090",
+      active: vacancyDraft.active,
+      createdAt: existing?.createdAt || new Date().toISOString(),
+    };
+
+    if (editingVacancyId) {
+      await updateVacancy(editingVacancyId, payload);
+      showToast(`Updated vacancy "${payload.title}"`);
+    } else {
+      await addVacancy(payload);
+      showToast(
+        payload.active
+          ? `Published vacancy "${payload.title}" on homepage`
+          : `Saved vacancy draft "${payload.title}"`
+      );
+    }
+    setVacancyModalOpen(false);
+  };
+
   const formatPriceSummary = (item: MenuItem) => {
     if (item.variants && item.variants.length > 0) {
       const min = Math.min(...item.variants.map((v) => v.price));
@@ -369,11 +517,11 @@ export default function AdminPortalPage() {
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0">
               <SmartImage
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Isnapulla Heritage"
                 fill
                 sizes="36px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <div className="min-w-0">
@@ -447,9 +595,9 @@ export default function AdminPortalPage() {
               accent: "text-[#8A5A2B]",
             },
             {
-              label: "Menu Categories",
-              value: FIGMA_MENU_TABS.length - 1,
-              icon: Sparkles,
+              label: "Live Vacancies",
+              value: `${activeVacancyCount} / ${vacancies.length}`,
+              icon: Briefcase,
               accent: "text-[#2C2F24]",
             },
             {
@@ -483,30 +631,45 @@ export default function AdminPortalPage() {
 
         {/* Mode Switcher Tabs + Primary Add Action */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-[20px] border border-[#E5DAC8] p-3 sm:p-4">
-          <div className="grid grid-cols-2 sm:inline-flex gap-1.5 bg-[#F6F4EF] p-1 rounded-full">
+          <div className="grid grid-cols-3 sm:inline-flex gap-1 sm:gap-1.5 bg-[#F6F4EF] p-1 rounded-full">
             <button
               type="button"
               onClick={() => setActiveTab("products")}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-ui font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+              className={`px-2.5 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-sm font-ui font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 ${
                 activeTab === "products"
                   ? "bg-[#19140F] text-white shadow-xs"
                   : "text-[#574D42] hover:text-[#1A1612]"
               }`}
             >
-              <UtensilsCrossed className="w-4 h-4" />
-              Products ({products.length})
+              <UtensilsCrossed className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="truncate">Products ({products.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("offers")}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-ui font-bold transition-all cursor-pointer flex items-center justify-center gap-2 ${
+              className={`px-2.5 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-sm font-ui font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 ${
                 activeTab === "offers"
                   ? "bg-[#19140F] text-white shadow-xs"
                   : "text-[#574D42] hover:text-[#1A1612]"
               }`}
             >
-              <Tag className="w-4 h-4" />
-              Offers &amp; Promos ({offers.length})
+              <Tag className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="sm:hidden truncate">Offers ({offers.length})</span>
+              <span className="hidden sm:inline">
+                Offers &amp; Promos ({offers.length})
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("vacancies")}
+              className={`px-2.5 sm:px-5 py-2.5 rounded-full text-[11px] sm:text-sm font-ui font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2 ${
+                activeTab === "vacancies"
+                  ? "bg-[#19140F] text-white shadow-xs"
+                  : "text-[#574D42] hover:text-[#1A1612]"
+              }`}
+            >
+              <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span className="truncate">Vacancies ({vacancies.length})</span>
             </button>
           </div>
 
@@ -519,7 +682,7 @@ export default function AdminPortalPage() {
               <Plus className="w-4 h-4" />
               Add New Product
             </button>
-          ) : (
+          ) : activeTab === "offers" ? (
             <button
               type="button"
               onClick={openAddOffer}
@@ -527,6 +690,15 @@ export default function AdminPortalPage() {
             >
               <Plus className="w-4 h-4" />
               Add New Offer / Promo
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={openAddVacancy}
+              className="btn-figma-primary px-6 py-3 text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Plus className="w-4 h-4" />
+              Post New Vacancy
             </button>
           )}
         </div>
@@ -812,6 +984,180 @@ export default function AdminPortalPage() {
                             kind: "offer",
                             id: offer.id,
                             label: `Delete offer "${offer.title}"?`,
+                          })
+                        }
+                        className="py-2.5 px-4 rounded-full border border-[#E5DAC8] hover:border-[#AD343E] hover:bg-[#AD343E] hover:text-white text-[#AD343E] text-xs font-ui font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ==================== VACANCIES PANEL ==================== */}
+        {activeTab === "vacancies" && (
+          <div className="space-y-4">
+            <div className="rounded-[16px] bg-[#FAF2E4] border border-[#E4D3B6] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#574D42]">
+              <span>
+                Published active vacancies automatically appear on the{" "}
+                <strong className="text-[#1A1612]">
+                  Homepage directly above Testimonials
+                </strong>{" "}
+                (mobile &amp; desktop). When none are active, the section stays
+                hidden.
+              </span>
+              <Link
+                href="/#careers"
+                target="_blank"
+                className="font-ui font-bold text-[#AD343E] hover:underline inline-flex items-center gap-1"
+              >
+                Preview Homepage Careers
+                <ExternalLink className="w-3 h-3" />
+              </Link>
+            </div>
+
+            {vacancies.length === 0 ? (
+              <div className="rounded-[20px] bg-white border border-[#E5DAC8] p-12 text-center">
+                <div className="w-12 h-12 rounded-full bg-[#F7F1E8] flex items-center justify-center mx-auto mb-3">
+                  <Briefcase className="w-6 h-6 text-[#AD343E]" />
+                </div>
+                <p className="font-display font-semibold text-xl text-[#1A1612] mb-2">
+                  No job vacancies posted yet
+                </p>
+                <p className="text-sm text-[#7B6E60] max-w-md mx-auto mb-5">
+                  Post open culinary, floor service, cashier, or delivery roles
+                  here with an optional ad poster to display above Testimonials.
+                </p>
+                <button
+                  type="button"
+                  onClick={openAddVacancy}
+                  className="btn-figma-primary px-6 py-3 text-sm inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  Post First Vacancy
+                </button>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                {vacancies.map((vacancy) => (
+                  <div
+                    key={vacancy.id}
+                    className={`rounded-[20px] bg-white border p-4 sm:p-5 space-y-4 transition-opacity ${
+                      vacancy.active
+                        ? "border-[#E5DAC8]"
+                        : "border-dashed border-[#D6CBB8] opacity-70"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="relative w-16 h-16 rounded-[12px] overflow-hidden shrink-0 bg-[#19140F] flex items-center justify-center">
+                          {vacancy.image ? (
+                            <SmartImage
+                              src={vacancy.image}
+                              alt={vacancy.title}
+                              fill
+                              sizes="64px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <Briefcase className="w-6 h-6 text-[#dfc085]" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#AD343E] text-white text-[10px] font-ui font-bold uppercase">
+                              {vacancy.employmentType}
+                            </span>
+                            <span className="px-2 py-0.5 rounded-full bg-[#F7F1E8] border border-[#E5DAC8] text-[10px] font-ui font-bold text-[#1A1612]">
+                              {vacancy.department}
+                            </span>
+                          </div>
+                          <h3 className="font-display font-semibold text-lg text-[#1A1612] leading-snug">
+                            {vacancy.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleVacancyActive(vacancy.id)}
+                        className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-ui font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                          vacancy.active
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            : "bg-[#F6F4EF] text-[#7B6E60] border border-[#E5DAC8]"
+                        }`}
+                      >
+                        {vacancy.active ? (
+                          <>
+                            <Eye className="w-3.5 h-3.5" />
+                            Active
+                          </>
+                        ) : (
+                          <>
+                            <EyeOff className="w-3.5 h-3.5" />
+                            Hidden
+                          </>
+                        )}
+                      </button>
+                    </div>
+
+                    <p className="text-sm text-[#574D42] leading-relaxed line-clamp-2">
+                      {vacancy.description}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#7B6E60] bg-[#FAF7F2] rounded-xl px-3.5 py-2.5">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-[#AD343E]" />
+                        {vacancy.location}
+                      </span>
+                      {vacancy.salaryRange && (
+                        <span className="font-semibold text-[#1A1612]">
+                          {vacancy.salaryRange}
+                        </span>
+                      )}
+                      {vacancy.closingDate && (
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="w-3.5 h-3.5 text-[#8A5A2B]" />
+                          {vacancy.closingDate}
+                        </span>
+                      )}
+                      {vacancy.requirements.length > 0 && (
+                        <span>
+                          {vacancy.requirements.length} requirement
+                          {vacancy.requirements.length === 1 ? "" : "s"}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => openEditVacancy(vacancy)}
+                        className="flex-1 py-2.5 px-4 rounded-full bg-[#19140F] hover:bg-[#2C241B] text-white text-xs font-ui font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDuplicateVacancy(vacancy)}
+                        className="py-2.5 px-3.5 rounded-full border border-[#E5DAC8] hover:border-[#19140F] text-[#574D42] text-xs font-ui font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        title="Duplicate vacancy"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDelete({
+                            kind: "vacancy",
+                            id: vacancy.id,
+                            label: `Delete vacancy advertisement "${vacancy.title}"?`,
                           })
                         }
                         className="py-2.5 px-4 rounded-full border border-[#E5DAC8] hover:border-[#AD343E] hover:bg-[#AD343E] hover:text-white text-[#AD343E] text-xs font-ui font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
@@ -1473,6 +1819,361 @@ export default function AdminPortalPage() {
         )}
       </AnimatePresence>
 
+      {/* ==================== ADD / EDIT VACANCY MODAL ==================== */}
+      <AnimatePresence>
+        {vacancyModalOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setVacancyModalOpen(false)}
+            className="fixed inset-0 bg-[#19140F]/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4"
+          >
+            <motion.div
+              initial={{ y: 36, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 36, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl max-h-[92dvh] overflow-y-auto bg-white rounded-t-[24px] sm:rounded-[20px] shadow-2xl p-5 sm:p-7 space-y-5"
+            >
+              <div className="flex items-center justify-between border-b border-[#EFE7DB] pb-3.5">
+                <h2 className="font-display font-semibold text-2xl text-[#1A1612]">
+                  {editingVacancyId
+                    ? "Edit Job Vacancy"
+                    : "Post Vacancy Advertisement"}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setVacancyModalOpen(false)}
+                  className="w-9 h-9 rounded-full hover:bg-[#F7F1E8] inline-flex items-center justify-center cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <form onSubmit={handleSaveVacancy} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Job Position Title *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={vacancyDraft.title}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          title: e.target.value,
+                        })
+                      }
+                      placeholder="e.g., Senior Wok & Kottu Chef"
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] focus:border-[#AD343E] px-3.5 text-sm focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Department *
+                    </label>
+                    <select
+                      value={vacancyDraft.department}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          department: e.target.value,
+                        })
+                      }
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3.5 text-sm bg-white focus:outline-none"
+                    >
+                      {VACANCY_DEPARTMENTS.map((dept) => (
+                        <option key={dept} value={dept}>
+                          {dept}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Employment Type
+                    </label>
+                    <select
+                      value={vacancyDraft.employmentType}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          employmentType: e.target.value as EmploymentType,
+                        })
+                      }
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3 text-xs bg-white focus:outline-none"
+                    >
+                      {EMPLOYMENT_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Branch Location *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={vacancyDraft.location}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          location: e.target.value,
+                        })
+                      }
+                      placeholder="Dharga Town"
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3.5 text-xs focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Salary / Package
+                    </label>
+                    <input
+                      type="text"
+                      value={vacancyDraft.salaryRange}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          salaryRange: e.target.value,
+                        })
+                      }
+                      placeholder="Rs. 60,000 + Meals"
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3.5 text-xs focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Shift / Hours
+                    </label>
+                    <input
+                      type="text"
+                      value={vacancyDraft.shiftSchedule}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          shiftSchedule: e.target.value,
+                        })
+                      }
+                      placeholder="11:00 AM – 11:00 PM"
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3.5 text-xs focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      Closing Date
+                    </label>
+                    <input
+                      type="text"
+                      value={vacancyDraft.closingDate}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          closingDate: e.target.value,
+                        })
+                      }
+                      placeholder="Open until filled"
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3.5 text-xs focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                      WhatsApp / HR Phone
+                    </label>
+                    <input
+                      type="text"
+                      value={vacancyDraft.applyPhone}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          applyPhone: e.target.value,
+                        })
+                      }
+                      placeholder="+94 77 726 2090"
+                      className="w-full h-11 rounded-xl border border-[#DFD3C0] px-3.5 text-xs focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                    Role Overview / Advertisement Copy *
+                  </label>
+                  <textarea
+                    rows={2}
+                    required
+                    value={vacancyDraft.description}
+                    onChange={(e) =>
+                      setVacancyDraft({
+                        ...vacancyDraft,
+                        description: e.target.value,
+                      })
+                    }
+                    placeholder="Describe responsibilities, team environment, meals/accommodation perks, or walk-in interview timings..."
+                    className="w-full rounded-xl border border-[#DFD3C0] px-3.5 py-2.5 text-sm focus:outline-none resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
+                    Key Requirements (one per line)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={vacancyDraft.requirementsText}
+                    onChange={(e) =>
+                      setVacancyDraft({
+                        ...vacancyDraft,
+                        requirementsText: e.target.value,
+                      })
+                    }
+                    placeholder={
+                      "2+ years restaurant kitchen experience\nClean food-handling & Halal standards\nFriendly team attitude"
+                    }
+                    className="w-full rounded-xl border border-[#DFD3C0] px-3.5 py-2.5 text-sm focus:outline-none resize-y"
+                  />
+                </div>
+
+                {/* Optional Vacancy Ad Poster / Banner Upload */}
+                <div className="rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8] p-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] block">
+                        Advertisement Poster / Photo (Optional)
+                      </span>
+                      <span className="text-[11px] text-[#7B6E60]">
+                        Upload your hiring flyer image or leave empty for a
+                        clean role card.
+                      </span>
+                    </div>
+                    <label className="px-3.5 py-1.5 rounded-full bg-white border border-[#DFD3C0] hover:border-[#19140F] text-xs font-ui font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0">
+                      <Upload className="w-3.5 h-3.5 text-[#AD343E]" />
+                      {uploadingVacancyImg ? "Uploading..." : "Upload Poster"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            uploadImage(
+                              file,
+                              (url) =>
+                                setVacancyDraft((prev) => ({
+                                  ...prev,
+                                  image: url,
+                                })),
+                              setUploadingVacancyImg
+                            );
+                          }
+                        }}
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    {vacancyDraft.image && (
+                      <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-[#19140F] shrink-0 border border-[#DFD3C0]">
+                        <SmartImage
+                          src={vacancyDraft.image}
+                          alt="Vacancy poster preview"
+                          fill
+                          sizes="56px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <input
+                      type="text"
+                      value={vacancyDraft.image}
+                      onChange={(e) =>
+                        setVacancyDraft({
+                          ...vacancyDraft,
+                          image: e.target.value,
+                        })
+                      }
+                      placeholder="Optional image URL or upload file..."
+                      className="flex-1 h-10 rounded-xl bg-white border border-[#DFD3C0] px-3 text-xs focus:outline-none"
+                    />
+                    {vacancyDraft.image && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setVacancyDraft({ ...vacancyDraft, image: "" })
+                        }
+                        className="px-3 h-10 rounded-xl border border-[#DFD3C0] hover:border-[#AD343E] text-xs font-ui font-semibold text-[#AD343E] bg-white cursor-pointer"
+                      >
+                        Clear
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Visibility toggle */}
+                <div className="flex items-center justify-between rounded-xl bg-[#FAF7F2] border border-[#E5DAC8] px-4 py-3">
+                  <div className="flex items-center gap-2 text-xs text-[#574D42]">
+                    <Phone className="w-4 h-4 text-[#8A5A2B]" />
+                    <span>
+                      Display this vacancy live on the homepage above
+                      Testimonials
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVacancyDraft({
+                        ...vacancyDraft,
+                        active: !vacancyDraft.active,
+                      })
+                    }
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-ui font-bold cursor-pointer transition-colors ${
+                      vacancyDraft.active
+                        ? "bg-emerald-600 text-white"
+                        : "bg-white border border-[#DFD3C0] text-[#7B6E60]"
+                    }`}
+                  >
+                    {vacancyDraft.active ? "Active · Live" : "Hidden · Draft"}
+                  </button>
+                </div>
+
+                <div className="flex justify-end gap-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setVacancyModalOpen(false)}
+                    className="btn-figma-outline px-5 py-3 text-sm cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn-figma-primary px-7 py-3 text-sm cursor-pointer"
+                  >
+                    {editingVacancyId ? "Save Vacancy" : "Publish Vacancy"}
+                  </button>
+                </div>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* ==================== CONFIRM DELETE / RESET DIALOG ==================== */}
       <AnimatePresence>
         {confirmDelete && (
@@ -1516,6 +2217,12 @@ export default function AdminPortalPage() {
                     ) {
                       await deleteOffer(confirmDelete.id);
                       showToast("Offer deleted");
+                    } else if (
+                      confirmDelete.kind === "vacancy" &&
+                      confirmDelete.id
+                    ) {
+                      await deleteVacancy(confirmDelete.id);
+                      showToast("Vacancy removed");
                     } else if (confirmDelete.kind === "reset") {
                       await resetCatalog();
                       showToast("Restored default menu & offers");
