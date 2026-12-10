@@ -12,6 +12,7 @@ export default function SmartImage({ src, alt, ...props }: ImageProps) {
     s.startsWith("data:") ||
     s.startsWith("blob:") ||
     s.startsWith("/uploads/") ||
+    s.startsWith("/api/uploads/") ||
     (!s.startsWith("/") && !s.includes("images.unsplash.com"));
 
   return <Image src={src} alt={alt} unoptimized={needsUnoptimized} {...props} />;

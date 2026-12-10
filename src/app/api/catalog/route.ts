@@ -15,26 +15,48 @@ interface CatalogPayload {
   updatedAt: string;
 }
 
-async function readStore(): Promise<CatalogPayload & { fromDisk: boolean }> {
+const globalForCatalog = globalThis as typeof globalThis & {
+  __ISNAPULLA_CATALOG_CACHE__?: CatalogPayload;
+};
+
+async function readStore(): Promise<
+  CatalogPayload & { fromDisk: boolean; hasServerData: boolean }
+> {
   try {
     const raw = await fs.readFile(STORE_PATH, "utf-8");
     const parsed = JSON.parse(raw) as Partial<CatalogPayload>;
-    return {
-      products: Array.isArray(parsed.products) ? parsed.products : ALL_MENU_ITEMS,
+    const payload: CatalogPayload = {
+      products: Array.isArray(parsed.products)
+        ? parsed.products
+        : ALL_MENU_ITEMS,
       offers: Array.isArray(parsed.offers) ? parsed.offers : DEFAULT_OFFERS,
       vacancies: Array.isArray(parsed.vacancies)
         ? parsed.vacancies
         : DEFAULT_VACANCIES,
       updatedAt: parsed.updatedAt || new Date().toISOString(),
+    };
+    globalForCatalog.__ISNAPULLA_CATALOG_CACHE__ = payload;
+    return {
+      ...payload,
       fromDisk: true,
+      hasServerData: true,
     };
   } catch {
+    if (globalForCatalog.__ISNAPULLA_CATALOG_CACHE__) {
+      return {
+        ...globalForCatalog.__ISNAPULLA_CATALOG_CACHE__,
+        fromDisk: false,
+        hasServerData: true,
+      };
+    }
+
     return {
       products: ALL_MENU_ITEMS,
       offers: DEFAULT_OFFERS,
       vacancies: DEFAULT_VACANCIES,
-      updatedAt: new Date().toISOString(),
+      updatedAt: new Date(0).toISOString(),
       fromDisk: false,
+      hasServerData: false,
     };
   }
 }
@@ -43,7 +65,10 @@ export async function GET() {
   await connection();
   const store = await readStore();
   return Response.json(store, {
-    headers: { "Cache-Control": "no-store" },
+    headers: {
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      Pragma: "no-cache",
+    },
   });
 }
 
@@ -61,6 +86,8 @@ export async function PUT(request: Request) {
       updatedAt: new Date().toISOString(),
     };
 
+    globalForCatalog.__ISNAPULLA_CATALOG_CACHE__ = next;
+
     let persistedToDisk = true;
     try {
       await fs.mkdir(DATA_DIR, { recursive: true });
@@ -69,7 +96,19 @@ export async function PUT(request: Request) {
       persistedToDisk = false;
     }
 
-    return Response.json({ ...next, persistedToDisk });
+    return Response.json(
+      {
+        ...next,
+        fromDisk: persistedToDisk,
+        hasServerData: true,
+        persistedToDisk,
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+        },
+      }
+    );
   } catch {
     return Response.json({ error: "Invalid catalog payload" }, { status: 400 });
   }

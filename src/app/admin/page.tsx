@@ -24,6 +24,9 @@ import {
   MapPin,
   Phone,
   Calendar,
+  RefreshCw,
+  AlertTriangle,
+  Home,
 } from "lucide-react";
 import {
   FIGMA_MENU_TABS,
@@ -38,7 +41,7 @@ import {
   VACANCY_DEPARTMENTS,
   VacancyAd,
 } from "@/data/vacanciesData";
-import { useCatalog } from "@/context/CatalogContext";
+import { PersistResult, useCatalog } from "@/context/CatalogContext";
 import SmartImage from "@/components/SmartImage";
 import OfferBanner from "@/components/OfferBanner";
 
@@ -150,12 +153,59 @@ const emptyVacancyDraft = (): {
   active: true,
 });
 
+async function compressImageIfLarge(file: File): Promise<File> {
+  if (file.size <= 1.8 * 1024 * 1024 || !file.type.startsWith("image/")) {
+    return file;
+  }
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxDim = 1600;
+      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        resolve(file);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob(
+        (blob) => {
+          if (blob) {
+            resolve(
+              new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), {
+                type: "image/jpeg",
+              })
+            );
+          } else {
+            resolve(file);
+          }
+        },
+        "image/jpeg",
+        0.85
+      );
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+    img.src = url;
+  });
+}
+
 export default function AdminPortalPage() {
   const {
     products,
     offers,
     vacancies,
+    hydrated,
     saving,
+    syncError,
+    refreshCatalog,
     addProduct,
     updateProduct,
     deleteProduct,
@@ -169,6 +219,8 @@ export default function AdminPortalPage() {
     toggleVacancyActive,
     resetCatalog,
   } = useCatalog();
+
+  const [refreshing, setRefreshing] = useState(false);
 
   const [activeTab, setActiveTab] = useState<
     "products" | "offers" | "vacancies"
@@ -206,7 +258,24 @@ export default function AdminPortalPage() {
     setToast(msg);
     setTimeout(() => {
       setToast((curr) => (curr === msg ? null : curr));
-    }, 2600);
+    }, 2800);
+  };
+
+  const notifyPersist = (res: PersistResult, successMessage: string) => {
+    if (!res.ok) {
+      showToast(res.error || "Sync error: saved locally only. Retry Sync!");
+    } else if (!res.persistedToDisk) {
+      showToast(`${successMessage} (server memory only)`);
+    } else {
+      showToast(successMessage);
+    }
+  };
+
+  const handleManualSync = async () => {
+    setRefreshing(true);
+    await refreshCatalog();
+    setRefreshing(false);
+    showToast("Synced latest data across desktop & mobile");
   };
 
   const filteredProducts = useMemo(() => {
@@ -244,23 +313,31 @@ export default function AdminPortalPage() {
   ) => {
     setLoading(true);
     try {
+      const preparedFile = await compressImageIfLarge(file);
       const fd = new FormData();
-      fd.append("file", file);
+      fd.append("file", preparedFile);
       const res = await fetch("/api/upload", { method: "POST", body: fd });
       if (res.ok) {
         const data = (await res.json()) as { url?: string };
         if (data.url) {
           onUrl(data.url);
-          showToast("Image uploaded ready");
+          showToast("Image uploaded & synced");
           return;
         }
       }
-      // Browser fallback
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") onUrl(reader.result);
-      };
-      reader.readAsDataURL(file);
+      // Small-file browser fallback only so we never blow localStorage 5MB quota
+      if (preparedFile.size <= 450 * 1024) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") {
+            onUrl(reader.result);
+            showToast("Image attached");
+          }
+        };
+        reader.readAsDataURL(preparedFile);
+      } else {
+        showToast("Upload failed — please use an image under 10MB or a URL");
+      }
     } catch {
       showToast("Could not upload image");
     } finally {
@@ -305,8 +382,8 @@ export default function AdminPortalPage() {
       id: `${item.id}-copy-${Date.now().toString().slice(-4)}`,
       name: `${item.name} (Copy)`,
     };
-    await addProduct(clone);
-    showToast(`Duplicated "${item.name}"`);
+    const res = await addProduct(clone);
+    notifyPersist(res, `Duplicated "${item.name}"`);
   };
 
   const handleSaveProduct = async (e: React.FormEvent) => {
@@ -357,11 +434,11 @@ export default function AdminPortalPage() {
     }
 
     if (editingProductId) {
-      await updateProduct(editingProductId, payload);
-      showToast(`Updated "${payload.name}"`);
+      const res = await updateProduct(editingProductId, payload);
+      notifyPersist(res, `Updated "${payload.name}"`);
     } else {
-      await addProduct(payload);
-      showToast(`Added "${payload.name}" to menu`);
+      const res = await addProduct(payload);
+      notifyPersist(res, `Added "${payload.name}" to menu`);
     }
 
     setProductModalOpen(false);
@@ -402,11 +479,11 @@ export default function AdminPortalPage() {
     };
 
     if (editingOfferId) {
-      await updateOffer(editingOfferId, payload);
-      showToast(`Updated offer "${payload.title}"`);
+      const res = await updateOffer(editingOfferId, payload);
+      notifyPersist(res, `Updated offer "${payload.title}"`);
     } else {
-      await addOffer(payload);
-      showToast(`Created offer "${payload.title}"`);
+      const res = await addOffer(payload);
+      notifyPersist(res, `Created offer "${payload.title}"`);
     }
     setOfferModalOpen(false);
   };
@@ -444,13 +521,16 @@ export default function AdminPortalPage() {
       title: `${vacancy.title} (Copy)`,
       createdAt: new Date().toISOString(),
     };
-    await addVacancy(clone);
-    showToast(`Duplicated vacancy "${vacancy.title}"`);
+    const res = await addVacancy(clone);
+    notifyPersist(res, `Duplicated vacancy "${vacancy.title}"`);
   };
 
   const handleSaveVacancy = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!vacancyDraft.title.trim()) return;
+    if (!vacancyDraft.title.trim()) {
+      showToast("Please enter a Job Position Title");
+      return;
+    }
 
     const slug = vacancyDraft.title
       .toLowerCase()
@@ -488,13 +568,14 @@ export default function AdminPortalPage() {
     };
 
     if (editingVacancyId) {
-      await updateVacancy(editingVacancyId, payload);
-      showToast(`Updated vacancy "${payload.title}"`);
+      const res = await updateVacancy(editingVacancyId, payload);
+      notifyPersist(res, `Updated vacancy "${payload.title}"`);
     } else {
-      await addVacancy(payload);
-      showToast(
+      const res = await addVacancy(payload);
+      notifyPersist(
+        res,
         payload.active
-          ? `Published vacancy "${payload.title}" on homepage`
+          ? `Published "${payload.title}" live to Desktop & Mobile`
           : `Saved vacancy draft "${payload.title}"`
       );
     }
@@ -529,34 +610,66 @@ export default function AdminPortalPage() {
                 Isnapulla Heritage Admin
               </div>
               <div className="font-ui text-[10px] tracking-[0.18em] uppercase text-[#dfc085] truncate">
-                {saving ? "Saving changes..." : "Catalog & Promos Studio"}
+                {saving
+                  ? "Saving & syncing..."
+                  : !hydrated
+                  ? "Connecting backend..."
+                  : syncError
+                  ? "Sync attention needed"
+                  : "Synced · Desktop & Mobile"}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleManualSync}
+              disabled={refreshing || saving}
+              title="Refresh from shared backend"
+              className="h-9 px-2.5 sm:px-3 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 text-xs font-ui font-medium text-[#d8ccb8] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 ${
+                  refreshing || saving ? "animate-spin text-[#dfc085]" : ""
+                }`}
+              />
+              <span className="hidden md:inline">Sync</span>
+            </button>
+
             <button
               type="button"
               onClick={() =>
                 setConfirmDelete({
                   kind: "reset",
                   label:
-                    "Restore all original menu dishes and default promo offers? Custom edits will be replaced.",
+                    "Restore default menu dishes, default promo offers, and clear posted vacancies?",
                 })
               }
               title="Restore default catalog"
-              className="h-9 px-3 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 text-xs font-ui font-medium text-[#d8ccb8] inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-2.5 sm:px-3 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 text-xs font-ui font-medium text-[#d8ccb8] inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Reset</span>
             </button>
 
             <Link
+              href="/"
+              target="_blank"
+              className="h-9 px-2.5 sm:px-3 rounded-full border border-white/15 bg-white/8 hover:bg-white/15 text-xs font-ui font-medium text-[#f6efe3] inline-flex items-center gap-1.5"
+              title="Open Homepage"
+            >
+              <Home className="w-3.5 h-3.5 text-[#dfc085]" />
+              <span className="hidden sm:inline">Home</span>
+            </Link>
+
+            <Link
               href="/menu"
               target="_blank"
-              className="h-9 px-3.5 rounded-full bg-[#e4c287] hover:bg-[#ecd09c] text-[#17120E] text-xs font-ui font-bold inline-flex items-center gap-1.5"
+              className="h-9 px-3 sm:px-3.5 rounded-full bg-[#e4c287] hover:bg-[#ecd09c] text-[#17120E] text-xs font-ui font-bold inline-flex items-center gap-1.5"
             >
-              <span>Live Menu</span>
+              <span className="hidden min-[420px]:inline">Live Menu</span>
+              <span className="min-[420px]:hidden">Menu</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -564,6 +677,21 @@ export default function AdminPortalPage() {
       </header>
 
       <main className="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+        {syncError && (
+          <div className="rounded-[16px] bg-rose-50 border border-rose-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-rose-900">
+            <span className="inline-flex items-center gap-2 font-ui font-semibold">
+              <AlertTriangle className="w-4 h-4 text-[#AD343E] shrink-0" />
+              Backend sync issue: {syncError}
+            </span>
+            <button
+              type="button"
+              onClick={handleManualSync}
+              className="px-3.5 py-1.5 rounded-full bg-[#AD343E] text-white font-ui font-bold cursor-pointer"
+            >
+              Retry Sync
+            </button>
+          </div>
+        )}
         {/* Toast notification */}
         <AnimatePresence>
           {toast && (
@@ -933,7 +1061,15 @@ export default function AdminPortalPage() {
 
                       <button
                         type="button"
-                        onClick={() => toggleOfferActive(offer.id)}
+                        onClick={async () => {
+                          const res = await toggleOfferActive(offer.id);
+                          notifyPersist(
+                            res,
+                            offer.active
+                              ? `Paused "${offer.title}"`
+                              : `Activated "${offer.title}"`
+                          );
+                        }}
                         className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-ui font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                           offer.active
                             ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
@@ -1085,7 +1221,15 @@ export default function AdminPortalPage() {
 
                       <button
                         type="button"
-                        onClick={() => toggleVacancyActive(vacancy.id)}
+                        onClick={async () => {
+                          const res = await toggleVacancyActive(vacancy.id);
+                          notifyPersist(
+                            res,
+                            vacancy.active
+                              ? `Hidden "${vacancy.title}"`
+                              : `Published "${vacancy.title}" live`
+                          );
+                        }}
                         className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-ui font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                           vacancy.active
                             ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
@@ -2014,11 +2158,10 @@ export default function AdminPortalPage() {
 
                 <div>
                   <label className="block text-xs font-ui font-bold uppercase tracking-wider text-[#574D42] mb-1.5">
-                    Role Overview / Advertisement Copy *
+                    Role Overview / Advertisement Copy
                   </label>
                   <textarea
                     rows={2}
-                    required
                     value={vacancyDraft.description}
                     onChange={(e) =>
                       setVacancyDraft({
@@ -2209,23 +2352,23 @@ export default function AdminPortalPage() {
                   type="button"
                   onClick={async () => {
                     if (confirmDelete.kind === "product" && confirmDelete.id) {
-                      await deleteProduct(confirmDelete.id);
-                      showToast("Product removed");
+                      const res = await deleteProduct(confirmDelete.id);
+                      notifyPersist(res, "Product removed");
                     } else if (
                       confirmDelete.kind === "offer" &&
                       confirmDelete.id
                     ) {
-                      await deleteOffer(confirmDelete.id);
-                      showToast("Offer deleted");
+                      const res = await deleteOffer(confirmDelete.id);
+                      notifyPersist(res, "Offer deleted");
                     } else if (
                       confirmDelete.kind === "vacancy" &&
                       confirmDelete.id
                     ) {
-                      await deleteVacancy(confirmDelete.id);
-                      showToast("Vacancy removed");
+                      const res = await deleteVacancy(confirmDelete.id);
+                      notifyPersist(res, "Vacancy removed");
                     } else if (confirmDelete.kind === "reset") {
-                      await resetCatalog();
-                      showToast("Restored default menu & offers");
+                      const res = await resetCatalog();
+                      notifyPersist(res, "Restored default catalog");
                     }
                     setConfirmDelete(null);
                   }}

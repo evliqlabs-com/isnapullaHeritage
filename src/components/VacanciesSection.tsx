@@ -17,7 +17,6 @@ import {
 import { useCatalog } from "@/context/CatalogContext";
 import { VacancyAd } from "@/data/vacanciesData";
 import SmartImage from "@/components/SmartImage";
-import { ScrollReveal } from "@/components/MotionPrimitives";
 
 const DEFAULT_HR_PHONE = "+94 77 726 2090";
 
@@ -55,38 +54,36 @@ export default function VacanciesSection() {
       aria-label="Current Job Vacancies"
       className="py-12 sm:py-20 lg:py-24 bg-[#F3EDE3] border-y border-[#E5DAC8]"
     >
-      <div className="container-figma space-y-8 sm:space-y-12">
-        {/* Section Header */}
-        <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
-            <div className="max-w-2xl space-y-2.5 sm:space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DFD3C0] shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#AD343E] animate-pulse" />
-                <span className="text-[11px] font-ui font-bold uppercase tracking-[0.18em] text-[#8A5A2B]">
-                  Now Hiring · Join Our Team
-                </span>
-              </div>
-
-              <h2 className="font-display font-medium text-[28px] sm:text-4xl lg:text-[48px] text-[#1A1612] leading-[1.12] tracking-[-0.02em]">
-                Career Opportunities at{" "}
-                <span className="italic text-[#8A5A2B] font-normal">
-                  Isnapulla Heritage
-                </span>
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#574D42] leading-relaxed">
-                Grow with Dharga Town&apos;s finest family restaurant. Explore our
-                open kitchen, service, and hospitality positions below.
-              </p>
+      <div className="max-w-[1296px] mx-auto px-4 sm:px-6 space-y-8 sm:space-y-12">
+        {/* Section Header (render immediately visible without whileInView opacity-0 trap on mobile) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6">
+          <div className="max-w-2xl space-y-2.5 sm:space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DFD3C0] shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#AD343E] animate-pulse" />
+              <span className="text-[11px] font-ui font-bold uppercase tracking-[0.18em] text-[#8A5A2B]">
+                Now Hiring · Join Our Team
+              </span>
             </div>
 
-            <div className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-full bg-[#19140F] text-[#dfc085] text-xs font-ui font-bold tracking-wide">
-              <Briefcase className="w-3.5 h-3.5 text-[#AD343E]" />
-              {activeVacancies.length}{" "}
-              {activeVacancies.length === 1 ? "Open Position" : "Open Positions"}
-            </div>
+            <h2 className="font-display font-medium text-[28px] sm:text-4xl lg:text-[48px] text-[#1A1612] leading-[1.12] tracking-[-0.02em]">
+              Career Opportunities at{" "}
+              <span className="italic text-[#8A5A2B] font-normal">
+                Isnapulla Heritage
+              </span>
+            </h2>
+
+            <p className="text-sm sm:text-base text-[#574D42] leading-relaxed">
+              Grow with Dharga Town&apos;s finest family restaurant. Explore our
+              open kitchen, service, and hospitality positions below.
+            </p>
           </div>
-        </ScrollReveal>
+
+          <div className="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-full bg-[#19140F] text-[#dfc085] text-xs font-ui font-bold tracking-wide">
+            <Briefcase className="w-3.5 h-3.5 text-[#AD343E]" />
+            {activeVacancies.length}{" "}
+            {activeVacancies.length === 1 ? "Open Position" : "Open Positions"}
+          </div>
+        </div>
 
         {/* Vacancy Cards */}
         <div
@@ -98,18 +95,18 @@ export default function VacanciesSection() {
               : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"
           }
         >
-          {activeVacancies.map((vacancy, idx) => {
+          {activeVacancies.map((vacancy) => {
             const hasImage = Boolean(vacancy.image?.trim());
 
             return (
-              <ScrollReveal key={vacancy.id} delay={idx * 0.06}>
-                <article
-                  className={`group rounded-[20px] bg-white border border-[#E5DAC8] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 h-full flex ${
-                    isSingle && hasImage
-                      ? "flex-col lg:grid lg:grid-cols-12"
-                      : "flex-col"
-                  }`}
-                >
+              <article
+                key={vacancy.id}
+                className={`group rounded-[20px] bg-white border border-[#E5DAC8] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 h-full flex ${
+                  isSingle && hasImage
+                    ? "flex-col lg:grid lg:grid-cols-12"
+                    : "flex-col"
+                }`}
+              >
                   {/* Visual Banner / Poster OR Heritage Typography Header */}
                   {hasImage ? (
                     <div
@@ -257,7 +254,6 @@ export default function VacanciesSection() {
                     </div>
                   </div>
                 </article>
-              </ScrollReveal>
             );
           })}
         </div>
